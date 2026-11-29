@@ -27,7 +27,7 @@ function getEngine(day){
 }
 
 function createEngine(puzzle){
-const targetName=puzzle.target,routes=puzzle.routes;
+const targetName=puzzle.target,routes=puzzle.routes,wild=puzzle.wild;
 const targetPlayer=players.find(p=>p.name===targetName)||players[0];
 const EU_COUNTRIES=new Set(['Austria','Belgium','Bulgaria','Croatia','Cyprus','Czechia','Czech Republic','Holland','Republic of Ireland','Denmark','Estonia','Finland','France','Germany','Greece','Hungary','Ireland','Italy','Latvia','Lithuania','Luxembourg','Malta','Netherlands','Poland','Portugal','Romania','Slovakia','Slovenia','Spain','Sweden']);
 function attrValue(p,key){const st=p.stats||{},clubs=String(p.clubsPlayedFor||''),leagues=String(p.leaguesRecorded||''),trophies=String(p.majorTrophiesRecorded||'');const mm=String(key).match(/^(age|rating|pac|dri|pas|sho|def|agility|skill|weak|clubs|leagues|trophies)>=(\d+)$/);
@@ -39,14 +39,17 @@ if(key==='nationality')return p.nationality;if(key==='euNationality')return EU_C
 function cleanNorm(s){return norm(String(s||'').replace(/\s*\([^)]*\)\s*$/,''))}function containsCareerClub(records,name){if(!records)return null;const target=cleanNorm(name);return records.split(' | ').some(x=>cleanNorm(x)===target)}function containsLeague(records,name){if(!records)return null;const target=cleanNorm(name);return records.split(' | ').some(x=>cleanNorm(x).includes(target))}function hasTrophy(records,name){if(!records)return null;const target=cleanNorm(name);return records.split(' | ').some(x=>cleanNorm(x).includes(target))}function hasTopFlightTrophy(records){if(!records)return null;return records.split(' | ').some(x=>/\b(league|liga|serie a|bundesliga)\b/i.test(x)&&!/cup|super cup|trophée/i.test(x))}function hasDomesticCup(records){if(!records)return null;return records.split(' | ').some(x=>/cup|copa|coppa|pokal|coupe|taça/i.test(x)&&!/champions league|world cup/i.test(x))}
 function triviaValue(q,p){return attrValue(p,q.attribute)}
 function questionValue(q,p){const value=q.isTrivia?triviaValue(q,p):attrValue(p,q.attribute);return typeof q.expectedValue==='boolean'?Boolean(value):value===q.expectedValue}function questionMatch(q,p){const value=q.isTrivia?triviaValue(q,p):attrValue(p,q.attribute);if(value===null||value===undefined)return null;return typeof q.expectedValue==='boolean'?Boolean(value):value===q.expectedValue}function fixtureDifficulty(){
-  // Simulates 300 games where a player opens random routes (seeded, so the label never changes for a given puzzle).
+  // Simulates 300 games where each round offers 3 random routes plus the day's wildcard and the player picks one at random (seeded, so the label never changes for a given puzzle).
   // Difficulty = the median number of players still in the running after 6 clues (fewer left = easier).
   const target=targetPlayer;let seed=7;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
   const finals=[];
   for(let game=0;game<300;game++){
     let pool=players.slice();const depth={};routes.forEach(r=>depth[r.id]=0);
     for(let clue=0;clue<6;clue++){
-      const open=routes.filter(r=>depth[r.id]<r.questions.length),r=open[Math.floor(rnd()*open.length)],q=r.questions[depth[r.id]++];
+      const open=routes.filter(r=>depth[r.id]<r.questions.length);
+      const offers=[];while(offers.length<3&&open.length){offers.push(open.splice(Math.floor(rnd()*open.length),1)[0])}
+      const pick=Math.floor(rnd()*(offers.length+1));
+      const q=pick<offers.length?offers[pick].questions[depth[offers[pick].id]++]:wild[clue];
       const yes=questionValue(q,target);pool=pool.filter(p=>{const m=questionMatch(q,p);return m===null||m===yes})}
     finals.push(pool.length)}
   finals.sort((a,b)=>a-b);const median=finals[150];
@@ -64,10 +67,12 @@ return {
   attrValue,questionValue,questionMatch,playerHint,
   difficulty(){return _difficulty||(_difficulty=fixtureDifficulty())},
   finalPool(){this.difficulty();return engineFinalPool},
-  questionAt(routeId,step){const r=routes.find(x=>x.id===routeId);return r&&Number.isInteger(step)&&step>=0?r.questions[step]:undefined},
+  questionAt(routeId,step){if(routeId==='wild')return Number.isInteger(step)&&step>=0?wild[step]:undefined;const r=routes.find(x=>x.id===routeId);return r&&Number.isInteger(step)&&step>=0?r.questions[step]:undefined},
   // What the browser may see before the game is played: every route, but only its FIRST question.
   // Deeper questions are handed out one at a time by api/answer.js as earlier ones are answered.
   publicRoutes(){return routes.map(r=>({id:r.id,name:r.name,blurb:r.blurb,length:r.questions.length,next:publicQuestion(r.questions[0])}))},
+  publicWild(){return wild.map(publicQuestion)},
+  wild,
   publicQuestion
 };
 }

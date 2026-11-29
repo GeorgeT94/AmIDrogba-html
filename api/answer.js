@@ -25,7 +25,7 @@ module.exports = (req, res) => {
   const out = {
     yes: engine.questionValue(question, engine.targetPlayer),
     expected: question.expectedValue,       // lets the browser compare text-valued attributes (e.g. position group)
-    next: engine.publicQuestion(engine.questionAt(route, step + 1)) || null
+    next: route === 'wild' ? null : (engine.publicQuestion(engine.questionAt(route, step + 1)) || null)   // wildcards are offered by round, not chained
   };
   if (TARGET_ONLY.has(question.attribute)) out.only = engine.targetName;
   send(res, 200, out);

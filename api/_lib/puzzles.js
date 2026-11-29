@@ -21,6 +21,9 @@ const routes=def=>ROUTE_META.map(m=>{
   return {id:m.id,name:m.name,blurb:m.blurb,questions:steps.map((r,i)=>({id:m.prefix+(i+1),text:r[0],attribute:r[1],expectedValue:r[2]}))};
 });
 
+// Wildcards: six stand-alone questions per day (one is offered each round alongside three route questions).
+const wild=rows=>{if(rows.length!==6)throw new Error('wild needs exactly 6 questions');return rows.map((r,i)=>({id:'w'+(i+1),text:r[0],attribute:r[1],expectedValue:r[2]}))};
+
 const DAILY=[
 {date:'2026-11-29',no:44,target:'Emiliano Martínez',routes:routes({
  general:[
@@ -65,7 +68,13 @@ const DAILY=[
   ['Would I remember Euro 96?','age>=34',true],
   ['Was I born before the Premier League began in 1992?','age>=35',false],
   ['Do I have flair, 3-star skill moves or better?','skill>=3',false]]
-})},
+}),wild:wild([
+  ['Am I from an EU country?','euNationality',false],
+  ['Have I played in three or more different leagues?','leagues>=3',true],
+  ['Do I play in Italy right now?','curLeague:Serie A Enilive',false],
+  ['Have I had a taste of life outside the top flight?','leagueBelowTopFlight',true],
+  ['Do I play in France right now?',"curLeague:Ligue 1 McDonald's",false],
+  ['Have I played in La Liga?','leagueLaLiga',true]])},
 {date:'2026-11-30',no:45,target:'Kevin De Bruyne',routes:routes({
  general:[
   ['Am I rated 80 or higher on the FIFA cards?','rating>=80',true],
@@ -109,7 +118,13 @@ const DAILY=[
   ['Was I born before the Premier League began in 1992?','age>=35',true],
   ['Would I remember Italia 90?','age>=36',false],
   ['Am I left-footed?','leftFoot',false]]
-})},
+}),wild:wild([
+  ['Am I quick, with pace 73 or better on the FIFA cards?','pace73Plus',false],
+  ['Have I played in three or more different leagues?','leagues>=3',true],
+  ['Am I nimble, agility 70 or higher?','agility>=70',false],
+  ['Am I tidy on the ball, 70+ for dribbling?','dri>=70',true],
+  ['Am I right-footed?','rightFoot',true],
+  ['Do I play in France right now?',"curLeague:Ligue 1 McDonald's",false]])},
 {date:'2026-12-01',no:46,target:'Virgil van Dijk',routes:routes({
  general:[
   ['Am I rated 80 or higher on the FIFA cards?','rating>=80',true],
@@ -153,7 +168,13 @@ const DAILY=[
   ['Was I born before the Premier League began in 1992?','age>=35',true],
   ['Would I remember Italia 90?','age>=36',false],
   ['Do I have flair, 3-star skill moves or better?','skill>=3',false]]
-})},
+}),wild:wild([
+  ['Am I quick, with pace 73 or better on the FIFA cards?','pace73Plus',false],
+  ['Have I played for three or more senior clubs?','clubs>=3',true],
+  ['Am I nimble, agility 70 or higher?','agility>=70',false],
+  ['Do I have a decent shot, 60+ for shooting?','sho>=60',true],
+  ['Have I played in three or more different leagues?','leagues>=3',false],
+  ['Am I tidy on the ball, 70+ for dribbling?','dri>=70',true]])},
 {date:'2026-12-02',no:47,target:'Eberechi Eze',routes:routes({
  general:[
   ['Am I rated 80 or higher on the FIFA cards?','rating>=80',true],
@@ -197,7 +218,13 @@ const DAILY=[
   ['Would I remember the 2008 financial crash?','age>=28',true],
   ['Would I remember the 2002 World Cup?','age>=29',false],
   ['Am I left-footed?','leftFoot',false]]
-})}
+}),wild:wild([
+  ['Am I quick, with pace 73 or better on the FIFA cards?','pace73Plus',true],
+  ['Could I defend a bit, 60+ for defending?','def>=60',false],
+  ['Am I nimble, agility 70 or higher?','agility>=70',true],
+  ['Have I played in three or more different leagues?','leagues>=3',false],
+  ['Have I played for three or more senior clubs?','clubs>=3',true],
+  ['Do I play in Italy right now?','curLeague:Serie A Enilive',false]])}
 ];
 
 module.exports={DAILY,ROUTE_META};

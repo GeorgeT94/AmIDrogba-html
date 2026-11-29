@@ -14,6 +14,7 @@ module.exports = (req, res) => {
     day,                              // the calendar day this game belongs to (used for the "already played" lock)
     no: engine.no,                    // issue number
     difficulty: engine.difficulty(),  // label shown on the start button
-    routes: engine.publicRoutes()     // [{ id, name, blurb, length, next: { id, text, attribute } }]
+    routes: engine.publicRoutes(),    // [{ id, name, blurb, length, next: { id, text, attribute } }] (names are not shown to players)
+    wild: engine.publicWild()         // 6 stand-alone questions, one offered per round (text and attribute only)
   });
 };
