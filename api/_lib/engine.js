@@ -5,7 +5,7 @@
 const rosterData=require('./roster.json');
 const {DAILY}=require('./puzzles');
 
-const MAX_GUESSES=5;
+const MAX_GUESSES=6;
 const TZ='Europe/London';   // the puzzle changes at midnight in this time zone for everyone
 
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,'').trim().replace(/\s+/g,' ')}
@@ -40,12 +40,12 @@ function cleanNorm(s){return norm(String(s||'').replace(/\s*\([^)]*\)\s*$/,''))}
 function triviaValue(q,p){return attrValue(p,q.attribute)}
 function questionValue(q,p){const value=q.isTrivia?triviaValue(q,p):attrValue(p,q.attribute);return typeof q.expectedValue==='boolean'?Boolean(value):value===q.expectedValue}function questionMatch(q,p){const value=q.isTrivia?triviaValue(q,p):attrValue(p,q.attribute);if(value===null||value===undefined)return null;return typeof q.expectedValue==='boolean'?Boolean(value):value===q.expectedValue}function fixtureDifficulty(){
   // Simulates 300 games where each round offers 3 random routes plus the day's wildcard and the player picks one at random (seeded, so the label never changes for a given puzzle).
-  // Difficulty = the median number of players still in the running after 6 clues (fewer left = easier).
+  // Difficulty = the median number of players still in the running after 8 clues (fewer left = easier).
   const target=targetPlayer;let seed=7;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
   const finals=[];
   for(let game=0;game<300;game++){
     let pool=players.slice();const depth={};routes.forEach(r=>depth[r.id]=0);
-    for(let clue=0;clue<6;clue++){
+    for(let clue=0;clue<8;clue++){
       const open=routes.filter(r=>depth[r.id]<r.questions.length);
       const offers=[];while(offers.length<3&&open.length){offers.push(open.splice(Math.floor(rnd()*open.length),1)[0])}
       const pick=Math.floor(rnd()*(offers.length+1));
@@ -54,12 +54,12 @@ function questionValue(q,p){const value=q.isTrivia?triviaValue(q,p):attrValue(p,
     finals.push(pool.length)}
   finals.sort((a,b)=>a-b);const median=finals[150];
   engineFinalPool=median;
-  return median<=12?'TRAINING GROUND':median<=30?'LEAGUE FIXTURE':median<=60?'DERBY DAY':'CUP FINAL'}
+  return median<=6?'TRAINING GROUND':median<=15?'LEAGUE FIXTURE':median<=35?'DERBY DAY':'CUP FINAL'}
 let engineFinalPool=null;
 
 function clubEntries(p){const all=[p.club||'',...(p.clubsPlayedFor||'').split(' | ').map(x=>x.replace(/\s*\([^)]*\)\s*$/,''))];return [...new Set(all.map(x=>x.trim()).filter(Boolean))]}
 function trophyEntries(p){return (p.majorTrophiesRecorded||'').split(' | ').map(x=>x.replace(/^\d{4}\s+/,'').replace(/\s*\([^)]*\)\s*$/,'').trim()).filter(Boolean)}
-function playerHint(attempt,name){const guess=players.find(x=>x.name===name),target=targetPlayer;if(!guess||!target)return '';const matches=[],mismatches=[],sameClub=(a,b)=>norm(a)===norm(b),article=x=>/^[aeiou]/i.test(x.trim())?'an':'a',targetClubs=clubEntries(target),guessClubs=clubEntries(guess),targetTrophies=trophyEntries(target),guessTrophies=trophyEntries(guess);const sharedClub=targetClubs.find(club=>guessClubs.some(other=>sameClub(club,other)));if(sharedClub)matches.push(`But you have both played for ${sharedClub}.`);else{const unmatchedClub=[guess.club,...guessClubs].find(club=>club&&!targetClubs.some(other=>sameClub(club,other)));if(unmatchedClub)mismatches.push(`You’ve not even played for ${unmatchedClub}.`)}if(guess.position&&target.position){if(target.position===guess.position)matches.push(`But you both play as ${guess.position.toLowerCase()}s.`);else mismatches.push(`You’re not even ${article(guess.position)} ${guess.position.toLowerCase()}.`)}if(Number.isFinite(guess.age)&&Number.isFinite(target.age)){if(guess.age===target.age)matches.push(`But you’re both ${guess.age}.`);else mismatches.push(target.age>guess.age?'You’re looking for someone a bit older.':'You’re looking for someone a bit younger.')}const sharedTrophy=targetTrophies.find(trophy=>guessTrophies.some(other=>norm(trophy)===norm(other)));if(sharedTrophy)matches.push(`But ${sharedTrophy} is on both honours lists.`);else{const unmatchedTrophy=guessTrophies.find(trophy=>!targetTrophies.some(other=>norm(trophy)===norm(other)));if(unmatchedTrophy)mismatches.push(`You haven’t won the ${unmatchedTrophy}.`)}const hints=matches.length?matches:mismatches;return hints.length?hints[(Math.max(1,attempt)-1)%hints.length]:''}
+function playerHint(attempt,name){const guess=players.find(x=>x.name===name),target=targetPlayer;if(!guess||!target)return '';const matches=[],mismatches=[],sameClub=(a,b)=>norm(a)===norm(b),article=x=>/^[aeiou]/i.test(x.trim())?'an':'a',targetClubs=clubEntries(target),guessClubs=clubEntries(guess),targetTrophies=trophyEntries(target),guessTrophies=trophyEntries(guess);const sharedClub=targetClubs.find(club=>guessClubs.some(other=>sameClub(club,other)));if(sharedClub)matches.push(`But you have both played for ${sharedClub}.`);else{const unmatchedClub=[guess.club,...guessClubs].find(club=>club&&!targetClubs.some(other=>sameClub(club,other)));if(unmatchedClub)mismatches.push(`You’ve not even played for ${unmatchedClub}.`)}if(guess.position&&target.position){if(target.position===guess.position)matches.push(`But you both play as ${guess.position.toLowerCase()}s.`);else mismatches.push(`You’re not even ${article(guess.position)} ${guess.position.toLowerCase()}.`)}if(Number.isFinite(guess.age)&&Number.isFinite(target.age)){if(guess.age===target.age)matches.push(`But you’re both ${guess.age}.`);else mismatches.push(target.age>guess.age?'You’re looking for someone a bit older.':'You’re looking for someone a bit younger.')}const sharedTrophy=targetTrophies.find(trophy=>guessTrophies.some(other=>norm(trophy)===norm(other)));if(sharedTrophy)matches.push(`But the ${sharedTrophy} is on both honours lists.`);else{const unmatchedTrophy=guessTrophies.find(trophy=>!targetTrophies.some(other=>norm(trophy)===norm(other)));if(unmatchedTrophy)mismatches.push(`You haven’t won the ${unmatchedTrophy}.`)}const hints=matches.length?matches:mismatches;return hints.length?hints[(Math.max(1,attempt)-1)%hints.length]:''}
 let _difficulty=null;
 function publicQuestion(q){return q?{id:q.id,text:q.text,attribute:q.attribute}:null}
 return {

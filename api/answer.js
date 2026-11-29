@@ -15,7 +15,7 @@ module.exports = (req, res) => {
   const day = resolveDay(body.day);
   if (!day) return send(res, 400, { error: 'invalid day' });
   const { route, step } = body;
-  if (typeof route !== 'string' || !Number.isInteger(step) || step < 0 || step > 5) {
+  if (typeof route !== 'string' || !Number.isInteger(step) || step < 0 || step > (route === 'wild' ? 7 : 5)) {
     return send(res, 400, { error: 'invalid question' });
   }
   const engine = getEngine(day);

@@ -21,8 +21,8 @@ const routes=def=>ROUTE_META.map(m=>{
   return {id:m.id,name:m.name,blurb:m.blurb,questions:steps.map((r,i)=>({id:m.prefix+(i+1),text:r[0],attribute:r[1],expectedValue:r[2]}))};
 });
 
-// Wildcards: six stand-alone questions per day (one is offered each round alongside three route questions).
-const wild=rows=>{if(rows.length!==6)throw new Error('wild needs exactly 6 questions');return rows.map((r,i)=>({id:'w'+(i+1),text:r[0],attribute:r[1],expectedValue:r[2]}))};
+// Wildcards: eight stand-alone questions per day (one is offered each round alongside three route questions).
+const wild=rows=>{if(rows.length!==8)throw new Error('wild needs exactly 8 questions');return rows.map((r,i)=>({id:'w'+(i+1),text:r[0],attribute:r[1],expectedValue:r[2]}))};
 
 const DAILY=[
 {date:'2026-11-29',no:44,target:'Emiliano Martínez',routes:routes({
@@ -31,7 +31,7 @@ const DAILY=[
   ['Am I rated 84 or higher?','rating>=84',true],
   ['Have I won three or more major trophies?','trophies>=3',true],
   ['Am I rated 86 or higher?','rating>=86',false],
-  ['Have I won eight or more?','trophies>=8',false],
+  ['Have I won eight or more major trophies?','trophies>=8',false],
   ['Have I won the Champions League?','trophy:Champions League',false]],
  club:[
   ['Do I play my football in England right now?','curLeague:Premier League',true],
@@ -74,14 +74,16 @@ const DAILY=[
   ['Do I play in Italy right now?','curLeague:Serie A Enilive',false],
   ['Have I had a taste of life outside the top flight?','leagueBelowTopFlight',true],
   ['Do I play in France right now?',"curLeague:Ligue 1 McDonald's",false],
-  ['Have I played in La Liga?','leagueLaLiga',true]])},
+  ['Have I played in La Liga?','leagueLaLiga',true],
+  ['Have I played for three or more senior clubs?','clubs>=3',true],
+  ['Do I play in Germany right now?','curLeague:Bundesliga',false]])},
 {date:'2026-11-30',no:45,target:'Kevin De Bruyne',routes:routes({
  general:[
   ['Am I rated 80 or higher on the FIFA cards?','rating>=80',true],
   ['Am I rated 85 or higher?','rating>=85',true],
   ['Am I rated 87 or higher?','rating>=87',false],
   ['Have I won ten or more major trophies?','trophies>=10',true],
-  ['Have I won twenty-one or more?','trophies>=21',false],
+  ['Have I won twenty-one or more major trophies?','trophies>=21',false],
   ['Do I play in Germany right now?','curLeague:Bundesliga',false]],
  club:[
   ['Have I played in the Premier League?','leaguePremierLeague',true],
@@ -124,14 +126,16 @@ const DAILY=[
   ['Am I nimble, agility 70 or higher?','agility>=70',false],
   ['Am I tidy on the ball, 70+ for dribbling?','dri>=70',true],
   ['Am I right-footed?','rightFoot',true],
-  ['Do I play in France right now?',"curLeague:Ligue 1 McDonald's",false]])},
+  ['Do I play in France right now?',"curLeague:Ligue 1 McDonald's",false],
+  ['Could I defend a bit, 60+ for defending?','def>=60',true],
+  ['Do I play in Spain right now?','curLeague:LALIGA EA SPORTS',false]])},
 {date:'2026-12-01',no:46,target:'Virgil van Dijk',routes:routes({
  general:[
   ['Am I rated 80 or higher on the FIFA cards?','rating>=80',true],
   ['Am I rated 85 or higher?','rating>=85',true],
   ['Am I rated 90 or higher?','rating>=90',false],
   ['Have I won ten or more major trophies?','trophies>=10',true],
-  ['Have I won more than fifteen?','trophies>=16',false],
+  ['Have I won more than fifteen major trophies?','trophies>=16',false],
   ['Do I play in Germany right now?','curLeague:Bundesliga',false]],
  club:[
   ['Do I play my football in England right now?','curLeague:Premier League',true],
@@ -174,14 +178,16 @@ const DAILY=[
   ['Am I nimble, agility 70 or higher?','agility>=70',false],
   ['Do I have a decent shot, 60+ for shooting?','sho>=60',true],
   ['Have I played in three or more different leagues?','leagues>=3',false],
-  ['Am I tidy on the ball, 70+ for dribbling?','dri>=70',true]])},
+  ['Am I tidy on the ball, 70+ for dribbling?','dri>=70',true],
+  ['Can I pick a pass, 70+ for passing?','pas>=70',true],
+  ['Do I play in Spain right now?','curLeague:LALIGA EA SPORTS',false]])},
 {date:'2026-12-02',no:47,target:'Eberechi Eze',routes:routes({
  general:[
   ['Am I rated 80 or higher on the FIFA cards?','rating>=80',true],
   ['Am I rated 84 or higher?','rating>=84',true],
   ['Am I rated 85 or higher?','rating>=85',false],
   ['Have I won two or more major trophies?','trophies>=2',true],
-  ['Have I won three or more?','trophies>=3',false],
+  ['Have I won three or more major trophies?','trophies>=3',false],
   ['Do I play in Germany right now?','curLeague:Bundesliga',false]],
  club:[
   ['Do I play my football in England right now?','curLeague:Premier League',true],
@@ -224,7 +230,9 @@ const DAILY=[
   ['Am I nimble, agility 70 or higher?','agility>=70',true],
   ['Have I played in three or more different leagues?','leagues>=3',false],
   ['Have I played for three or more senior clubs?','clubs>=3',true],
-  ['Do I play in Italy right now?','curLeague:Serie A Enilive',false]])}
+  ['Do I play in Italy right now?','curLeague:Serie A Enilive',false],
+  ['Am I tidy on the ball, 70+ for dribbling?','dri>=70',true],
+  ['Do I play in Spain right now?','curLeague:LALIGA EA SPORTS',false]])}
 ];
 
 module.exports={DAILY,ROUTE_META};
