@@ -1,75 +1,203 @@
-// SERVER ONLY. Holds every day's questions and the hidden player. Never import this from index.html.
+// SERVER ONLY. Holds every day's question routes and the hidden player. Never import this from index.html.
 // Format and rules: see the am-i-drogba-questions skill. Questions live here, not in the page.
+//
+// A puzzle is 6 routes (General, Club, Position, Nationality, Achievements, Personal).
+// Each route is a ladder of 6 questions that start broad and get more specific.
+// The player picks a route, answers come back one at a time, and the next rung of THAT route unlocks.
+// Each rung is [text, attribute, expectedValue]; "yes" means the hidden player's value equals expectedValue.
 'use strict';
-const mk=(...sets)=>sets.map((s,si)=>s.map((r,i)=>({id:'s'+(si+1)+'q'+(i+1),text:r[0],attribute:r[1],expectedValue:r[2],isTrivia:i===3})));
-const DAILY=[
-{date:'2026-12-02',no:47,target:'Eberechi Eze',Q:[
-[
-{id:'s1q1',text:'Would my first family TV have been a flatscreen?',attribute:'firstTVFlatScreen',expectedValue:false,isTrivia:false},
-{id:'s1q2',text:'Have I lifted a major trophy?',attribute:'trophyAny',expectedValue:true,isTrivia:false},
-{id:'s1q3',text:'Have I played for five or more senior clubs?',attribute:'clubs5Plus',expectedValue:false,isTrivia:false},
-{id:'s1q4',text:'Do I usually pull the strings in midfield?',attribute:'positionCategory',expectedValue:'MID',isTrivia:true}],
-[
-{id:'s2q1',text:'Am I from a European Union country?',attribute:'euNationality',expectedValue:false,isTrivia:false},
-{id:'s2q2',text:'Have I got a pace rating of 73 or higher on my FIFA card?',attribute:'pace73Plus',expectedValue:true,isTrivia:false},
-{id:'s2q3',text:'Have I played in the Premier League?',attribute:'leaguePremierLeague',expectedValue:true,isTrivia:false},
-{id:'s2q4',text:'Have I taken the scenic route through exactly two leagues?',attribute:'leaguesExact2',expectedValue:true,isTrivia:true}],
-[
-{id:'s3q1',text:'Have I played for Crystal Palace?',attribute:'clubPalace',expectedValue:true,isTrivia:false},
-{id:'s3q2',text:'Have I played in Serie A?',attribute:'leagueSerieA',expectedValue:false,isTrivia:false},
-{id:'s3q3',text:'Am I currently at Arsenal?',attribute:'clubArsenal',expectedValue:true,isTrivia:false},
-{id:'s3q4',text:'Have I won a major trophy outside England?',attribute:'trophyOutsideEngland',expectedValue:false,isTrivia:true}],
-[
-{id:'s4q1',text:'Have I played in more than one league?',attribute:'leagues2Plus',expectedValue:true,isTrivia:false},
-{id:'s4q2',text:'Have I played in the Bundesliga?',attribute:'leagueBundesliga',expectedValue:false,isTrivia:false},
-{id:'s4q3',text:'Am I left-footed?',attribute:'leftFoot',expectedValue:false,isTrivia:false},
-{id:'s4q4',text:'Have I had a taste of life outside the top flight?',attribute:'leagueBelowTopFlight',expectedValue:true,isTrivia:true}],
-[
-{id:'s5q1',text:'Have I been rated 85 or higher on my FIFA card?',attribute:'rating85Plus',expectedValue:false,isTrivia:false},
-{id:'s5q2',text:'Am I listed as a central attacking midfielder?',attribute:'positionCode',expectedValue:'CAM',isTrivia:false},
-{id:'s5q3',text:'Have I won a trophy with a Premier League club?',attribute:'trophyPremierLeagueClub',expectedValue:true,isTrivia:false},
-{id:'s5q4',text:'Have I won a continental club trophy?',attribute:'trophyContinental',expectedValue:false,isTrivia:true}],
-[
-{id:'s6q1',text:'Am I listed as a midfielder?',attribute:'positionCategory',expectedValue:'MID',isTrivia:false},
-{id:'s6q2',text:'Have I played for a club outside England?',attribute:'leagueOutsideEngland',expectedValue:false,isTrivia:false},
-{id:'s6q3',text:'Have I played for Wycombe Wanderers?',attribute:'clubWycombe',expectedValue:true,isTrivia:false},
-{id:'s6q4',text:'Did I score the winner in Crystal Palace’s first FA Cup final victory?',attribute:'ezeCupWinner',expectedValue:true,isTrivia:true}]
-]},
-{date:'2026-11-27',no:42,target:'Harry Kane',Q:mk(
-[['Am I 30 or older?','age>=30',true],['Have I played for five or more senior clubs?','clubs5Plus',true],['Am I from England?','nation:England',true],['Do I usually lead the line up front?','positionCategory','FWD']],
-[['Am I currently playing in the Bundesliga?','curLeague:Bundesliga',true],['Have I got a pace rating of 73 or higher on my FIFA card?','pace73Plus',false],['Am I from a European Union country?','euNationality',false],['Have I done a proper tour of three leagues?','leagues>=3',true]],
-[['Have I played for Tottenham Hotspur?','club:Tottenham Hotspur',true],['Have I played for Chelsea?','clubChelsea',false],['Have I played for Leicester City?','club:Leicester City',true],['Did I have a loan spell at Millwall?','club:Millwall',true]],
-[['Have I played in the Premier League?','leaguePremierLeague',true],['Have I played in La Liga?','leagueLaLiga',false],['Am I left-footed?','leftFoot',false],['Have I had a taste of life outside the top flight?','leagueBelowTopFlight',true]],
-[['Have I been rated 90 or higher on my FIFA card?','rating>=90',true],['Have I won the Premier League?','trophy:Premier League',false],['Have I won the Bundesliga?','trophy:Bundesliga',true],['Have I won a continental club trophy?','trophyContinental',false]],
-[['Am I listed as a striker?','pos:ST',true],['Have I got a shooting rating of 90 or higher on my FIFA card?','sho>=90',true],['Am I currently at Bayern Munich?','cur:FC Bayern München',true],['Am I Tottenham’s all-time record goalscorer?','isTarget',true]])},
-{date:'2026-11-28',no:43,target:'Luka Modrić',Q:mk(
-[['Am I 35 or older?','age>=35',true],['Have I lifted a major trophy?','trophyAny',true],['Am I from a European Union country?','euNationality',true],['Do I usually pull the strings in midfield?','positionCategory','MID']],
-[['Have I got a pace rating of 73 or higher on my FIFA card?','pace73Plus',false],['Have I played in the Premier League?','leaguePremierLeague',true],['Am I currently playing in Italy?','curLeague:Serie A Enilive',true],['Have I played in four or more leagues?','leagues>=4',true]],
-[['Have I played for Real Madrid?','clubRealMadrid',true],['Have I played for Tottenham Hotspur?','club:Tottenham Hotspur',true],['Have I played for Chelsea?','clubChelsea',false],['Did I once go out on loan to Zrinjski Mostar?','club:Zrinjski Mostar',true]],
-[['Have I played in La Liga?','leagueLaLiga',true],['Have I played in the Bundesliga?','leagueBundesliga',false],['Am I left-footed?','leftFoot',false],['Have I played in the Croatian league?','league:Croatian Football League',true]],
-[['Have I been rated 90 or higher on my FIFA card?','rating>=90',false],['Have I won the Champions League?','trophy:UEFA Champions League',true],['Have I won more than ten major trophies?','trophies>=11',true],['Have I won the Premier League?','trophy:Premier League',false]],
-[['Am I listed as a central midfielder?','pos:CM',true],['Have I won the FIFA Club World Cup?','trophy:Club World Cup',true],['Am I currently at AC Milan?','cur:Milano FC',true],['Did I win the Ballon d’Or in 2018, ending the Messi–Ronaldo run?','isTarget',true]])},
-{date:'2026-11-29',no:44,target:'Emiliano Martínez',Q:mk(
-[['Am I 30 or older?','age>=30',true],['Have I lifted a major trophy?','trophyAny',true],['Have I played for five or more senior clubs?','clubs5Plus',true],['Do I wear gloves for a living?','positionCategory','GK']],
-[['Am I from a European Union country?','euNationality',false],['Have I played in the Premier League?','leaguePremierLeague',true],['Have I played in La Liga?','leagueLaLiga',true],['Have I played in three or more leagues?','leagues>=3',true]],
-[['Have I played for Arsenal?','clubArsenal',false],['Have I played for Chelsea?','clubChelsea',true],['Have I played for Manchester United?','club:Manchester United',false],['Did I go out on loan to Rotherham United?','club:Rotherham United',true]],
-[['Have I played in the Bundesliga?','leagueBundesliga',false],['Have I played in Serie A?','leagueSerieA',false],['Am I left-footed?','leftFoot',false],['Have I had a taste of life outside the top flight?','leagueBelowTopFlight',true]],
-[['Have I won the FA Cup?','trophyFACup',true],['Have I won the Premier League?','trophy:Premier League',false],['Have I won a continental club trophy?','trophyContinental',true],['Have I won the World Cup?','trophyWorldCup',true]],
-[['Am I from Argentina?','nation:Argentina',true],['Am I currently playing in England?','curLeague:Premier League',true],['Have I won the Copa América?','trophy:Copa América',true],['Did I save a penalty in a World Cup final shootout?','isTarget',true]])},
-{date:'2026-11-30',no:45,target:'Kevin De Bruyne',Q:mk(
-[['Am I 30 or older?','age>=30',true],['Am I from a European Union country?','euNationality',true],['Would my first family TV have been a flatscreen?','firstTVFlatScreen',false],['Do I usually pull the strings in midfield?','positionCategory','MID']],
-[['Have I got a pace rating of 73 or higher on my FIFA card?','pace73Plus',false],['Have I played in the Premier League?','leaguePremierLeague',true],['Am I currently playing in Italy?','curLeague:Serie A Enilive',true],['Have I played in four or more leagues?','leagues>=4',true]],
-[['Have I played for Chelsea?','clubChelsea',true],['Have I played for Manchester City?','club:Manchester City',true],['Have I played for Liverpool?','club:Liverpool',false],['Did I spend time at Werder Bremen?','club:Werder Bremen',true]],
-[['Have I played in the Bundesliga?','leagueBundesliga',true],['Have I played in La Liga?','leagueLaLiga',false],['Am I left-footed?','leftFoot',false],['Have I played in the Belgian Pro League?','league:Belgian Pro League',true]],
-[['Have I won the Premier League?','trophy:Premier League',true],['Have I won the FA Cup?','trophyFACup',true],['Have I been rated 90 or higher on my FIFA card?','rating>=90',false],['Have I won 15 or more major trophies?','trophies>=15',true]],
-[['Have I got a five-star weak foot on my FIFA card?','weak>=5',true],['Am I listed as a central attacking midfielder?','pos:CAM',true],['Am I currently at Napoli?','cur:SSC Napoli',true],['Did I equal the Premier League record for assists in a season?','isTarget',true]])},
-{date:'2026-12-01',no:46,target:'Virgil van Dijk',Q:mk(
-[['Am I 30 or older?','age>=30',true],['Have I played for five or more senior clubs?','clubs5Plus',false],['Have I lifted a major trophy?','trophyAny',true],['Do I usually hold the back line together?','positionCategory','DEF']],
-[['Have I got a pace rating of 73 or higher on my FIFA card?','pace73Plus',false],['Have I played in the Premier League?','leaguePremierLeague',true],['Have I played in Scotland?','league:Scottish Premiership',true],['Have I taken the scenic route through exactly two leagues?','leaguesExact2',true]],
-[['Have I played for Liverpool?','club:Liverpool',true],['Have I played for Manchester United?','club:Manchester United',false],['Have I played for Southampton?','club:Southampton',true],['Did I begin my senior career at Groningen?','club:Groningen',true]],
-[['Have I played in La Liga?','leagueLaLiga',false],['Have I played in the Bundesliga?','leagueBundesliga',false],['Am I left-footed?','leftFoot',false],['Have I had a taste of life outside the top flight?','leagueBelowTopFlight',false]],
-[['Have I been rated 85 or higher on my FIFA card?','rating>=85',true],['Have I won the Premier League?','trophy:Premier League',true],['Have I won the FA Cup?','trophyFACup',true],['Have I won a continental club trophy?','trophyContinental',true]],
-[['Am I listed as a centre-back?','pos:CB',true],['Have I won a trophy in Scotland?','trophy:Scottish Premiership',true],['Am I currently at Liverpool?','cur:Liverpool',true],['Was I the PFA Players’ Player of the Year in 2019?','isTarget',true]])}
+
+const ROUTE_META=[
+  {id:'general',name:'General',blurb:'Overall standing',prefix:'g'},
+  {id:'club',name:'Club',blurb:'Where I play',prefix:'c'},
+  {id:'position',name:'Position',blurb:'How I play',prefix:'p'},
+  {id:'nationality',name:'Nationality',blurb:'Where I’m from',prefix:'n'},
+  {id:'achievements',name:'Achievements',blurb:'What I’ve won',prefix:'a'},
+  {id:'personal',name:'Personal',blurb:'Age and era',prefix:'r'}
 ];
-DAILY.sort((a,b)=>a.date<b.date?-1:1);
-module.exports={DAILY};
+const routes=def=>ROUTE_META.map(m=>{
+  const steps=def[m.id];
+  if(!steps||steps.length!==6)throw new Error('route '+m.id+' needs exactly 6 questions');
+  return {id:m.id,name:m.name,blurb:m.blurb,questions:steps.map((r,i)=>({id:m.prefix+(i+1),text:r[0],attribute:r[1],expectedValue:r[2]}))};
+});
+
+const DAILY=[
+{date:'2026-11-29',no:44,target:'Emiliano Martínez',routes:routes({
+ general:[
+  ['Am I rated 80 or higher on the FIFA cards?','rating>=80',true],
+  ['Am I rated 84 or higher?','rating>=84',true],
+  ['Have I won three or more major trophies?','trophies>=3',true],
+  ['Am I rated 86 or higher?','rating>=86',false],
+  ['Have I won eight or more?','trophies>=8',false],
+  ['Have I won the Champions League?','trophy:Champions League',false]],
+ club:[
+  ['Do I play my football in England right now?','curLeague:Premier League',true],
+  ['Have I played in Serie A?','leagueSerieA',false],
+  ['Have I played for five or more senior clubs?','clubs>=5',true],
+  ['Have I played in the Bundesliga?','leagueBundesliga',false],
+  ['Have I played for Manchester United, Liverpool, Man City or Spurs?','clubAny:Manchester United|Liverpool|Manchester City|Tottenham Hotspur',false],
+  ['Am I at Aston Villa right now?','cur:Aston Villa',true]],
+ position:[
+  ['Do I spend my time up front?','positionCategory','FWD'],
+  ['Am I a midfielder?','positionCategory','MID'],
+  ['Do I wear gloves for a living?','positionCategory','GK'],
+  ['Am I right-footed?','rightFoot',true],
+  ['Do I have a weaker foot rated 4 stars or better?','weak>=4',true],
+  ['Do I have a perfect 5-star weaker foot?','weak>=5',false]],
+ nationality:[
+  ['Am I from Europe?','continent:Europe',false],
+  ['Am I from South America?','continent:South America',true],
+  ['Am I Brazilian?','nation:Brazil',false],
+  ['Am I Argentine?','nation:Argentina',true],
+  ['Have I won an international trophy with my country?','trophyInternational',true],
+  ['Have I won the World Cup?','trophyWorldCup',true]],
+ achievements:[
+  ['Have I lifted a major trophy?','trophyAny',true],
+  ['Have I won the Premier League?','trophy:Premier League',false],
+  ['Have I won the FA Cup?','trophy:FA Cup',true],
+  ['Have I won La Liga?','trophy:La Liga',false],
+  ['Have I won the Europa League?','trophy:Europa League',true],
+  ['Have I won the Copa América?','trophy:Copa América',true]],
+ personal:[
+  ['Was my first family TV a flatscreen?','firstTVFlatScreen',false],
+  ['Would I remember 9/11?','age>=30',true],
+  ['Would I remember the 1998 World Cup?','age>=33',true],
+  ['Would I remember Euro 96?','age>=34',true],
+  ['Was I born before the Premier League began in 1992?','age>=35',false],
+  ['Do I have flair, 3-star skill moves or better?','skill>=3',false]]
+})},
+{date:'2026-11-30',no:45,target:'Kevin De Bruyne',routes:routes({
+ general:[
+  ['Am I rated 80 or higher on the FIFA cards?','rating>=80',true],
+  ['Am I rated 85 or higher?','rating>=85',true],
+  ['Am I rated 87 or higher?','rating>=87',false],
+  ['Have I won ten or more major trophies?','trophies>=10',true],
+  ['Have I won twenty-one or more?','trophies>=21',false],
+  ['Do I play in Germany right now?','curLeague:Bundesliga',false]],
+ club:[
+  ['Have I played in the Premier League?','leaguePremierLeague',true],
+  ['Do I play in England right now?','curLeague:Premier League',false],
+  ['Have I played in La Liga?','leagueLaLiga',false],
+  ['Have I played for seven or more senior clubs?','clubs>=7',false],
+  ['Have I played for Manchester City?','club:Manchester City',true],
+  ['Am I at Napoli right now?','cur:SSC Napoli',true]],
+ position:[
+  ['Do I spend my time up front?','positionCategory','FWD'],
+  ['Am I a defender?','positionCategory','DEF'],
+  ['Am I a midfielder?','positionCategory','MID'],
+  ['Do I play just behind the striker, as a number 10?','pos:CAM',true],
+  ['Do I have 4-star skill moves or better?','skill>=4',true],
+  ['Do I have a perfect 5-star weaker foot?','weak>=5',true]],
+ nationality:[
+  ['Am I from Europe?','continent:Europe',true],
+  ['Am I from the European Union?','euNationality',true],
+  ['Am I from Southern Europe?','nationAny:Spain|Italy|Portugal|Greece|Croatia|Serbia|Slovenia|Albania|Bosnia and Herzegovina|Montenegro|North Macedonia|Kosovo|Bulgaria|Romania|Turkey',false],
+  ['Am I from Central or Northern Europe, like Germany or France?','nationAny:Germany|Austria|Switzerland|Poland|Czech Republic|Hungary|Slovakia|France|Denmark|Sweden|Norway',false],
+  ['Am I from the Low Countries?','nationAny:Belgium|Holland|Luxembourg',true],
+  ['Am I Belgian?','nation:Belgium',true]],
+ achievements:[
+  ['Have I lifted a major trophy?','trophyAny',true],
+  ['Have I won La Liga?','trophy:La Liga',false],
+  ['Have I won the Premier League?','trophy:Premier League',true],
+  ['Have I won a European club trophy?','trophyContinental',true],
+  ['Have I won the Europa League?','trophy:Europa League',false],
+  ['Have I won an international trophy?','trophyInternational',false]],
+ personal:[
+  ['Was my first family TV a flatscreen?','firstTVFlatScreen',false],
+  ['Would I remember 9/11?','age>=30',true],
+  ['Would I remember the 1998 World Cup?','age>=33',true],
+  ['Was I born before the Premier League began in 1992?','age>=35',true],
+  ['Would I remember Italia 90?','age>=36',false],
+  ['Am I left-footed?','leftFoot',false]]
+})},
+{date:'2026-12-01',no:46,target:'Virgil van Dijk',routes:routes({
+ general:[
+  ['Am I rated 80 or higher on the FIFA cards?','rating>=80',true],
+  ['Am I rated 85 or higher?','rating>=85',true],
+  ['Am I rated 90 or higher?','rating>=90',false],
+  ['Have I won ten or more major trophies?','trophies>=10',true],
+  ['Have I won more than fifteen?','trophies>=16',false],
+  ['Do I play in Germany right now?','curLeague:Bundesliga',false]],
+ club:[
+  ['Do I play my football in England right now?','curLeague:Premier League',true],
+  ['Have I played in the Championship?','leagueChampionship',false],
+  ['Have I played for five or more senior clubs?','clubs>=5',false],
+  ['Have I played in Scotland?','league:Scottish Premiership',true],
+  ['Have I played for Man United, Man City, Chelsea, Arsenal or Spurs?','clubAny:Manchester United|Manchester City|Chelsea|Arsenal|Tottenham Hotspur',false],
+  ['Am I at Liverpool right now?','cur:Liverpool',true]],
+ position:[
+  ['Do I spend my time up front?','positionCategory','FWD'],
+  ['Am I a midfielder?','positionCategory','MID'],
+  ['Am I a defender?','positionCategory','DEF'],
+  ['Do I play in the middle of the back line?','pos:CB',true],
+  ['Am I right-footed?','rightFoot',true],
+  ['Do I have a weaker foot rated 4 stars or better?','weak>=4',false]],
+ nationality:[
+  ['Am I from Europe?','continent:Europe',true],
+  ['Am I from the European Union?','euNationality',true],
+  ['Am I from Southern Europe?','nationAny:Spain|Italy|Portugal|Greece|Croatia|Serbia|Slovenia|Albania|Bosnia and Herzegovina|Montenegro|North Macedonia|Kosovo|Bulgaria|Romania|Turkey',false],
+  ['Am I from Central or Northern Europe, like Germany or France?','nationAny:Germany|Austria|Switzerland|Poland|Czech Republic|Hungary|Slovakia|France|Denmark|Sweden|Norway',false],
+  ['Am I from the Low Countries?','nationAny:Belgium|Holland|Luxembourg',true],
+  ['Am I Dutch?','nation:Holland',true]],
+ achievements:[
+  ['Have I lifted a major trophy?','trophyAny',true],
+  ['Have I won La Liga?','trophy:La Liga',false],
+  ['Have I won the Premier League?','trophy:Premier League',true],
+  ['Have I won the Europa League?','trophy:Europa League',false],
+  ['Have I won a league title in Scotland?','trophy:Scottish Premiership',true],
+  ['Have I won the League Cup?','trophy:League Cup',true]],
+ personal:[
+  ['Was my first family TV a flatscreen?','firstTVFlatScreen',false],
+  ['Would I remember 9/11?','age>=30',true],
+  ['Would I remember the 1998 World Cup?','age>=33',true],
+  ['Was I born before the Premier League began in 1992?','age>=35',true],
+  ['Would I remember Italia 90?','age>=36',false],
+  ['Do I have flair, 3-star skill moves or better?','skill>=3',false]]
+})},
+{date:'2026-12-02',no:47,target:'Eberechi Eze',routes:routes({
+ general:[
+  ['Am I rated 80 or higher on the FIFA cards?','rating>=80',true],
+  ['Am I rated 84 or higher?','rating>=84',true],
+  ['Am I rated 85 or higher?','rating>=85',false],
+  ['Have I won two or more major trophies?','trophies>=2',true],
+  ['Have I won three or more?','trophies>=3',false],
+  ['Do I play in Germany right now?','curLeague:Bundesliga',false]],
+ club:[
+  ['Do I play my football in England right now?','curLeague:Premier League',true],
+  ['Have I spent time in the Championship?','leagueChampionship',true],
+  ['Have I played for five or more senior clubs?','clubs>=5',false],
+  ['Have I played for Chelsea, Man United, Liverpool, Man City or Spurs?','clubAny:Chelsea|Manchester United|Liverpool|Manchester City|Tottenham Hotspur',false],
+  ['Have I played in La Liga?','leagueLaLiga',false],
+  ['Am I at Arsenal right now?','cur:Arsenal',true]],
+ position:[
+  ['Do I spend my time up front?','positionCategory','FWD'],
+  ['Am I a defender?','positionCategory','DEF'],
+  ['Am I a midfielder?','positionCategory','MID'],
+  ['Do I play just behind the striker, as a number 10?','pos:CAM',true],
+  ['Do I have 4-star skill moves or better?','skill>=4',true],
+  ['Do I have a perfect 5-star weaker foot?','weak>=5',false]],
+ nationality:[
+  ['Am I from Europe?','continent:Europe',true],
+  ['Am I from the European Union?','euNationality',false],
+  ['Am I from the British Isles?','nationAny:England|Scotland|Wales|Northern Ireland|Republic of Ireland',true],
+  ['Am I Scottish, Welsh or Northern Irish?','nationAny:Scotland|Wales|Northern Ireland',false],
+  ['Am I English?','nation:England',true],
+  ['Do I play my club football in my home country?','playsAtHome',true]],
+ achievements:[
+  ['Have I lifted a major trophy?','trophyAny',true],
+  ['Have I won the League Cup?','trophy:League Cup',false],
+  ['Have I won the FA Cup?','trophy:FA Cup',true],
+  ['Have I won the Premier League?','trophy:Premier League',true],
+  ['Have I won a European club trophy?','trophyContinental',false],
+  ['Have I won an international trophy?','trophyInternational',false]],
+ personal:[
+  ['Do I remember the first iPhone launching in 2007?','age>=25',true],
+  ['Would I remember Greece winning Euro 2004?','age>=27',true],
+  ['Would I remember 9/11?','age>=30',false],
+  ['Would I remember the 2008 financial crash?','age>=28',true],
+  ['Would I remember the 2002 World Cup?','age>=29',false],
+  ['Am I left-footed?','leftFoot',false]]
+})}
+];
+
+module.exports={DAILY,ROUTE_META};

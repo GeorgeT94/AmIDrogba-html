@@ -1,7 +1,7 @@
 'use strict';
-// GET /api/puzzle            -> today's puzzle (questions only)
+// GET /api/puzzle            -> today's puzzle: the six routes, each with only its FIRST question
 // GET /api/puzzle?day=YYYY-MM-DD -> that day's puzzle, if it is today or earlier
-// The hidden player and the expected answers are NOT included.
+// The hidden player, the expected answers and the deeper questions are NOT included.
 const { getEngine, resolveDay } = require('./_lib/engine');
 const { send, allow } = require('./_lib/http');
 
@@ -11,9 +11,9 @@ module.exports = (req, res) => {
   if (!day) return send(res, 400, { error: 'invalid day' });
   const engine = getEngine(day);
   send(res, 200, {
-    day,                                   // the calendar day this game belongs to (used for the "already played" lock)
-    no: engine.no,                         // issue number
-    difficulty: engine.difficulty(),       // label shown on the start button
-    questions: engine.publicQuestions()    // 6 rounds x 4 questions: id, text, attribute, isTrivia
+    day,                              // the calendar day this game belongs to (used for the "already played" lock)
+    no: engine.no,                    // issue number
+    difficulty: engine.difficulty(),  // label shown on the start button
+    routes: engine.publicRoutes()     // [{ id, name, blurb, length, next: { id, text, attribute } }]
   });
 };
