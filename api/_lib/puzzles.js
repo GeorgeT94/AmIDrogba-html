@@ -1,14 +1,14 @@
 // SERVER ONLY. Holds every day's question routes and the hidden player. Never import this from index.html.
 // Format and rules: see the am-i-drogba-questions skill. Questions live here, not in the page.
 //
-// A puzzle is 6 routes (General, Club, Position, Nationality, Achievements, Personal).
+// A puzzle is 6 routes (Fun, Club, Position, Nationality, Achievements, Personal).
 // Each route is a ladder of 6 questions that start broad and get more specific.
 // The player picks a route, answers come back one at a time, and the next rung of THAT route unlocks.
 // Each rung is [text, attribute, expectedValue]; "yes" means the hidden player's value equals expectedValue.
 'use strict';
 
 const ROUTE_META=[
-  {id:'general',name:'General',blurb:'Overall standing',prefix:'g'},
+  {id:'fun',name:'Fun',blurb:'Just for fun',prefix:'f'},
   {id:'club',name:'Club',blurb:'Where I play',prefix:'c'},
   {id:'position',name:'Position',blurb:'How I play',prefix:'p'},
   {id:'nationality',name:'Nationality',blurb:'Where I’m from',prefix:'n'},
@@ -26,13 +26,13 @@ const wild=rows=>{if(rows.length!==8)throw new Error('wild needs exactly 8 quest
 
 const DAILY=[
 {date:'2026-11-29',no:44,target:'Emiliano Martínez',routes:routes({
- general:[
-  ['Am I rated 80 or higher on the FIFA cards?','rating>=80',true],
-  ['Am I rated 84 or higher?','rating>=84',true],
-  ['Have I won three or more major trophies?','trophies>=3',true],
-  ['Am I rated 86 or higher?','rating>=86',false],
-  ['Have I won eight or more major trophies?','trophies>=8',false],
-  ['Have I won the Champions League?','trophy:Champions League',false]],
+ fun:[
+  ['Do I have an accent or a squiggle somewhere in my name?','nameAccent',true],
+  ['Is my name three words or more?','nameWords>=3',false],
+  ['Is my first name longer than six letters?','firstLen>=7',true],
+  ['Is my first name longer than eight letters?','firstLen>=9',false],
+  ['Is my surname longer than seven letters?','surnameLen>=8',true],
+  ['Do I play in London right now?','curAny:Arsenal|Chelsea|Spurs|Crystal Palace|Brentford|Fulham|West Ham United',false]],
  club:[
   ['Do I play my football in England right now?','curLeague:Premier League',true],
   ['Have I played in Serie A?','leagueSerieA',false],
@@ -78,13 +78,13 @@ const DAILY=[
   ['Have I played for three or more senior clubs?','clubs>=3',true],
   ['Do I play in Germany right now?','curLeague:Bundesliga',false]])},
 {date:'2026-11-30',no:45,target:'Kevin De Bruyne',routes:routes({
- general:[
-  ['Am I rated 80 or higher on the FIFA cards?','rating>=80',true],
-  ['Am I rated 85 or higher?','rating>=85',true],
-  ['Am I rated 87 or higher?','rating>=87',false],
-  ['Have I won ten or more major trophies?','trophies>=10',true],
-  ['Have I won twenty-one or more major trophies?','trophies>=21',false],
-  ['Do I play in Germany right now?','curLeague:Bundesliga',false]],
+ fun:[
+  ['Do I have an accent or a squiggle somewhere in my name?','nameAccent',false],
+  ['Is my name three words or more?','nameWords>=3',true],
+  ['Does my first name start with a letter from A to M?','firstInitial:A-M',true],
+  ['Does my first name start with a vowel?','firstInitial:AEIOU',false],
+  ['Does my name have a Y in it?','nameHas:y',true],
+  ['Do I play in London right now?','curAny:Arsenal|Chelsea|Spurs|Crystal Palace|Brentford|Fulham|West Ham United',false]],
  club:[
   ['Have I played in the Premier League?','leaguePremierLeague',true],
   ['Do I play in England right now?','curLeague:Premier League',false],
@@ -130,13 +130,13 @@ const DAILY=[
   ['Could I defend a bit, 60+ for defending?','def>=60',true],
   ['Do I play in Spain right now?','curLeague:LALIGA EA SPORTS',false]])},
 {date:'2026-12-01',no:46,target:'Virgil van Dijk',routes:routes({
- general:[
-  ['Am I rated 80 or higher on the FIFA cards?','rating>=80',true],
-  ['Am I rated 85 or higher?','rating>=85',true],
-  ['Am I rated 90 or higher?','rating>=90',false],
-  ['Have I won ten or more major trophies?','trophies>=10',true],
-  ['Have I won more than fifteen major trophies?','trophies>=16',false],
-  ['Do I play in Germany right now?','curLeague:Bundesliga',false]],
+ fun:[
+  ['Do I have an accent or a squiggle somewhere in my name?','nameAccent',false],
+  ['Does my first name start with a letter from A to M?','firstInitial:A-M',false],
+  ['Do I play in London right now?','curAny:Arsenal|Chelsea|Spurs|Crystal Palace|Brentford|Fulham|West Ham United',false],
+  ['Is my first name longer than five letters?','firstLen>=6',true],
+  ['Does my name have a K in it?','nameHas:k',true],
+  ['Is my name three words or more?','nameWords>=3',true]],
  club:[
   ['Do I play my football in England right now?','curLeague:Premier League',true],
   ['Have I played in the Championship?','leagueChampionship',false],
@@ -182,13 +182,13 @@ const DAILY=[
   ['Can I pick a pass, 70+ for passing?','pas>=70',true],
   ['Do I play in Spain right now?','curLeague:LALIGA EA SPORTS',false]])},
 {date:'2026-12-02',no:47,target:'Eberechi Eze',routes:routes({
- general:[
-  ['Am I rated 80 or higher on the FIFA cards?','rating>=80',true],
-  ['Am I rated 84 or higher?','rating>=84',true],
-  ['Am I rated 85 or higher?','rating>=85',false],
-  ['Have I won two or more major trophies?','trophies>=2',true],
-  ['Have I won three or more major trophies?','trophies>=3',false],
-  ['Do I play in Germany right now?','curLeague:Bundesliga',false]],
+ fun:[
+  ['Do I have an accent or a squiggle somewhere in my name?','nameAccent',false],
+  ['Does my first name start with a letter from A to M?','firstInitial:A-M',true],
+  ['Does my first name start with a vowel?','firstInitial:AEIOU',true],
+  ['Is my first name longer than eight letters?','firstLen>=9',false],
+  ['Is my surname longer than three letters?','surnameLen>=4',false],
+  ['Do I play in London right now?','curAny:Arsenal|Chelsea|Spurs|Crystal Palace|Brentford|Fulham|West Ham United',true]],
  club:[
   ['Do I play my football in England right now?','curLeague:Premier League',true],
   ['Have I spent time in the Championship?','leagueChampionship',true],
