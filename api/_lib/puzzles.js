@@ -62,12 +62,12 @@ const DAILY=[
   ['Have I won the Europa League?','trophy:Europa League',true],
   ['Have I won the Copa América?','trophy:Copa América',true]],
  personal:[
-  ['Was my first family TV a flatscreen?','firstTVFlatScreen',false],
-  ['Would I remember 9/11?','age>=30',true],
-  ['Would I remember the 1998 World Cup?','age>=33',true],
-  ['Would I remember Euro 96?','age>=34',true],
-  ['Was I born before the Premier League began in 1992?','age>=35',false],
-  ['Do I have flair, 3-star skill moves or better?','skill>=3',false]]
+  ['Am I over 34?','age>=35',false],
+  ['Am I quick?','pac>=73',true],
+  ['Am I a good passer?','pas>=67',true],
+  ['Am I a good dribbler?','dri>=72',true],
+  ['Do I have a good shot?','sho>=64',true],
+  ['Am I good in the tackle?','def>=63',false]]
 }),wild:wild([
   ['Am I from an EU country?','euNationality',false],
   ['Have I played in three or more different leagues?','leagues>=3',true],
@@ -114,21 +114,21 @@ const DAILY=[
   ['Have I won the Europa League?','trophy:Europa League',false],
   ['Have I won an international trophy?','trophyInternational',false]],
  personal:[
-  ['Was my first family TV a flatscreen?','firstTVFlatScreen',false],
-  ['Would I remember 9/11?','age>=30',true],
-  ['Would I remember the 1998 World Cup?','age>=33',true],
-  ['Was I born before the Premier League began in 1992?','age>=35',true],
-  ['Would I remember Italia 90?','age>=36',false],
-  ['Am I left-footed?','leftFoot',false]]
+  ['Am I over 35?','age>=36',false],
+  ['Am I quick?','pac>=73',false],
+  ['Am I a good passer?','pas>=67',true],
+  ['Am I a good dribbler?','dri>=72',true],
+  ['Do I have a good shot?','sho>=64',true],
+  ['Am I good in the tackle?','def>=63',true]]
 }),wild:wild([
-  ['Am I quick, with pace 73 or better on the FIFA cards?','pace73Plus',false],
   ['Have I played in three or more different leagues?','leagues>=3',true],
-  ['Am I nimble, agility 70 or higher?','agility>=70',false],
-  ['Am I tidy on the ball, 70+ for dribbling?','dri>=70',true],
   ['Am I right-footed?','rightFoot',true],
   ['Do I play in France right now?',"curLeague:Ligue 1 McDonald's",false],
-  ['Could I defend a bit, 60+ for defending?','def>=60',true],
-  ['Do I play in Spain right now?','curLeague:LALIGA EA SPORTS',false]])},
+  ['Do I play in Spain right now?','curLeague:LALIGA EA SPORTS',false],
+  ['Do I play in Germany right now?','curLeague:Bundesliga',false],
+  ['Have I played for four or more senior clubs?','clubs>=4',true],
+  ['Have I played in two or more leagues?','leagues>=2',true],
+  ['Do I play my club football in my home country?','playsAtHome',false]])},
 {date:'2026-12-01',no:46,target:'Virgil van Dijk',routes:routes({
  fun:[
   ['Do I have an accent or a squiggle somewhere in my name?','nameAccent',false],
@@ -166,21 +166,21 @@ const DAILY=[
   ['Have I won a league title in Scotland?','trophy:Scottish Premiership',true],
   ['Have I won the League Cup?','trophy:League Cup',true]],
  personal:[
-  ['Was my first family TV a flatscreen?','firstTVFlatScreen',false],
-  ['Would I remember 9/11?','age>=30',true],
-  ['Would I remember the 1998 World Cup?','age>=33',true],
-  ['Was I born before the Premier League began in 1992?','age>=35',true],
-  ['Would I remember Italia 90?','age>=36',false],
-  ['Do I have flair, 3-star skill moves or better?','skill>=3',false]]
+  ['Am I over 30?','age>=31',true],
+  ['Am I quick?','pac>=73',false],
+  ['Am I a good passer?','pas>=67',true],
+  ['Am I a good dribbler?','dri>=72',false],
+  ['Do I have a good shot?','sho>=64',false],
+  ['Am I good in the tackle?','def>=63',true]]
 }),wild:wild([
-  ['Am I quick, with pace 73 or better on the FIFA cards?','pace73Plus',false],
   ['Have I played for three or more senior clubs?','clubs>=3',true],
-  ['Am I nimble, agility 70 or higher?','agility>=70',false],
-  ['Do I have a decent shot, 60+ for shooting?','sho>=60',true],
   ['Have I played in three or more different leagues?','leagues>=3',false],
-  ['Am I tidy on the ball, 70+ for dribbling?','dri>=70',true],
-  ['Can I pick a pass, 70+ for passing?','pas>=70',true],
-  ['Do I play in Spain right now?','curLeague:LALIGA EA SPORTS',false]])},
+  ['Do I play in Spain right now?','curLeague:LALIGA EA SPORTS',false],
+  ['Do I play in Germany right now?','curLeague:Bundesliga',false],
+  ['Do I play in France right now?',"curLeague:Ligue 1 McDonald's",false],
+  ['Do I play in Italy right now?','curLeague:Serie A Enilive',false],
+  ['Have I played for four or more senior clubs?','clubs>=4',true],
+  ['Have I played in two or more leagues?','leagues>=2',true]])},
 {date:'2026-12-02',no:47,target:'Eberechi Eze',routes:routes({
  fun:[
   ['Do I have an accent or a squiggle somewhere in my name?','nameAccent',false],
@@ -218,21 +218,73 @@ const DAILY=[
   ['Have I won a European club trophy?','trophyContinental',false],
   ['Have I won an international trophy?','trophyInternational',false]],
  personal:[
-  ['Do I remember the first iPhone launching in 2007?','age>=25',true],
-  ['Would I remember Greece winning Euro 2004?','age>=27',true],
-  ['Would I remember 9/11?','age>=30',false],
-  ['Would I remember the 2008 financial crash?','age>=28',true],
-  ['Would I remember the 2002 World Cup?','age>=29',false],
-  ['Am I left-footed?','leftFoot',false]]
+  ['Am I over 28?','age>=29',false],
+  ['Am I quick?','pac>=73',true],
+  ['Am I a good passer?','pas>=67',true],
+  ['Am I a good dribbler?','dri>=72',true],
+  ['Do I have a good shot?','sho>=64',true],
+  ['Am I good in the tackle?','def>=63',false]]
 }),wild:wild([
-  ['Am I quick, with pace 73 or better on the FIFA cards?','pace73Plus',true],
-  ['Could I defend a bit, 60+ for defending?','def>=60',false],
-  ['Am I nimble, agility 70 or higher?','agility>=70',true],
   ['Have I played in three or more different leagues?','leagues>=3',false],
   ['Have I played for three or more senior clubs?','clubs>=3',true],
   ['Do I play in Italy right now?','curLeague:Serie A Enilive',false],
-  ['Am I tidy on the ball, 70+ for dribbling?','dri>=70',true],
-  ['Do I play in Spain right now?','curLeague:LALIGA EA SPORTS',false]])}
+  ['Do I play in Spain right now?','curLeague:LALIGA EA SPORTS',false],
+  ['Do I play in Germany right now?','curLeague:Bundesliga',false],
+  ['Do I play in France right now?',"curLeague:Ligue 1 McDonald's",false],
+  ['Have I played for four or more senior clubs?','clubs>=4',true],
+  ['Have I played in two or more leagues?','leagues>=2',true]])},
+{date:'2026-12-03',no:48,target:'Lamine Yamal',routes:routes({
+ fun:[
+  ['Do I have an accent or a squiggle somewhere in my name?','nameAccent',false],
+  ['Does my first name start with a letter from A to M?','firstInitial:A-M',true],
+  ['Is my first name longer than five letters?','firstLen>=6',true],
+  ['Is my first name longer than six letters?','firstLen>=7',false],
+  ['Is my surname longer than five letters?','surnameLen>=6',false],
+  ['Does my name have a double letter in it?','nameDouble',false]],
+ club:[
+  ['Do I play my football in Spain right now?','curLeague:LALIGA EA SPORTS',true],
+  ['Do I play in the north of Spain?','curAny:Athletic Club|CA Osasuna|Celta|D. Alavés|R. Racing Club|Real Sociedad|RC Deportivo',false],
+  ['Do I play in Madrid?','curAny:Real Madrid|Atlético de Madrid|Getafe CF|Rayo Vallecano',false],
+  ['Do I play in Catalonia?','curAny:FC Barcelona|RCD Espanyol',true],
+  ['Am I at Barcelona right now?','cur:FC Barcelona',true],
+  ['Have I played in two or more leagues?','leagues>=2',false]],
+ position:[
+  ['Do I spend my time up front?','positionCategory','FWD'],
+  ['Do I play through the middle as a number 9?','pos:ST',false],
+  ['Do I play on the left wing?','pos:LW',false],
+  ['Do I play out on the right wing?','pos:RW',true],
+  ['Am I left-footed?','leftFoot',true],
+  ['Do I have a strong weaker foot?','weak>=4',false]],
+ nationality:[
+  ['Am I from Europe?','continent:Europe',true],
+  ['Am I from the British Isles?','nationAny:England|Scotland|Wales|Northern Ireland|Republic of Ireland',false],
+  ['Am I from Southern Europe?','nationAny:Spain|Portugal|Italy|Greece|Croatia|Slovenia|Serbia|Albania|North Macedonia|Montenegro|Bosnia and Herzegovina',true],
+  ['Am I Italian or Portuguese?','nationAny:Italy|Portugal',false],
+  ['Am I Spanish?','nation:Spain',true],
+  ['Have I won an international trophy with my country?','trophyInternational',true]],
+ achievements:[
+  ['Have I lifted a major trophy?','trophyAny',true],
+  ['Have I won the Premier League?','trophy:Premier League',false],
+  ['Have I won a European club trophy?','trophyContinental',false],
+  ['Have I won La Liga?','trophy:La Liga',true],
+  ['Have I won Serie A?','trophy:Serie A',false],
+  ['Have I won the League Cup?','trophy:League Cup',false]],
+ personal:[
+  ['Am I over 25?','age>=26',false],
+  ['Am I quick?','pac>=73',true],
+  ['Am I a good passer?','pas>=67',true],
+  ['Am I a good dribbler?','dri>=72',true],
+  ['Do I have a good shot?','sho>=64',true],
+  ['Am I good in the tackle?','def>=63',false]]
+}),wild:wild([
+  ['Am I nimble, quick to turn?','agility>=70',true],
+  ['Have I played for three or more senior clubs?','clubs>=3',false],
+  ['Do I play my club football in my home country?','playsAtHome',true],
+  ['Do I play in Italy right now?','curLeague:Serie A Enilive',false],
+  ['Do I play in Germany right now?','curLeague:Bundesliga',false],
+  ['Do I play in the Premier League right now?','curLeague:Premier League',false],
+  ['Have I played in La Liga?','leagueLaLiga',true],
+  ['Have I played in the Bundesliga?','leagueBundesliga',false]])}
 ];
 
 module.exports={DAILY,ROUTE_META};
