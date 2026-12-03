@@ -1,8 +1,9 @@
 'use strict';
-// POST /api/guess  { day, name, attempt }  -> { correct, hint, reveal? }
+// POST /api/guess  { day, name, attempt, known }  -> { correct, hint, fact, routes, redundantWild, reveal? }
 // `reveal` (the player's name, nationality, club, position) is only sent when the guess is right or it was the last guess.
 const { getEngine, resolveDay, players, MAX_GUESSES } = require('./_lib/engine');
 const { send, readBody, allow } = require('./_lib/http');
+const { cleanKnown } = require('./_lib/known');
 
 const KNOWN_NAMES = new Set(players.map(p => p.name));
 
@@ -22,7 +23,16 @@ module.exports = (req, res) => {
 
   const engine = getEngine(day);
   const correct = name === engine.targetName;
-  const out = { correct, hint: correct ? '' : engine.playerHint(attempt, name) };
+  const h = correct ? null : engine.hintObj(attempt, name);
+  const out = { correct, hint: h ? h.text : '', fact: h ? h.fact : null };
+  if (!correct) {
+    // Hints are real clues: tell the browser how to narrow the contenders, and which questions the hint has made pointless.
+    const known = cleanKnown(body.known);
+    known.guesses = [...known.guesses.filter(n => n !== name), name];
+    const analysis = engine.analyse(known);
+    out.routes = analysis.routes;
+    out.redundantWild = analysis.redundantWild;
+  }
   if (correct || attempt >= MAX_GUESSES) {
     const t = engine.targetPlayer;
     out.reveal = { name: t.name, nationality: t.nationality, club: t.club, positionCode: t.positionCode };

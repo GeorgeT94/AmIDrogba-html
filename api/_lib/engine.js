@@ -60,12 +60,57 @@ let engineFinalPool=null;
 
 function clubEntries(p){const all=[p.club||'',...(p.clubsPlayedFor||'').split(' | ').map(x=>x.replace(/\s*\([^)]*\)\s*$/,''))];return [...new Set(all.map(x=>x.trim()).filter(Boolean))]}
 function trophyEntries(p){return (p.majorTrophiesRecorded||'').split(' | ').map(x=>x.replace(/^\d{4}\s+/,'').replace(/\s*\([^)]*\)\s*$/,'').trim()).filter(Boolean)}
-function playerHint(attempt,name){const guess=players.find(x=>x.name===name),target=targetPlayer;if(!guess||!target)return '';const matches=[],mismatches=[],sameClub=(a,b)=>norm(a)===norm(b),article=x=>/^[aeiou]/i.test(x.trim())?'an':'a',targetClubs=clubEntries(target),guessClubs=clubEntries(guess),targetTrophies=trophyEntries(target),guessTrophies=trophyEntries(guess);const sharedClub=targetClubs.find(club=>guessClubs.some(other=>sameClub(club,other)));if(sharedClub)matches.push(`But you have both played for ${sharedClub}.`);else{const unmatchedClub=[guess.club,...guessClubs].find(club=>club&&!targetClubs.some(other=>sameClub(club,other)));if(unmatchedClub)mismatches.push(`You’ve not even played for ${unmatchedClub}.`)}if(guess.position&&target.position){if(target.position===guess.position)matches.push(`But you both play as ${guess.position.toLowerCase()}s.`);else mismatches.push(`You’re not even ${article(guess.position)} ${guess.position.toLowerCase()}.`)}if(Number.isFinite(guess.age)&&Number.isFinite(target.age)){if(guess.age===target.age)matches.push(`But you’re both ${guess.age}.`);else mismatches.push(target.age>guess.age?'You’re looking for someone a bit older.':'You’re looking for someone a bit younger.')}const sharedTrophy=targetTrophies.find(trophy=>guessTrophies.some(other=>norm(trophy)===norm(other)));if(sharedTrophy)matches.push(`But the ${sharedTrophy} is on both honours lists.`);else{const unmatchedTrophy=guessTrophies.find(trophy=>!targetTrophies.some(other=>norm(trophy)===norm(other)));if(unmatchedTrophy)mismatches.push(`You haven’t won the ${unmatchedTrophy}.`)}const hints=matches.length?matches:mismatches;return hints.length?hints[(Math.max(1,attempt)-1)%hints.length]:''}
+// One hint per wrong guess, chosen from what the guess has in common with the hidden player (or, failing that, what it lacks).
+// Each hint is returned as text AND as a machine-readable fact so the game can use it to narrow the contenders.
+function hintObj(attempt,name){
+  const guess=players.find(x=>x.name===name),target=targetPlayer;if(!guess||!target)return null;
+  const matches=[],mismatches=[],sameName=(a,b)=>norm(a)===norm(b),article=x=>/^[aeiou]/i.test(x.trim())?'an':'a';
+  const targetClubs=clubEntries(target),guessClubs=clubEntries(guess),targetTrophies=trophyEntries(target),guessTrophies=trophyEntries(guess);
+  const sharedClub=targetClubs.find(club=>guessClubs.some(other=>sameName(club,other)));
+  if(sharedClub)matches.push({text:`But you have both played for ${sharedClub}.`,fact:{k:'club',v:sharedClub,yes:true}});
+  else{const unmatchedClub=[guess.club,...guessClubs].find(club=>club&&!targetClubs.some(other=>sameName(club,other)));if(unmatchedClub)mismatches.push({text:`You’ve not even played for ${unmatchedClub}.`,fact:{k:'club',v:unmatchedClub,yes:false}})}
+  if(guess.position&&target.position){
+    if(target.position===guess.position)matches.push({text:`But you both play as ${guess.position.toLowerCase()}s.`,fact:{k:'pos',v:guess.position,yes:true}});
+    else mismatches.push({text:`You’re not even ${article(guess.position)} ${guess.position.toLowerCase()}.`,fact:{k:'pos',v:guess.position,yes:false}})}
+  if(Number.isFinite(guess.age)&&Number.isFinite(target.age)){
+    if(guess.age===target.age)matches.push({text:`But you’re both ${guess.age}.`,fact:{k:'age',op:'eq',v:guess.age}});
+    else mismatches.push(target.age>guess.age?{text:'You’re looking for someone a bit older.',fact:{k:'age',op:'gt',v:guess.age}}:{text:'You’re looking for someone a bit younger.',fact:{k:'age',op:'lt',v:guess.age}})}
+  const sharedTrophy=targetTrophies.find(trophy=>guessTrophies.some(other=>sameName(trophy,other)));
+  if(sharedTrophy)matches.push({text:`But the ${sharedTrophy} is on both honours lists.`,fact:{k:'trophy',v:sharedTrophy,yes:true}});
+  else{const unmatchedTrophy=guessTrophies.find(trophy=>!targetTrophies.some(other=>sameName(trophy,other)));if(unmatchedTrophy)mismatches.push({text:`You haven’t won the ${unmatchedTrophy}.`,fact:{k:'trophy',v:unmatchedTrophy,yes:false}})}
+  const hints=matches.length?matches:mismatches;
+  return hints.length?hints[(Math.max(1,attempt)-1)%hints.length]:null}
+function playerHint(attempt,name){const h=hintObj(attempt,name);return h?h.text:''}
+// Does player p fit a hint fact? (The browser has an identical copy of this so it can narrow the contenders.)
+function factHolds(p,f){
+  switch(f.k){
+    case 'club':{const has=clubEntries(p).some(c=>norm(c)===norm(f.v));return f.yes?has:!has}
+    case 'trophy':{const has=trophyEntries(p).some(t=>norm(t)===norm(f.v));return f.yes?has:!has}
+    case 'pos':{const same=p.position===f.v;return f.yes?same:!same}
+    case 'age':{if(!Number.isFinite(p.age))return true;return f.op==='eq'?p.age===f.v:f.op==='gt'?p.age>f.v:p.age<f.v}
+  }return true}
+// What does the player already know? Rebuild the contenders from the questions they asked and the hints their guesses earned,
+// then work out which questions would no longer tell them anything (every contender gives the same answer, or very nearly).
+// known = { routes:{id:[steps asked]}, wild:[wild indexes asked], guesses:[wrong guesses so far, in order] }
+function analyse(known){
+  known=known||{};let pool=players.slice();
+  const keep=q=>{const yes=questionValue(q,targetPlayer);pool=pool.filter(p=>{const m=questionMatch(q,p);return m===null||m===yes})};
+  const stepsOf=r=>((known.routes&&known.routes[r.id])||[]).filter(i=>Number.isInteger(i)&&i>=0&&i<r.questions.length);
+  for(const r of routes)stepsOf(r).forEach(i=>keep(r.questions[i]));
+  const askedWild=(known.wild||[]).filter(i=>Number.isInteger(i)&&i>=0&&i<wild.length);
+  askedWild.forEach(i=>keep(wild[i]));
+  (known.guesses||[]).forEach((n,i)=>{pool=pool.filter(p=>p.name!==n);const h=hintObj(i+1,n);if(h&&h.fact)pool=pool.filter(p=>factHolds(p,h.fact))});
+  const needed=pool.length>100?Math.ceil(pool.length*0.005):1;   // a question must be able to remove at least this many players whichever way it is answered
+  const useless=q=>{let yes=0,no=0;for(const p of pool){const m=questionMatch(q,p);if(m===true)yes++;else if(m===false)no++}return Math.min(yes,no)<needed};
+  const out={};
+  for(const r of routes){const steps=stepsOf(r),last=steps.length?Math.max(...steps):-1;let i=last+1;while(i<r.questions.length&&useless(r.questions[i]))i++;const ok=i<r.questions.length;out[r.id]={last,step:ok?i:null,next:ok?publicQuestion(r.questions[i]):null}}
+  const redundantWild=wild.filter((q,i)=>!askedWild.includes(i)&&useless(q)).map(q=>q.id);
+  return {routes:out,redundantWild}}
 let _difficulty=null;
 function publicQuestion(q){return q?{id:q.id,text:q.text,attribute:q.attribute}:null}
 return {
   puzzle,no:puzzle.no,targetName,targetPlayer,routes,players,
-  attrValue,questionValue,questionMatch,playerHint,
+  attrValue,questionValue,questionMatch,playerHint,hintObj,analyse,factHolds,
   difficulty(){return _difficulty||(_difficulty=fixtureDifficulty())},
   finalPool(){this.difficulty();return engineFinalPool},
   questionAt(routeId,step){if(routeId==='wild')return Number.isInteger(step)&&step>=0?wild[step]:undefined;const r=routes.find(x=>x.id===routeId);return r&&Number.isInteger(step)&&step>=0?r.questions[step]:undefined},
