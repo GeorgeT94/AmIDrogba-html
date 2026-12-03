@@ -4,7 +4,7 @@
 // Nothing in it can reveal the answer: the server recomputes every answer itself. Bad data is simply dropped.
 const { players } = require('./engine');
 const KNOWN_NAMES = new Set(players.map(p => p.name));
-const ROUTE_IDS = new Set(['fun', 'club', 'position', 'nationality', 'achievements', 'personal']);
+const ROUTE_IDS = new Set(['club', 'position', 'nationality', 'achievements', 'personal']);
 const uniqInts = (a, max) => Array.isArray(a) ? [...new Set(a.filter(i => Number.isInteger(i) && i >= 0 && i < max))].slice(0, max) : [];
 
 function cleanKnown(raw) {
