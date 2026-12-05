@@ -241,7 +241,7 @@ const DAILY=[
   ['Do I have a good shot?','sho>=64',true],
   ['Am I good in the tackle?','def>=63',false]]
 }),wild:wild([
-  ['Am I nimble, quick to turn?','agility>=70',true],
+  ['Am I from a country in the EU?','euNationality',true],
   ['Have I played for three or more senior clubs?','clubs>=3',false],
   ['Do I play my club football in my home country?','playsAtHome',true],
   ['Do I play in Italy right now?','curLeague:Serie A Enilive',false],
@@ -286,7 +286,7 @@ const DAILY=[
   ['Do I have a good shot?','sho>=64',true],
   ['Am I good in the tackle?','def>=63',false]]
 }),wild:wild([
-  ['Am I nimble, quick to turn?','agility>=70',false],
+  ['Am I right-footed?','rightFoot',false],
   ['Have I played for three or more senior clubs?','clubs>=3',true],
   ['Have I played in three or more different leagues?','leagues>=3',true],
   ['Do I play in Italy right now?','curLeague:Serie A Enilive',false],
@@ -331,7 +331,7 @@ const DAILY=[
   ['Do I have a thunderous shot?','sho>=76',true],
   ['Am I good in the tackle?','def>=63',false]]
 }),wild:wild([
-  ['Am I nimble, quick to turn?','agility>=70',true],
+  ['Am I from a country in the EU?','euNationality',true],
   ['Have I played for four or more senior clubs?','clubs>=4',false],
   ['Have I played in three or more different leagues?','leagues>=3',true],
   ['Have I played in the Premier League?','leaguePremierLeague',true],
@@ -376,7 +376,7 @@ const DAILY=[
   ['Do I have a thunderous shot?','sho>=76',true],
   ['Am I a top tackler?','def>=80',false]]
 }),wild:wild([
-  ['Am I nimble, quick to turn?','agility>=70',true],
+  ['Am I right-footed?','rightFoot',true],
   ['Have I played for three or more senior clubs?','clubs>=3',true],
   ['Have I played in three or more different leagues?','leagues>=3',true],
   ['Have I played in the Bundesliga?','leagueBundesliga',true],
@@ -421,7 +421,7 @@ const DAILY=[
   ['Do I have a thunderous shot?','sho>=76',true],
   ['Am I a top tackler?','def>=80',true]]
 }),wild:wild([
-  ['Am I nimble, quick to turn?','agility>=70',true],
+  ['Have I played for four or more senior clubs?','clubs>=4',true],
   ['Have I played for three or more senior clubs?','clubs>=3',true],
   ['Have I played in three or more different leagues?','leagues>=3',true],
   ['Have I played in the Bundesliga?','leagueBundesliga',true],
@@ -466,7 +466,7 @@ const DAILY=[
   ['Do I have a thunderous shot?','sho>=80',false],
   ['Am I good in the tackle?','def>=63',true]]
 }),wild:wild([
-  ['Am I nimble, quick to turn?','agility>=70',true],
+  ['Am I right-footed?','rightFoot',true],
   ['Have I played for three or more senior clubs?','clubs>=3',true],
   ['Have I played in two or more leagues?','leagues>=2',true],
   ['Am I from a country in the EU?','euNationality',true],
@@ -511,7 +511,7 @@ const DAILY=[
   ['Do I have a good shot?','sho>=64',true],
   ['Am I good in the tackle?','def>=63',false]]
 }),wild:wild([
-  ['Am I nimble, quick to turn?','agility>=70',true],
+  ['Have I played for four or more senior clubs?','clubs>=4',true],
   ['Have I played for three or more senior clubs?','clubs>=3',true],
   ['Have I played in three or more different leagues?','leagues>=3',true],
   ['Have I played in the Premier League?','leaguePremierLeague',true],
@@ -556,7 +556,7 @@ const DAILY=[
   ['Do I have a good shot?','sho>=64',false],
   ['Am I a top tackler?','def>=77',true]]
 }),wild:wild([
-  ['Am I nimble, quick to turn?','agility>=70',false],
+  ['Have I played for four or more senior clubs?','clubs>=4',false],
   ['Have I played for three or more senior clubs?','clubs>=3',true],
   ['Have I played in three or more different leagues?','leagues>=3',false],
   ['Have I played in the Premier League?','leaguePremierLeague',true],
