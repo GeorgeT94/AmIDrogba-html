@@ -525,6 +525,7 @@ html body #resultButton{background:var(--ink)!important;color:#fff!important;bor
 </style></head>
 <body>
 <script src="/nav.js"></script>
+<style>/* the site menu already names the game; keep only the in-game Home button */html body .topbar .brand,html body .issue span{display:none!important}html body .wrap:not(.game-active) .topbar{display:none!important}html body .wrap.game-active .topbar{justify-content:flex-end!important;height:48px!important;min-height:48px!important}</style>
 <div class="wrap"><header class="topbar"><div class="brand">Am I <em>…</em> Drogba?</div><div class="issue"><span>No. 042</span><button type="button" class="home-nav" id="homeNavButton" aria-label="Return to the home page">Home</button></div></header>
 <section class="begin-screen" id="beginScreen"><div class="begin-copy"><h1>Am I <span>…</span> Drogba?</h1><p class="begin-sub">Ask questions to narrow down the mystery footballer. Eight clues, six guesses.</p><div class="guessing-card-art" role="img" aria-label="A cartoon podcast host with a PALMER card balanced on his head"><svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <path d="M28 278q128 13 323 0" fill="none" stroke="#e5e1d8" stroke-width="3" stroke-linecap="round"/>
