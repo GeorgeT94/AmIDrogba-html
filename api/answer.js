@@ -9,7 +9,7 @@ const { cleanKnown } = require('./_lib/known');
 // Questions that can only be true of the hidden player; the browser is told which player is left.
 const TARGET_ONLY = new Set(['isTarget']);
 
-module.exports = (req, res) => {
+const handler = (req, res) => {
   if (!allow(req, res, 'POST')) return;
   const body = readBody(req);
   if (!body) return send(res, 400, { error: 'invalid body' });
@@ -39,3 +39,5 @@ module.exports = (req, res) => {
   if (TARGET_ONLY.has(question.attribute)) out.only = engine.targetName;
   send(res, 200, out);
 };
+
+module.exports = require('./_lib/access').gate(handler);

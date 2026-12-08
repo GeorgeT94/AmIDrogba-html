@@ -9,7 +9,7 @@ const { resolveDay } = require('./_lib/engine');
 const { send, readBody } = require('./_lib/http');
 const { publicView, guess, hint, reveal, listDays, names } = require('./_lib/trails');
 
-module.exports = (req, res) => {
+const handler = (req, res) => {
   if (req.method === 'GET') {
     if (req.query && req.query.names) { res.setHeader('Cache-Control', 'public, max-age=3600'); return send(res, 200, names()); }
     if (req.query && req.query.list) { const today = resolveDay(); return send(res, 200, { today, days: listDays(today) }); }
@@ -28,3 +28,5 @@ module.exports = (req, res) => {
   res.setHeader('Allow', 'GET, POST');
   send(res, 405, { error: 'method not allowed' });
 };
+
+module.exports = require('./_lib/access').gate(handler);

@@ -216,3 +216,39 @@ revoke all on function public.group_preview(text), public.my_groups(), public.cr
 grant execute on function public.group_preview(text) to anon, authenticated;
 grant execute on function public.my_groups(), public.create_group(text), public.join_group(text),
   public.leave_group(text), public.group_leaderboard(text, text, text) to authenticated;
+
+-- ====================== archive access: 7-day free trial + subscriptions ======================
+-- Today's puzzle is free for everyone. Earlier days need an active trial or subscription.
+-- The trial starts when the account is created. Subscriptions are filled in later by the payment provider.
+create table if not exists public.subscriptions (
+  user_id            uuid primary key references auth.users(id) on delete cascade,
+  status             text not null check (status in ('active','trialing','past_due','canceled')),
+  current_period_end timestamptz,
+  provider           text,
+  provider_ref       text,
+  updated_at         timestamptz not null default now()
+);
+alter table public.subscriptions enable row level security;
+drop policy if exists subscriptions_select on public.subscriptions;
+create policy subscriptions_select on public.subscriptions for select to authenticated using (auth.uid() = user_id);
+
+create or replace function public.my_access()
+returns json
+language plpgsql stable security definer set search_path = public
+as $$
+declare uid uuid := auth.uid(); created timestamptz; trial_end timestamptz; sub public.subscriptions;
+begin
+  if uid is null then return json_build_object('status', 'anon'); end if;
+  select u.created_at into created from auth.users u where u.id = uid;
+  trial_end := created + interval '7 days';
+  select * into sub from public.subscriptions s where s.user_id = uid;
+  if found and sub.status in ('active','trialing') and (sub.current_period_end is null or sub.current_period_end > now()) then
+    return json_build_object('status', 'subscribed', 'renews', sub.current_period_end);
+  end if;
+  if now() < trial_end then
+    return json_build_object('status', 'trial', 'trial_ends', trial_end);
+  end if;
+  return json_build_object('status', 'expired', 'trial_ends', trial_end);
+end $$;
+revoke all on function public.my_access() from public;
+grant execute on function public.my_access() to authenticated;

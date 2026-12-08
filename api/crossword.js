@@ -8,7 +8,7 @@ const { resolveDay } = require('./_lib/engine');
 const { send, readBody } = require('./_lib/http');
 const { publicView, check, reveal, listDays } = require('./_lib/crosswords');
 
-module.exports = (req, res) => {
+const handler = (req, res) => {
   if (req.method === 'GET') {
     if (req.query && req.query.list) { const today = resolveDay(); return send(res, 200, { today, days: listDays(today) }); }
     const day = resolveDay(req.query && req.query.day);
@@ -27,3 +27,5 @@ module.exports = (req, res) => {
   res.setHeader('Allow', 'GET, POST');
   send(res, 405, { error: 'method not allowed' });
 };
+
+module.exports = require('./_lib/access').gate(handler);

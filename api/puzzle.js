@@ -2,11 +2,15 @@
 // GET /api/puzzle            -> today's puzzle: the six routes, each with only its FIRST question
 // GET /api/puzzle?day=YYYY-MM-DD -> that day's puzzle, if it is today or earlier
 // The hidden player, the expected answers and the deeper questions are NOT included.
-const { getEngine, resolveDay } = require('./_lib/engine');
+const { getEngine, resolveDay, DAILY } = require('./_lib/engine');
 const { send, allow } = require('./_lib/http');
 
-module.exports = (req, res) => {
+const handler = (req, res) => {
   if (!allow(req, res, 'GET')) return;
+  if (req.query && req.query.list) {   // archive: every earlier day that has its own puzzle, newest first
+    const today = resolveDay();
+    return send(res, 200, { today, days: DAILY.filter(p => p.date < today).map(p => ({ day: p.date, no: p.no })).reverse() });
+  }
   const day = resolveDay(req.query && req.query.day);
   if (!day) return send(res, 400, { error: 'invalid day' });
   const engine = getEngine(day);
@@ -18,3 +22,5 @@ module.exports = (req, res) => {
     wild: engine.publicWild()         // 6 stand-alone questions, one offered per round (text and attribute only)
   });
 };
+
+module.exports = require('./_lib/access').gate(handler);

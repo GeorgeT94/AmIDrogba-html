@@ -7,7 +7,7 @@ const { cleanKnown } = require('./_lib/known');
 
 const KNOWN_NAMES = new Set(players.map(p => p.name));
 
-module.exports = (req, res) => {
+const handler = (req, res) => {
   if (!allow(req, res, 'POST')) return;
   const body = readBody(req);
   if (!body) return send(res, 400, { error: 'invalid body' });
@@ -46,3 +46,5 @@ module.exports = (req, res) => {
   }
   send(res, 200, out);
 };
+
+module.exports = require('./_lib/access').gate(handler);

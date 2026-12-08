@@ -14,8 +14,10 @@
   const cnt = v => Array.isArray(v) ? v.length : (+v || 0);
   const rawSet = Storage.prototype.setItem, rawRemove = Storage.prototype.removeItem;
 
-  const FIQ = window.FIQ = { sb: null, user: null, profile: null, GAME_NAMES, listeners: [], onChange(fn) { this.listeners.push(fn); } };
+  const FIQ = window.FIQ = Object.assign(window.FIQ || {}, { sb: null, user: null, profile: null, token: null, access: null, entitled() { if (!this.sb || !this.access) return true; return this.access.status === 'trial' || this.access.status === 'subscribed'; }, GAME_NAMES, listeners: [], onChange(fn) { this.listeners.push(fn); } });
+  const settleAuth = window.__fiqSettle || (() => {});
   let resolveReady; FIQ.ready = new Promise(r => { resolveReady = r; });
+
   const emit = () => FIQ.listeners.forEach(fn => { try { fn(FIQ); } catch (e) {} });
 
   // ---- what counts as finished, and how many points (0-100) a finished game earns ----
@@ -81,6 +83,9 @@
     let did = false; try { did = sessionStorage.getItem('fiqSynced') === '1'; } catch (e) {}
     if (changed && !did) { try { sessionStorage.setItem('fiqSynced', '1'); } catch (e) {} location.reload(); }
   }
+  async function loadAccess() {
+    try { const { data } = await FIQ.sb.rpc('my_access'); FIQ.access = data || { status: 'anon' }; } catch (e) { FIQ.access = null; }
+  }
   async function loadProfile() {   // the row is created by a database trigger when the account is created
     for (let i = 0; i < 4 && !FIQ.profile; i++) {
       const { data } = await FIQ.sb.from('profiles').select('username').eq('user_id', FIQ.user.id).maybeSingle();
@@ -112,6 +117,7 @@
   .fiq-in{width:100%;min-height:52px;border:1.5px solid #121212;border-radius:14px;padding:0 16px;font:500 17px 'Libre Franklin',system-ui,sans-serif;margin-bottom:12px}
   .fiq-card .fiq-btn{width:100%;min-height:52px;font-size:17px}
   .fiq-x{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;background:transparent;font-size:26px;cursor:pointer}
+  a.fiq-locked{opacity:.8}.fiq-lock{flex:none;display:inline-flex;align-items:center;margin-left:8px;color:#121212}.fiq-lock svg{width:16px;height:16px}
   .fiq-msg{min-height:20px;font-size:14px;margin:10px 0 0;color:#6b6b66}.fiq-msg.bad{color:#b3261e}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -121,6 +127,37 @@
   const nm = document.createElement('div'); nm.className = 'fiq-modal'; nm.id = 'fiqName';
   nm.innerHTML = `<div class="fiq-card" role="dialog" aria-modal="true" aria-labelledby="fiqNT"><h2 id="fiqNT">Choose a username</h2><p>This is the name other players will see on the leaderboards.</p><form id="fiqNameForm"><input class="fiq-in" id="fiqNameIn" type="text" maxlength="20" autocomplete="nickname" spellcheck="false" autocapitalize="off" placeholder="e.g. Gaffer_9" required aria-label="Username"><button class="fiq-btn solid" type="submit" id="fiqNameBtn">Save and play</button></form><div class="fiq-msg" id="fiqNameMsg" role="status" aria-live="polite">3–20 letters, numbers or underscores.</div><button class="fiq-btn" type="button" id="fiqNameOut" style="margin-top:10px;min-height:40px;font-size:14px;border-color:transparent;color:#6b6b66">Sign out</button></div>`;
   document.body.appendChild(nm);
+  const pw = document.createElement('div'); pw.className = 'fiq-modal'; pw.id = 'fiqPaywall';
+  pw.innerHTML = `<div class="fiq-card" role="dialog" aria-modal="true" aria-labelledby="fiqPT"><button class="fiq-x" type="button" aria-label="Close" id="fiqPX">×</button><h2 id="fiqPT"></h2><p id="fiqPP"></p><button class="fiq-btn solid" type="button" id="fiqPA"></button><button class="fiq-btn" type="button" id="fiqPB" style="margin-top:10px;min-height:44px;font-size:15px;border-color:transparent;color:#6b6b66"></button></div>`;
+  document.body.appendChild(pw);
+  const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Locked"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>';
+  const onArchiveDay = () => /[?&]day=/.test(location.search);
+  const closePaywall = () => { pw.classList.remove('open'); if (onArchiveDay() && !FIQ.entitled()) location.href = location.pathname; };
+  FIQ.showPaywall = reason => {
+    const T = pw.querySelector('#fiqPT'), P = pw.querySelector('#fiqPP'), A = pw.querySelector('#fiqPA'), B = pw.querySelector('#fiqPB');
+    if (!FIQ.user || reason === 'signin') {
+      T.textContent = 'Unlock the archive'; P.textContent = 'Play every past puzzle in every game with FootballIQ Plus. Create a free account to start your 7-day free trial.';
+      A.textContent = 'Start free trial'; A.onclick = () => { pw.classList.remove('open'); openModal(); }; B.textContent = 'Not now'; B.hidden = false;
+    } else {
+      T.textContent = 'Your free trial has ended'; P.textContent = 'The archive is part of FootballIQ Plus. Subscriptions are launching soon, and you’ll be able to subscribe right here.';
+      A.textContent = 'Got it'; A.onclick = closePaywall; B.hidden = true;
+    }
+    B.onclick = closePaywall; document.body.classList.remove('fiq-open'); pw.classList.add('open'); A.focus();
+  };
+  pw.querySelector('#fiqPX').onclick = closePaywall; pw.addEventListener('click', e => { if (e.target === pw) closePaywall(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && pw.classList.contains('open')) closePaywall(); });
+  function refreshLocks() {
+    if (!FIQ.sb) return;
+    const ok = FIQ.entitled();
+    document.querySelectorAll('.archive a[href*="day="], .archive-modal a[href*="day="]').forEach(a => {
+      a.classList.toggle('fiq-locked', !ok);
+      let b = a.querySelector('.fiq-lock');
+      if (!ok && !b) { b = document.createElement('span'); b.className = 'fiq-lock'; b.innerHTML = LOCK; a.appendChild(b); }
+      if (ok && b) b.remove();
+    });
+  }
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.fiq-locked'); if (a) { e.preventDefault(); e.stopPropagation(); FIQ.showPaywall(FIQ.user ? 'expired' : 'signin'); } }, true);
+  let lockTimer; new MutationObserver(() => { clearTimeout(lockTimer); lockTimer = setTimeout(refreshLocks, 30); }).observe(document.documentElement, { childList: true, subtree: true });
   const $ = id => document.getElementById(id);
   const openModal = () => { document.body.classList.remove('fiq-open'); modal.classList.add('open'); $('fiqEmail').focus(); };
   const closeModal = () => modal.classList.remove('open');
@@ -149,10 +186,12 @@
   let acct = null;
   function renderAcct() {
     if (!acct) return;
-    const u = FIQ.user;
+    const u = FIQ.user, a = FIQ.access;
+    const left = a && a.trial_ends ? Math.max(0, Math.ceil((Date.parse(a.trial_ends) - Date.now()) / 86400000)) : 0;
+    const plan = !a ? 'Signed in · progress syncs across devices' : a.status === 'subscribed' ? 'FootballIQ Plus · archive unlocked' : a.status === 'trial' ? `Free trial: ${left} day${left === 1 ? '' : 's'} left · archive unlocked` : 'Free trial ended · archive locked';
     acct.innerHTML = u
-      ? `<b>${esc(FIQ.profile ? FIQ.profile.username : u.email)}</b><small>Signed in · progress syncs across devices</small><div class="row"><a class="fiq-btn solid" href="/stats.html">Stats</a><button class="fiq-btn" type="button" id="fiqOut">Sign out</button></div>`
-      : `<b>Save your progress</b><small>Sign in to keep streaks, sync devices and join the leaderboards.</small><div class="row"><button class="fiq-btn solid" type="button" id="fiqIn">Sign in</button><a class="fiq-btn" href="/stats.html">Leaderboards</a></div>`;
+      ? `<b>${esc(FIQ.profile ? FIQ.profile.username : u.email)}</b><small>${plan}</small><div class="row"><a class="fiq-btn solid" href="/stats.html">Stats</a><button class="fiq-btn" type="button" id="fiqOut">Sign out</button></div>`
+      : `<b>Save your progress</b><small>Create an account for a 7-day free trial of the archive, plus streaks and leaderboards.</small><div class="row"><button class="fiq-btn solid" type="button" id="fiqIn">Sign in</button><a class="fiq-btn" href="/stats.html">Leaderboards</a></div>`;
     const i = $('fiqIn'), o = $('fiqOut');
     if (i) i.onclick = openModal;
     if (o) o.onclick = () => FIQ.signOut();
@@ -167,7 +206,7 @@
   (async () => {
     try {
       const cfg = await (await fetch('/api/config', { cache: 'no-store' })).json();
-      if (!cfg.url || !cfg.anonKey) return resolveReady(FIQ);          // not configured: stay silent
+      if (!cfg.url || !cfg.anonKey) { settleAuth(); return resolveReady(FIQ); }          // not configured: stay silent
       await loadScript(SB_SRC);
       FIQ.sb = window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { storageKey: 'fiq-auth', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
       mountAcct();
@@ -175,13 +214,15 @@
       const onUser = async user => {
         if (user && FIQ.user && FIQ.user.id === user.id && FIQ.profile) return;   // token refresh / tab refocus
         FIQ.user = user || null; FIQ.profile = null;
-        if (user) { try { await loadProfile(); await pull(); } catch (e) {} }
-        renderAcct(); emit(); if (user) needName();
+        FIQ.access = user ? null : { status: 'anon' };
+        if (user) { try { await loadProfile(); await loadAccess(); await pull(); } catch (e) {} }
+        renderAcct(); emit(); refreshLocks(); settleAuth(); if (user) needName();
       };
-      FIQ.sb.auth.onAuthStateChange((ev, session) => { if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT' || ev === 'INITIAL_SESSION') { if (ev === 'SIGNED_IN' && modal.classList.contains('open')) closeModal(); setTimeout(() => onUser(session && session.user), 0); } });
+      FIQ.sb.auth.onAuthStateChange((ev, session) => { FIQ.token = session ? session.access_token : null; if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT' || ev === 'INITIAL_SESSION') { if (ev === 'SIGNED_IN' && modal.classList.contains('open')) closeModal(); setTimeout(() => onUser(session && session.user), 0); } });
       const { data } = await FIQ.sb.auth.getSession();
-      if (!data.session) { renderAcct(); emit(); }
-    } catch (e) { /* offline or blocked: the games keep working locally */ }
+      FIQ.token = data.session ? data.session.access_token : null;
+      if (!data.session) { FIQ.access = { status: 'anon' }; renderAcct(); emit(); refreshLocks(); settleAuth(); }
+    } catch (e) { settleAuth(); /* offline or blocked: the games keep working locally */ }
     resolveReady(FIQ);
   })();
   addEventListener('pagehide', () => { if (FIQ.user && queue.size) flush(); });
