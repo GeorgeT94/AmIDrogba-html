@@ -51,12 +51,19 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,8vw,38px);lin
 .archive li a:hover{background:var(--soft)}.archive li a.cur{background:var(--mint)}
 .archive .st{font-weight:700;font-size:13px;color:var(--muted)}.archive .st.good{color:var(--hit)}.archive .st.prog{color:#a56a00}
 
-.intro{background:var(--chalk);border:1px solid var(--rule);border-radius:16px;padding:22px 18px;margin:0 0 18px;display:flex;flex-direction:column;gap:12px}
+
+.intro{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 0 28px}
 .intro[hidden]{display:none}
-.intro .lede{font-size:18px;line-height:1.4;margin:0}
-.intro .today{font-weight:700;color:var(--muted);margin:0}
-.intro .pill{width:100%;padding:14px 18px;font-size:16px}
-.intro-mode .arch-btn,.intro-mode .timer{display:none}
+.intro .art{order:-1;width:100%;max-width:340px;margin:0 auto 22px;padding:14px 8px 0;background:var(--mint);border-radius:28px;overflow:hidden}
+.intro .art svg{display:block;width:100%;height:auto}
+.intro .introh{font-family:var(--display);font-weight:800;font-size:clamp(40px,12vw,64px);line-height:.98;letter-spacing:-.02em;margin:0 0 12px}
+.intro .isub{font-size:17px;line-height:1.45;color:var(--muted);max-width:30ch;margin:0 0 24px}
+.intro .pill{width:100%;max-width:340px;min-height:56px;border-radius:999px;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 16px;margin:0}
+.intro .pill+.pill{margin-top:12px}
+.intro .tag{background:var(--gold);color:var(--ink);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800}
+.intro .tag:empty{display:none}
+.intro .archive{width:100%;max-width:340px;text-align:left;margin:18px 0 0}
+.intro-mode .titlerow{display:none}
 #game[hidden]{display:none}
 .archive .ttl{display:block;font-weight:800}.archive .dt{display:block;font-size:13px;color:var(--muted);margin-top:1px}
 .fun{font-family:var(--display);font-style:italic;font-weight:700;margin:2px 0 0;font-size:20px}
@@ -69,11 +76,21 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,8vw,38px);lin
   <div class="chip" id="dayChip" hidden><span></span><a href="/corner.html">Back to today</a></div>
   <section class="archive" id="archive" hidden aria-label="Archive"><h2>Archive</h2><ul id="archiveList"></ul></section>
   <section class="intro" id="intro" hidden aria-label="Start">
-    <p class="fun" id="introTitle"></p>
-    <p class="lede">One football cryptic clue a day, fairly easy. Use as many tries and hints as you like.</p>
-    <p class="today" id="introToday">Loading today’s puzzle…</p>
-    <button class="pill solid" id="beginBtn" type="button" disabled>Loading…</button>
-    <button class="pill" id="introArch" type="button">View archive</button>
+    <h1 class="introh">Cryptic Corner</h1>
+    <p class="isub">One cryptic football clue a day. Take as many tries and hints as you like.</p>
+    <div class="art" role="img" aria-label="A corner flag with a speech bubble hiding a seven-letter answer"><svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect x="0" y="262" width="420" height="38" fill="#9fd183"/>
+<path d="M22 262 A62 62 0 0 0 84 300" fill="none" stroke="#fffefa" stroke-width="5"/>
+<rect x="95" y="104" width="7" height="162" rx="2" fill="#fffefa" stroke="#242a32" stroke-width="2.5"/>
+<path d="M102 106 L168 130 L102 154 Z" fill="#f6c667" stroke="#242a32" stroke-width="2.5" stroke-linejoin="round"/>
+<g transform="translate(160 244)"><circle r="19" fill="#fffefa" stroke="#242a32" stroke-width="2.5"/><path d="M0-8l8 6-3 9h-10l-3-9z" fill="#242a32"/></g>
+<path d="M214 48h168q10 0 10 10v104q0 10-10 10H268l-34 24 6-24h-26q-10 0-10-10V58q0-10 10-10z" fill="#fffefa" stroke="#242a32" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="224" y="78" font-family="Arial,sans-serif" font-weight="800" font-size="15" fill="#242a32">Read between</text>
+<text x="224" y="98" font-family="Arial,sans-serif" font-weight="800" font-size="15" fill="#242a32">the lines…</text>
+<rect x="222" y="116" width="20" height="24" rx="3" fill="#e9f5c9" stroke="#242a32" stroke-width="2"/><rect x="245" y="116" width="20" height="24" rx="3" fill="#e9f5c9" stroke="#242a32" stroke-width="2"/><rect x="268" y="116" width="20" height="24" rx="3" fill="#e9f5c9" stroke="#242a32" stroke-width="2"/><rect x="291" y="116" width="20" height="24" rx="3" fill="#e9f5c9" stroke="#242a32" stroke-width="2"/><rect x="314" y="116" width="20" height="24" rx="3" fill="#e9f5c9" stroke="#242a32" stroke-width="2"/><rect x="337" y="116" width="20" height="24" rx="3" fill="#e9f5c9" stroke="#242a32" stroke-width="2"/><rect x="360" y="116" width="20" height="24" rx="3" fill="#e9f5c9" stroke="#242a32" stroke-width="2"/>
+</svg></div>
+    <button class="pill solid" id="beginBtn" type="button" disabled><span id="beginLabel">Loading…</span><b class="tag" id="beginTag"></b></button>
+    <button class="pill" id="introArch" type="button">Play the archive</button>
   </section>
   <div id="game" hidden>
   <div class="clue"><p id="clue"></p><span class="len" id="len"></span></div>
@@ -149,12 +166,12 @@ const resultText=()=>revealed?`⚽ FootballIQquiz · Cryptic Corner No. ${P.no}$
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(resultText()+(location.protocol.startsWith('http')?`\n${location.origin}/corner.html`:''));$('copyBtn').textContent='Copied ✓'}catch{$('copyBtn').textContent='Copy not available'}};
 
 // ---- start screen: Play / Continue / See result, plus the archive ----
-function startGame(after){document.body.classList.remove('intro-mode');$('intro').hidden=true;$('game').hidden=false;if(after)after()}
+function startGame(after){$('intro').before($('archive'));document.body.classList.remove('intro-mode');$('intro').hidden=true;$('game').hidden=false;if(after)after()}
 function showIntro(state,after){
   if(DAY){startGame();return}
   document.body.classList.add('intro-mode');$('intro').hidden=false;
-  $('introToday').textContent=`Today’s puzzle · No. ${P.no}`;$('introTitle').textContent=P.title||'';
-  const b=$('beginBtn');b.disabled=false;b.textContent=state==='done'?'See result':state==='prog'?'Continue today’s puzzle':'Play today’s puzzle';
+  
+  const b=$('beginBtn');b.disabled=false;$('beginLabel').textContent=state==='done'?'See result':state==='prog'?'Continue today’s puzzle':'Play today’s game';$('beginTag').textContent=state==='new'?(P.title||''):'';$('intro').appendChild($('archive'));
   b.onclick=()=>startGame(state==='done'?after:null)}
 $('introArch').onclick=()=>{const a=$('archive');a.hidden=!a.hidden;if(!a.hidden){buildArchive();a.scrollIntoView({behavior:'smooth',block:'nearest'})}};
 if(DAY)startGame();else{document.body.classList.add('intro-mode');$('intro').hidden=false}

@@ -96,12 +96,19 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,8vw,38px);lin
 .archive li a:hover{background:var(--soft)}.archive li a.cur{background:var(--mint)}
 .archive .st{font-weight:700;font-size:13px;color:var(--muted)}.archive .st.good{color:var(--hit)}.archive .st.prog{color:#a56a00}
 
-.intro{background:var(--chalk);border:1px solid var(--rule);border-radius:16px;padding:22px 18px;margin:0 0 18px;display:flex;flex-direction:column;gap:12px}
+
+.intro{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 0 28px}
 .intro[hidden]{display:none}
-.intro .lede{font-size:18px;line-height:1.4;margin:0}
-.intro .today{font-weight:700;color:var(--muted);margin:0}
-.intro .pill{width:100%;padding:14px 18px;font-size:16px}
-.intro-mode .arch-btn,.intro-mode .timer{display:none}
+.intro .art{order:-1;width:100%;max-width:340px;margin:0 auto 22px;padding:14px 8px 0;background:var(--mint);border-radius:28px;overflow:hidden}
+.intro .art svg{display:block;width:100%;height:auto}
+.intro .introh{font-family:var(--display);font-weight:800;font-size:clamp(40px,12vw,64px);line-height:.98;letter-spacing:-.02em;margin:0 0 12px}
+.intro .isub{font-size:17px;line-height:1.45;color:var(--muted);max-width:30ch;margin:0 0 24px}
+.intro .pill{width:100%;max-width:340px;min-height:56px;border-radius:999px;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 16px;margin:0}
+.intro .pill+.pill{margin-top:12px}
+.intro .tag{background:var(--gold);color:var(--ink);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800}
+.intro .tag:empty{display:none}
+.intro .archive{width:100%;max-width:340px;text-align:left;margin:18px 0 0}
+.intro-mode .titlerow{display:none}
 #game[hidden]{display:none}
 .archive .ttl{display:block;font-weight:800}.archive .dt{display:block;font-size:13px;color:var(--muted);margin-top:1px}
 .fun{font-family:var(--display);font-style:italic;font-weight:700;margin:2px 0 0;font-size:20px}
@@ -115,11 +122,26 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,8vw,38px);lin
   <section class="archive" id="archive" hidden aria-label="Archive"><h2>Archive</h2><ul id="archiveList"></ul></section>
 
   <section class="intro" id="intro" hidden aria-label="Start">
-    <p class="fun" id="introTitle"></p>
-    <p class="lede">A small football crossword with five clues each way, a new one every day. Answers stay hidden until you finish.</p>
-    <p class="today" id="introToday">Loading today’s puzzle…</p>
-    <button class="pill solid" id="beginBtn" type="button" disabled>Loading…</button>
-    <button class="pill" id="introArch" type="button">View archive</button>
+    <h1 class="introh">Crossbar Challenge</h1>
+    <p class="isub">A five-by-five football crossword. A new one every day.</p>
+    <div class="art" role="img" aria-label="A goal with a crossword grid in the net and a ball hitting the crossbar"><svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect x="0" y="262" width="420" height="38" fill="#9fd183"/>
+<rect x="74" y="84" width="272" height="178" fill="#d7efc6"/>
+<rect x="60" y="70" width="14" height="192" fill="#fffefa" stroke="#242a32" stroke-width="2.5"/>
+<rect x="346" y="70" width="14" height="192" fill="#fffefa" stroke="#242a32" stroke-width="2.5"/>
+<rect x="60" y="70" width="300" height="14" rx="3" fill="#fffefa" stroke="#242a32" stroke-width="2.5"/>
+<g stroke="#242a32" stroke-width="2">
+<rect x="125" y="92" width="34" height="34" fill="#fffefa"/><rect x="159" y="92" width="34" height="34" fill="#fffefa"/><rect x="193" y="92" width="34" height="34" fill="#fffefa"/><rect x="227" y="92" width="34" height="34" fill="#fffefa"/><rect x="261" y="92" width="34" height="34" fill="#fffefa"/><rect x="125" y="126" width="34" height="34" fill="#fffefa"/><rect x="159" y="126" width="34" height="34" fill="#1f4d33"/><rect x="193" y="126" width="34" height="34" fill="#fffefa"/><rect x="227" y="126" width="34" height="34" fill="#1f4d33"/><rect x="261" y="126" width="34" height="34" fill="#fffefa"/><rect x="125" y="160" width="34" height="34" fill="#fffefa"/><rect x="159" y="160" width="34" height="34" fill="#fffefa"/><rect x="193" y="160" width="34" height="34" fill="#fffefa"/><rect x="227" y="160" width="34" height="34" fill="#fffefa"/><rect x="261" y="160" width="34" height="34" fill="#fffefa"/><rect x="125" y="194" width="34" height="34" fill="#fffefa"/><rect x="159" y="194" width="34" height="34" fill="#1f4d33"/><rect x="193" y="194" width="34" height="34" fill="#fffefa"/><rect x="227" y="194" width="34" height="34" fill="#1f4d33"/><rect x="261" y="194" width="34" height="34" fill="#fffefa"/><rect x="125" y="228" width="34" height="34" fill="#fffefa"/><rect x="159" y="228" width="34" height="34" fill="#fffefa"/><rect x="193" y="228" width="34" height="34" fill="#fffefa"/><rect x="227" y="228" width="34" height="34" fill="#fffefa"/><rect x="261" y="228" width="34" height="34" fill="#fffefa"/>
+</g>
+<g font-family="Arial,sans-serif" font-weight="800" font-size="20" fill="#242a32" text-anchor="middle">
+<text x="142" y="116">G</text><text x="176" y="116">O</text><text x="210" y="116">A</text><text x="244" y="116">L</text><text x="278" y="116">S</text>
+</g>
+<g transform="translate(318 44)"><circle r="21" fill="#fffefa" stroke="#242a32" stroke-width="2.5"/><path d="M0-9l9 7-3 10h-12l-3-10z" fill="#242a32"/><path d="M0-21v12M20-6l-11 4M12 17l-6-7M-12 17l6-7M-20-6l11 4" stroke="#242a32" stroke-width="2" fill="none"/></g>
+<path d="M356 22l16-8M362 44l20 0M356 66l14 8" stroke="#242a32" stroke-width="3" stroke-linecap="round" fill="none"/>
+<text x="102" y="56" font-family="Arial,sans-serif" font-weight="800" font-size="17" fill="#242a32" transform="rotate(-8 102 56)">CLANG!</text>
+</svg></div>
+    <button class="pill solid" id="beginBtn" type="button" disabled><span id="beginLabel">Loading…</span><b class="tag" id="beginTag"></b></button>
+    <button class="pill" id="introArch" type="button">Play the archive</button>
   </section>
   <div id="game" hidden>
   <div class="clue-bar">
@@ -339,12 +361,12 @@ async function init(){
 }
 
 // ---- start screen: Play / Continue / See result, plus the archive ----
-function startGame(after){document.body.classList.remove('intro-mode');$('intro').hidden=true;$('game').hidden=false;if(after)after()}
+function startGame(after){$('intro').before($('archive'));document.body.classList.remove('intro-mode');$('intro').hidden=true;$('game').hidden=false;if(after)after()}
 function showIntro(state,after){
   if(DAY){startGame();return}
   document.body.classList.add('intro-mode');$('intro').hidden=false;
-  $('introToday').textContent=DAY?'':`Today’s puzzle · No. ${P.no}`;$('introTitle').textContent=P.title||'';
-  const b=$('beginBtn');b.disabled=false;b.textContent=state==='done'?'See result':state==='prog'?'Continue today’s puzzle':'Play today’s puzzle';
+  
+  const b=$('beginBtn');b.disabled=false;$('beginLabel').textContent=state==='done'?'See result':state==='prog'?'Continue today’s puzzle':'Play today’s game';$('beginTag').textContent=state==='new'?(P.title||''):'';$('intro').appendChild($('archive'));
   b.onclick=()=>startGame(state==='done'?after:null)}
 $('introArch').onclick=()=>{const a=$('archive');a.hidden=!a.hidden;if(!a.hidden){buildArchive();a.scrollIntoView({behavior:'smooth',block:'nearest'})}};
 if(DAY)startGame();else{document.body.classList.add('intro-mode');$('intro').hidden=false}

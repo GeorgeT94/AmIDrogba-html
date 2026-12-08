@@ -33,10 +33,21 @@
   .fiq-tab:hover{background:#f4f4f1}
   .fiq-tab.on{background:#121212;color:#fff}.fiq-tab.on small{color:#b7e4a0}
   .fiq-foot{margin-top:auto;font-size:12px;color:#6b6b66;line-height:1.4}
+  .fiq-collapse{display:none;width:36px;height:36px;border:1.5px solid #121212;background:#fff;border-radius:10px;font-size:18px;line-height:1;cursor:pointer;color:#121212}
+  .fiq-collapse:focus-visible{outline:3px solid #121212;outline-offset:2px}
   @media (min-width:900px){
     body.fiq-has{padding-left:260px}
     .fiq-bar,.fiq-scrim,.fiq-close{display:none}
+    .fiq-collapse{display:block}
     .fiq-side{width:260px;transform:none;visibility:visible;z-index:30;box-shadow:none}
+    body.fiq-has.fiq-collapsed{padding-left:0}
+    .fiq-collapsed .fiq-bar{display:flex}
+    .fiq-collapsed .fiq-side{transform:translateX(-102%);visibility:hidden;z-index:60}
+    .fiq-collapsed.fiq-open .fiq-side{transform:none;visibility:visible;box-shadow:0 0 40px rgba(0,0,0,.25)}
+    .fiq-collapsed .fiq-scrim{display:block}
+    .fiq-collapsed.fiq-open .fiq-close{display:block}
+    .fiq-collapsed .fiq-collapse{display:none}
+    .fiq-collapsed.fiq-open .fiq-collapse{display:block}
   }
   @media (prefers-reduced-motion:reduce){.fiq-side,.fiq-scrim{transition:none}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -45,13 +56,24 @@
   bar.innerHTML = `<button class="fiq-burger" id="fiqBurger" aria-label="Open games menu" aria-expanded="false" aria-controls="fiqSide"><i></i><i></i><i></i></button><a class="fiq-brand" href="/" aria-label="FootballIQquiz home">Football<em>IQ</em>quiz</a>${cur ? `<span class="fiq-here">${cur.name}</span>` : ''}`;
   const scrim = document.createElement('div'); scrim.className = 'fiq-scrim';
   const side = document.createElement('aside'); side.className = 'fiq-side'; side.id = 'fiqSide'; side.setAttribute('aria-label', 'Games');
-  side.innerHTML = `<div class="fiq-sidehead"><a class="fiq-brand" href="/" aria-label="FootballIQquiz home">Football<em>IQ</em>quiz</a><button class="fiq-close" id="fiqClose" aria-label="Close menu">×</button></div><nav class="fiq-tabs">${
+  side.innerHTML = `<div class="fiq-sidehead"><a class="fiq-brand" href="/" aria-label="FootballIQquiz home">Football<em>IQ</em>quiz</a><button class="fiq-close" id="fiqClose" aria-label="Close menu">×</button><button class="fiq-collapse" id="fiqCollapse" aria-label="Collapse menu" aria-expanded="true" title="Collapse menu">‹</button></div><nav class="fiq-tabs">${
     GAMES.map(g => `<a class="fiq-tab${g.on(path) ? ' on' : ''}" href="${g.href}"${g.on(path) ? ' aria-current="page"' : ''}><b>${g.name}</b><small>${g.tag}</small></a>`).join('')}</nav><p class="fiq-foot">A new puzzle in every game each day. Each game keeps its own archive.</p>`;
   document.body.classList.add('fiq-has');
+  try { if (localStorage.getItem('fiqCollapsed') === '1') document.body.classList.add('fiq-collapsed'); } catch (e) {}
   document.body.insertBefore(side, document.body.firstChild);
   document.body.insertBefore(scrim, document.body.firstChild);
   document.body.insertBefore(bar, document.body.firstChild);
   const set = o => { document.body.classList.toggle('fiq-open', o); const b = document.getElementById('fiqBurger'); b.setAttribute('aria-expanded', String(o)); if (o) document.getElementById('fiqClose').focus(); else if (document.activeElement && side.contains(document.activeElement)) b.focus(); };
+  const col = document.getElementById('fiqCollapse');
+  const label = () => { const c = document.body.classList.contains('fiq-collapsed'); col.textContent = c ? '›' : '‹'; col.title = col.ariaLabel = c ? 'Keep menu open' : 'Collapse menu'; col.setAttribute('aria-expanded', String(!c)); };
+  label();
+  col.onclick = () => {
+    const c = !document.body.classList.contains('fiq-collapsed');
+    document.body.classList.toggle('fiq-collapsed', c);
+    if (!c) document.body.classList.remove('fiq-open');
+    try { localStorage.setItem('fiqCollapsed', c ? '1' : '0'); } catch (e) {}
+    label(); if (c) document.getElementById('fiqBurger').focus();
+  };
   document.getElementById('fiqBurger').onclick = () => set(true);
   document.getElementById('fiqClose').onclick = () => set(false);
   scrim.onclick = () => set(false);
