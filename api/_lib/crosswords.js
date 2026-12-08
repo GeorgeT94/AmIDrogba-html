@@ -46,7 +46,7 @@ function publicView(day) {
   const p = crosswordFor(day);
   const issue = PUZZLES.includes(p) && p.date === day ? p.no : Math.max(1, dayNumber(day) + 1);
   const view = w => ({ n: w.n, r: w.r, c: w.c, len: w.answer.length, clue: w.clue });
-  return { day, no: issue, size: SIZE, blocks: p.grid.map(r => [...r].map(ch => ch === '#' ? 1 : 0)), across: p.across.map(view), down: p.down.map(view) };
+  return { day, no: issue, title: p.title, size: SIZE, blocks: p.grid.map(r => [...r].map(ch => ch === '#' ? 1 : 0)), across: p.across.map(view), down: p.down.map(view) };
 }
 
 // letters: array of 5 strings, '.' or ' ' for an empty square. Squares not in any word are never checked.
@@ -69,8 +69,10 @@ const reveal = day => crosswordFor(day).grid.slice();
 function listDays(today) {
   const out = [];
   const n = dayNumber(today);
-  for (let i = n; i >= 0; i--) out.push({ day: new Date(START + i * 86400000).toISOString().slice(0, 10), no: i + 1 });
+  for (let i = n; i >= 0; i--) { const day = new Date(START + i * 86400000).toISOString().slice(0, 10); out.push({ day, no: i + 1, title: crosswordFor(day).title }); }
   return out;
 }
 
+const TITLES = {"2026-12-08": "Opening Whistle", "2026-12-09": "Rotation Game", "2026-12-10": "Transfer Deadline", "2026-12-11": "Fresh Legs", "2026-12-12": "The Run-In", "2026-12-13": "Away Days", "2026-12-14": "Final Day"};
+PUZZLES.forEach(p => { p.title = TITLES[p.date]; });
 module.exports = { listDays, PUZZLES, crosswordFor, publicView, check, reveal, SIZE, words };

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gaffer’s Riddle — FootballIQquiz</title>
-<meta name="description" content="Gaffer’s Riddle: one football cryptic clue a day on FootballIQquiz.">
+<title>Cryptic Corner — FootballIQquiz</title>
+<meta name="description" content="Cryptic Corner: one football cryptic clue a day on FootballIQquiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -50,14 +50,32 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,8vw,38px);lin
 .archive li a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
 .archive li a:hover{background:var(--soft)}.archive li a.cur{background:var(--mint)}
 .archive .st{font-weight:700;font-size:13px;color:var(--muted)}.archive .st.good{color:var(--hit)}.archive .st.prog{color:#a56a00}
+
+.intro{background:var(--chalk);border:1px solid var(--rule);border-radius:16px;padding:22px 18px;margin:0 0 18px;display:flex;flex-direction:column;gap:12px}
+.intro[hidden]{display:none}
+.intro .lede{font-size:18px;line-height:1.4;margin:0}
+.intro .today{font-weight:700;color:var(--muted);margin:0}
+.intro .pill{width:100%;padding:14px 18px;font-size:16px}
+.intro-mode .arch-btn,.intro-mode .timer{display:none}
+#game[hidden]{display:none}
+.archive .ttl{display:block;font-weight:800}.archive .dt{display:block;font-size:13px;color:var(--muted);margin-top:1px}
+.fun{font-family:var(--display);font-style:italic;font-weight:700;margin:2px 0 0;font-size:20px}
 </style>
 </head>
 <body>
 <script src="/nav.js"></script>
 <main>
-  <div class="titlerow"><div><h1>Gaffer’s Riddle</h1><p class="sub" id="sub">Loading today’s clue…</p></div><button class="arch-btn" id="archBtn" type="button" aria-expanded="false">Archive</button></div>
-  <div class="chip" id="dayChip" hidden><span></span><a href="/riddle.html">Back to today</a></div>
+  <div class="titlerow"><div><h1>Cryptic Corner</h1><p class="sub" id="sub">Loading today’s clue…</p></div><button class="arch-btn" id="archBtn" type="button" aria-expanded="false">Archive</button></div>
+  <div class="chip" id="dayChip" hidden><span></span><a href="/corner.html">Back to today</a></div>
   <section class="archive" id="archive" hidden aria-label="Archive"><h2>Archive</h2><ul id="archiveList"></ul></section>
+  <section class="intro" id="intro" hidden aria-label="Start">
+    <p class="fun" id="introTitle"></p>
+    <p class="lede">One football cryptic clue a day, fairly easy. Use as many tries and hints as you like.</p>
+    <p class="today" id="introToday">Loading today’s puzzle…</p>
+    <button class="pill solid" id="beginBtn" type="button" disabled>Loading…</button>
+    <button class="pill" id="introArch" type="button">View archive</button>
+  </section>
+  <div id="game" hidden>
   <div class="clue"><p id="clue"></p><span class="len" id="len"></span></div>
   <div class="boxes" id="boxes" role="group" aria-label="Your answer"></div>
   <p class="status" id="status" role="status" aria-live="polite"></p>
@@ -69,6 +87,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,8vw,38px);lin
   <ul class="hints" id="hints"></ul>
   <div class="explain hidden" id="explain"><h2 id="exTitle"></h2><span id="exText"></span><div class="actions" style="margin:14px 0 0"><button class="pill solid" id="copyBtn" type="button">Copy result</button></div></div>
   <div class="kb" id="kb" aria-label="On-screen keyboard"></div>
+  </div>
 </main>
 <script>
 (()=>{
@@ -90,7 +109,7 @@ async function buildArchive(){
     const ul=$('archiveList');ul.innerHTML='';
     for(const x of L.days){const [t,k]=savedStatus(x.day);const li=document.createElement('li');
       const isCur=(DAY||L.today)===x.day;
-      li.innerHTML=`<a href="${x.day===L.today?location.pathname:location.pathname+'?day='+x.day}"${isCur?' class="cur" aria-current="true"':''}><span>No. ${x.no} · ${fmtDay(x.day)}${x.day===L.today?' (today)':''}</span><span class="st ${k}">${t}</span></a>`;ul.appendChild(li)}
+      li.innerHTML=`<a href="${x.day===L.today?location.pathname:location.pathname+'?day='+x.day}"${isCur?' class="cur" aria-current="true"':''}><span><b class="ttl">${x.title||'Puzzle '+x.no}</b><span class="dt">No. ${x.no} · ${fmtDay(x.day)}${x.day===L.today?' (today)':''}</span></span><span class="st ${k}">${t}</span></a>`;ul.appendChild(li)}
     if(DAY&&DAY!==L.today){const c=$('dayChip');c.hidden=false;c.querySelector('span').textContent='Archive · '+fmtDay(DAY);}
   }catch{}}
 $('archBtn').onclick=()=>{const a=$('archive');a.hidden=!a.hidden;if(!a.hidden)buildArchive();$('archBtn').setAttribute('aria-expanded',String(!a.hidden))};
@@ -126,13 +145,25 @@ $('hintBtn').onclick=async()=>{if(done||busy||hints.length>=P.hints)return;busy=
 let armed=0;$('revealBtn').onclick=async()=>{if(done||busy)return;
   if(!armed){armed=1;$('revealBtn').textContent='Tap again to reveal';status('Revealing ends the puzzle without a clean solve.');setTimeout(()=>{armed=0;if(!done)$('revealBtn').textContent='Reveal'},3500);return}
   armed=0;busy=true;try{const r=await api({day:P.day,action:'reveal'});answer=r.answer;explain=r.explain;letters=[...r.answer];done=true;revealed=true;save();status('');render()}catch{status('Couldn’t reach the server. Try again.','bad')}finally{busy=false}};
-const resultText=()=>revealed?`⚽ FootballIQquiz · Gaffer’s Riddle No. ${P.no}\n🏳️ Revealed after ${tries} ${tries===1?'try':'tries'}`:`⚽ FootballIQquiz · Gaffer’s Riddle No. ${P.no}\n✅ Solved in ${tries} ${tries===1?'try':'tries'} · ${hints.length?hints.length+' hint'+(hints.length===1?'':'s'):'no hints'}`;
-$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(resultText()+(location.protocol.startsWith('http')?`\n${location.origin}/riddle.html`:''));$('copyBtn').textContent='Copied ✓'}catch{$('copyBtn').textContent='Copy not available'}};
+const resultText=()=>revealed?`⚽ FootballIQquiz · Cryptic Corner No. ${P.no}${P.title?' · “'+P.title+'”':''}\n🏳️ Revealed after ${tries} ${tries===1?'try':'tries'}`:`⚽ FootballIQquiz · Cryptic Corner No. ${P.no}${P.title?' · “'+P.title+'”':''}\n✅ Solved in ${tries} ${tries===1?'try':'tries'} · ${hints.length?hints.length+' hint'+(hints.length===1?'':'s'):'no hints'}`;
+$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(resultText()+(location.protocol.startsWith('http')?`\n${location.origin}/corner.html`:''));$('copyBtn').textContent='Copied ✓'}catch{$('copyBtn').textContent='Copy not available'}};
+
+// ---- start screen: Play / Continue / See result, plus the archive ----
+function startGame(after){document.body.classList.remove('intro-mode');$('intro').hidden=true;$('game').hidden=false;if(after)after()}
+function showIntro(state,after){
+  if(DAY){startGame();return}
+  document.body.classList.add('intro-mode');$('intro').hidden=false;
+  $('introToday').textContent=`Today’s puzzle · No. ${P.no}`;$('introTitle').textContent=P.title||'';
+  const b=$('beginBtn');b.disabled=false;b.textContent=state==='done'?'See result':state==='prog'?'Continue today’s puzzle':'Play today’s puzzle';
+  b.onclick=()=>startGame(state==='done'?after:null)}
+$('introArch').onclick=()=>{const a=$('archive');a.hidden=!a.hidden;if(!a.hidden){buildArchive();a.scrollIntoView({behavior:'smooth',block:'nearest'})}};
+if(DAY)startGame();else{document.body.classList.add('intro-mode');$('intro').hidden=false}
 buildArchive();
 (async()=>{try{P=await api()}catch{$('sub').textContent='Couldn’t load the clue. Refresh to try again.';return}
-  letters=Array(P.len).fill('');load();$('clue').textContent=P.clue;$('len').textContent=P.enumeration;$('sub').textContent=`Cryptic clue · No. ${P.no} · as many tries as you like`;
+  letters=Array(P.len).fill('');load();$('clue').textContent=P.clue;$('len').textContent=P.enumeration;$('sub').textContent=`Cryptic clue · No. ${P.no}${P.title?' · '+P.title:''} · as many tries as you like`;
   {const i=letters.findIndex(x=>!x);pos=i<0?P.len-1:i}render();
   if(done)status(revealed?'Revealed. A new clue arrives tomorrow.':'Solved. A new clue arrives tomorrow.','good');
+  showIntro(done?'done':(tries||hints.length||letters.some(Boolean))?'prog':'new');
 })();
 })();
 </script>

@@ -1,9 +1,10 @@
-// Shared menu bar for FootballIQquiz. Each game is its own page with its own puzzles, archive and saved progress.
+// Shared menu for FootballIQquiz: a sidebar on wide screens, a burger + slide-out drawer on phones.
+// Each game is its own page with its own puzzles, archive and saved progress.
 (() => {
   const GAMES = [
     { href: '/', name: 'Am I … Drogba?', tag: 'Guess the player', on: p => p === '/' || p === '/index.html' },
-    { href: '/crossbar.html', name: 'Crossbar', tag: 'Mini crossword', on: p => p.startsWith('/crossbar') },
-    { href: '/riddle.html', name: 'Gaffer’s Riddle', tag: 'Cryptic clue', on: p => p.startsWith('/riddle') }
+    { href: '/crossbar.html', name: 'Crossbar Challenge', tag: 'Mini crossword', on: p => p.startsWith('/crossbar') },
+    { href: '/corner.html', name: 'Cryptic Corner', tag: 'Cryptic clue', on: p => p.startsWith('/corner') }
   ];
   if (!document.querySelector('link[href*="Fraunces"]') && !document.getElementById('fiqFonts')) {
     const l = document.createElement('link'); l.id = 'fiqFonts'; l.rel = 'stylesheet';
@@ -11,23 +12,48 @@
     document.head.appendChild(l);
   }
   const css = `
-  .fiq-nav{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid #dcdcdc;font-family:'Libre Franklin',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
-  .fiq-in{max-width:560px;margin:0 auto;padding:10px 16px 10px;display:flex;flex-direction:column;gap:10px}
+  .fiq-bar,.fiq-side,.fiq-scrim{font-family:'Libre Franklin',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+  .fiq-bar{position:sticky;top:0;z-index:40;height:52px;display:flex;align-items:center;gap:12px;padding:0 12px;background:#fff;border-bottom:1px solid #dcdcdc}
+  .fiq-burger{width:40px;height:40px;border:1.5px solid #121212;border-radius:10px;background:#fff;display:grid;place-content:center;gap:4px;padding:0;cursor:pointer}
+  .fiq-burger i{display:block;width:18px;height:2px;background:#121212;border-radius:2px}
+  .fiq-burger:focus-visible,.fiq-close:focus-visible,.fiq-tab:focus-visible{outline:3px solid #121212;outline-offset:2px}
   .fiq-brand{font-family:'Fraunces',Georgia,'Times New Roman',serif;font-weight:800;font-size:21px;letter-spacing:-.01em;color:#121212;text-decoration:none;line-height:1}
   .fiq-brand em{font-style:normal;background:#b7e4a0;padding:1px 7px;border-radius:6px;margin:0 1px}
-  .fiq-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 2px}
-  .fiq-tabs::-webkit-scrollbar{display:none}
-  .fiq-tab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:1px;padding:7px 8px;border:1.5px solid #121212;border-radius:12px;color:#121212;text-decoration:none;background:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .fiq-tab b{font-weight:800;font-size:13px;line-height:1.15}
-  .fiq-tab small{font-size:10.5px;font-weight:600;color:#6b6b66;line-height:1.15}
+  .fiq-here{margin-left:auto;font-size:12px;font-weight:700;color:#4a4a45;max-width:38%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fiq-scrim{position:fixed;inset:0;z-index:58;background:rgba(18,18,18,.5);opacity:0;pointer-events:none;transition:opacity .2s}
+  .fiq-open .fiq-scrim{opacity:1;pointer-events:auto}
+  .fiq-side{position:fixed;top:0;left:0;bottom:0;z-index:60;width:min(300px,84vw);background:#fff;border-right:1px solid #dcdcdc;display:flex;flex-direction:column;gap:18px;padding:18px 16px;transform:translateX(-102%);transition:transform .22s ease;visibility:hidden;overflow-y:auto}
+  .fiq-open .fiq-side{transform:none;visibility:visible;box-shadow:0 0 40px rgba(0,0,0,.25)}
+  .fiq-sidehead{display:flex;align-items:center;justify-content:space-between}
+  .fiq-close{width:36px;height:36px;border:0;background:transparent;font-size:26px;line-height:1;cursor:pointer;color:#121212;border-radius:8px}
+  .fiq-tabs{display:flex;flex-direction:column;gap:8px}
+  .fiq-tab{display:flex;flex-direction:column;gap:2px;padding:11px 14px;border:1.5px solid #121212;border-radius:12px;color:#121212;text-decoration:none;background:#fff}
+  .fiq-tab b{font-weight:800;font-size:15px;line-height:1.15}
+  .fiq-tab small{font-size:12px;font-weight:600;color:#6b6b66;line-height:1.15}
   .fiq-tab:hover{background:#f4f4f1}
   .fiq-tab.on{background:#121212;color:#fff}.fiq-tab.on small{color:#b7e4a0}
-  .fiq-tab:focus-visible{outline:3px solid #121212;outline-offset:2px}
-  @media (min-width:720px){.fiq-in{max-width:760px;flex-direction:row;align-items:center;justify-content:space-between}.fiq-tabs{margin:0;padding:0}.fiq-tab{flex:0 0 auto;padding:7px 12px}.fiq-tab b{font-size:14px}}`;
+  .fiq-foot{margin-top:auto;font-size:12px;color:#6b6b66;line-height:1.4}
+  @media (min-width:900px){
+    body.fiq-has{padding-left:260px}
+    .fiq-bar,.fiq-scrim,.fiq-close{display:none}
+    .fiq-side{width:260px;transform:none;visibility:visible;z-index:30;box-shadow:none}
+  }
+  @media (prefers-reduced-motion:reduce){.fiq-side,.fiq-scrim{transition:none}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-  const path = location.pathname;
-  const nav = document.createElement('header'); nav.className = 'fiq-nav';
-  nav.innerHTML = `<div class="fiq-in"><a class="fiq-brand" href="/" aria-label="FootballIQquiz home">Football<em>IQ</em>quiz</a><nav class="fiq-tabs" aria-label="Games">${
-    GAMES.map(g => `<a class="fiq-tab${g.on(path) ? ' on' : ''}" href="${g.href}"${g.on(path) ? ' aria-current="page"' : ''}><b>${g.name}</b><small>${g.tag}</small></a>`).join('')}</nav></div>`;
-  document.body.insertBefore(nav, document.body.firstChild);
+  const path = location.pathname, cur = GAMES.find(g => g.on(path));
+  const bar = document.createElement('header'); bar.className = 'fiq-bar';
+  bar.innerHTML = `<button class="fiq-burger" id="fiqBurger" aria-label="Open games menu" aria-expanded="false" aria-controls="fiqSide"><i></i><i></i><i></i></button><a class="fiq-brand" href="/" aria-label="FootballIQquiz home">Football<em>IQ</em>quiz</a>${cur ? `<span class="fiq-here">${cur.name}</span>` : ''}`;
+  const scrim = document.createElement('div'); scrim.className = 'fiq-scrim';
+  const side = document.createElement('aside'); side.className = 'fiq-side'; side.id = 'fiqSide'; side.setAttribute('aria-label', 'Games');
+  side.innerHTML = `<div class="fiq-sidehead"><a class="fiq-brand" href="/" aria-label="FootballIQquiz home">Football<em>IQ</em>quiz</a><button class="fiq-close" id="fiqClose" aria-label="Close menu">×</button></div><nav class="fiq-tabs">${
+    GAMES.map(g => `<a class="fiq-tab${g.on(path) ? ' on' : ''}" href="${g.href}"${g.on(path) ? ' aria-current="page"' : ''}><b>${g.name}</b><small>${g.tag}</small></a>`).join('')}</nav><p class="fiq-foot">A new puzzle in every game each day. Each game keeps its own archive.</p>`;
+  document.body.classList.add('fiq-has');
+  document.body.insertBefore(side, document.body.firstChild);
+  document.body.insertBefore(scrim, document.body.firstChild);
+  document.body.insertBefore(bar, document.body.firstChild);
+  const set = o => { document.body.classList.toggle('fiq-open', o); const b = document.getElementById('fiqBurger'); b.setAttribute('aria-expanded', String(o)); if (o) document.getElementById('fiqClose').focus(); else if (document.activeElement && side.contains(document.activeElement)) b.focus(); };
+  document.getElementById('fiqBurger').onclick = () => set(true);
+  document.getElementById('fiqClose').onclick = () => set(false);
+  scrim.onclick = () => set(false);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('fiq-open')) set(false); });
 })();

@@ -34,7 +34,7 @@ function clueFor(day) {
   return CLUES[((n % CLUES.length) + CLUES.length) % CLUES.length];
 }
 const issue = (day, c) => (c.date === day ? c.no : Math.max(1, dayNumber(day) + 1));
-const publicView = day => { const c = clueFor(day); return { day, no: issue(day, c), clue: c.clue, len: c.answer.length, enumeration: `(${c.answer.length})`, hints: c.hints.length }; };
+const publicView = day => { const c = clueFor(day); return { day, no: issue(day, c), title: c.title, clue: c.clue, len: c.answer.length, enumeration: `(${c.answer.length})`, hints: c.hints.length }; };
 const guess = (day, text) => { const c = clueFor(day); const ok = String(text || '').toUpperCase().replace(/[^A-Z]/g, '') === c.answer; return ok ? { correct: true, answer: c.answer, explain: c.explain } : { correct: false }; };
 const hint = (day, n) => { const c = clueFor(day); return n >= 1 && n <= c.hints.length ? { hint: c.hints[n - 1] } : null; };
 const reveal = day => { const c = clueFor(day); return { answer: c.answer, explain: c.explain }; };
@@ -42,8 +42,10 @@ const reveal = day => { const c = clueFor(day); return { answer: c.answer, expla
 function listDays(today) {
   const out = [];
   const n = dayNumber(today);
-  for (let i = n; i >= 0; i--) out.push({ day: new Date(START + i * 86400000).toISOString().slice(0, 10), no: i + 1 });
+  for (let i = n; i >= 0; i--) { const day = new Date(START + i * 86400000).toISOString().slice(0, 10); out.push({ day, no: i + 1, title: clueFor(day).title }); }
   return out;
 }
 
+const TITLES = {"2026-12-08": "Kick-off Teaser", "2026-12-09": "Half-time Head Scratcher", "2026-12-10": "Dugout Debate", "2026-12-11": "Tunnel Vision", "2026-12-12": "Stoppage Time", "2026-12-13": "Penalty Spot Puzzle", "2026-12-14": "Golden Boot Brain Bender"};
+CLUES.forEach(p => { p.title = TITLES[p.date]; });
 module.exports = { listDays, CLUES, clueFor, publicView, guess, hint, reveal };
