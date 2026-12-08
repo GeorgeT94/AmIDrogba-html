@@ -99,3 +99,120 @@ as $$
 $$;
 revoke all on function public.leaderboard(text, text) from public;
 grant execute on function public.leaderboard(text, text) to anon, authenticated;
+
+-- ====================== friends leaderboards (shareable invite link) ======================
+create table if not exists public.groups (
+  id         uuid primary key default gen_random_uuid(),
+  name       text not null check (char_length(name) between 2 and 30),
+  code       text not null unique,
+  owner_id   uuid not null references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+create table if not exists public.group_members (
+  group_id  uuid not null references public.groups(id) on delete cascade,
+  user_id   uuid not null references auth.users(id) on delete cascade,
+  joined_at timestamptz not null default now(),
+  primary key (group_id, user_id)
+);
+create index if not exists group_members_user_idx on public.group_members (user_id);
+-- No direct table access from the browser: everything goes through the functions below.
+alter table public.groups enable row level security;
+alter table public.group_members enable row level security;
+
+-- Preview of an invite (works before signing in): name and size only.
+create or replace function public.group_preview(p_code text)
+returns table (name text, members bigint)
+language sql stable security definer set search_path = public
+as $$
+  select g.name, (select count(*) from public.group_members m where m.group_id = g.id)
+  from public.groups g where g.code = lower(trim(p_code))
+$$;
+
+create or replace function public.my_groups()
+returns table (code text, name text, members bigint, is_owner boolean)
+language sql stable security definer set search_path = public
+as $$
+  select g.code, g.name, (select count(*) from public.group_members x where x.group_id = g.id), g.owner_id = auth.uid()
+  from public.groups g join public.group_members m on m.group_id = g.id
+  where m.user_id = auth.uid()
+  order by m.joined_at
+$$;
+
+create or replace function public.create_group(p_name text)
+returns table (code text, name text)
+language plpgsql security definer set search_path = public
+as $$
+declare uid uuid := auth.uid(); c text; gid uuid; n text := trim(p_name);
+begin
+  if uid is null then raise exception 'not signed in'; end if;
+  if char_length(n) < 2 or char_length(n) > 30 then raise exception 'name must be 2-30 characters'; end if;
+  if (select count(*) from public.groups where owner_id = uid) >= 10 then raise exception 'group limit reached'; end if;
+  loop
+    c := substr(md5(random()::text || clock_timestamp()::text), 1, 8);
+    exit when not exists (select 1 from public.groups where groups.code = c);
+  end loop;
+  insert into public.groups (name, code, owner_id) values (n, c, uid) returning id into gid;
+  insert into public.group_members (group_id, user_id) values (gid, uid);
+  return query select c, n;
+end $$;
+
+create or replace function public.join_group(p_code text)
+returns table (code text, name text)
+language plpgsql security definer set search_path = public
+as $$
+declare uid uuid := auth.uid(); g public.groups;
+begin
+  if uid is null then raise exception 'not signed in'; end if;
+  select * into g from public.groups where groups.code = lower(trim(p_code));
+  if not found then raise exception 'invite not found'; end if;
+  if (select count(*) from public.group_members where group_id = g.id) >= 100
+     and not exists (select 1 from public.group_members where group_id = g.id and user_id = uid) then
+    raise exception 'group is full';
+  end if;
+  insert into public.group_members (group_id, user_id) values (g.id, uid) on conflict do nothing;
+  return query select g.code, g.name;
+end $$;
+
+create or replace function public.leave_group(p_code text)
+returns void
+language sql security definer set search_path = public
+as $$
+  delete from public.group_members m using public.groups g
+  where m.group_id = g.id and g.code = lower(trim(p_code)) and m.user_id = auth.uid()
+$$;
+
+-- Same ranking as the public board, limited to the members of a group you belong to.
+create or replace function public.group_leaderboard(p_code text, p_game text default null, p_period text default 'week')
+returns table (rank bigint, username text, points bigint, played bigint, wins bigint)
+language plpgsql stable security definer set search_path = public
+as $$
+declare gid uuid;
+begin
+  select g.id into gid from public.groups g join public.group_members m on m.group_id = g.id
+  where g.code = lower(trim(p_code)) and m.user_id = auth.uid();
+  if gid is null then raise exception 'not a member'; end if;
+  return query
+    select (row_number() over (order by coalesce(sum(r.points),0) desc, count(r.*) filter (where r.won) desc, p.username))::bigint,
+           p.username,
+           coalesce(sum(r.points),0)::bigint,
+           count(r.*)::bigint,
+           (count(r.*) filter (where r.won))::bigint
+    from public.group_members gm
+    join public.profiles p on p.user_id = gm.user_id
+    left join public.results r on r.user_id = gm.user_id
+      and (p_game is null or r.game = p_game)
+      and r.day >= case p_period
+            when 'today' then (now() at time zone 'Europe/London')::date
+            when 'week'  then (now() at time zone 'Europe/London')::date - 6
+            when 'month' then (now() at time zone 'Europe/London')::date - 29
+            else date '2000-01-01' end
+    where gm.group_id = gid
+    group by p.user_id, p.username
+    order by 1;
+end $$;
+
+revoke all on function public.group_preview(text), public.my_groups(), public.create_group(text), public.join_group(text),
+  public.leave_group(text), public.group_leaderboard(text, text, text) from public;
+grant execute on function public.group_preview(text) to anon, authenticated;
+grant execute on function public.my_groups(), public.create_group(text), public.join_group(text),
+  public.leave_group(text), public.group_leaderboard(text, text, text) to authenticated;

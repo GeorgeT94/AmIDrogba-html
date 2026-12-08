@@ -16,6 +16,9 @@ Email sign-in is on by default (**Authentication → Providers → Email**). The
 ## 3. Environment variables
 The Vercel ↔ Supabase integration already adds `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. `api/config.js` reads those (or `SUPABASE_URL` / `SUPABASE_ANON_KEY`) and hands them to the browser. The anon key is meant to be public; the service-role key is never used or exposed. Redeploy after the variables are in place. Until they are, the site simply hides sign-in.
 
+## Friends leaderboards
+Players can make a group on the stats page (Friends tab) and share an invite link like `https://yourdomain/stats.html?join=1a2b3c4d`. Anyone who opens it sees the group name, signs in, and joins automatically. The schema for this is at the bottom of `schema.sql`: tables `groups` and `group_members`, plus functions `create_group`, `join_group`, `leave_group`, `my_groups`, `group_preview` and `group_leaderboard`. If you ran an earlier version of `schema.sql`, run the whole file again (it is safe to re-run).
+
 ## How it's put together
 - Tables: `profiles` (username, created automatically by a trigger when an account is created), `saves` (cross-device progress) and `results` (one row per finished game). Function: `leaderboard`.
 - Row-level security is on for all three tables: players can only read and write their own rows. The leaderboard function exposes only usernames and totals.

@@ -41,18 +41,39 @@ ol.lb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:
 .name input{flex:1;min-width:0;min-height:44px;border:1.5px solid var(--ink);border-radius:12px;padding:0 12px;font:500 16px var(--ui)}
 .btn{font:700 15px var(--ui);min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
 .msg{min-height:20px;font-size:14px;color:var(--muted);margin:-6px 0 12px}.msg.bad{color:#b3261e}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.invite{border:1.5px solid var(--ink);border-radius:20px;background:var(--chalk);padding:20px;text-align:center;margin-bottom:16px}
+.invite h2{font-family:var(--display);font-weight:800;font-size:26px;margin:0 0 6px;line-height:1.1}.invite p{margin:0 0 14px;color:var(--muted)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.row2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0 4px}
+.mk{margin-top:22px;padding-top:18px;border-top:1.5px dashed #c9c9c2}.mk h3{font-size:15px;margin:0 0 10px}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
 <h1>Leaderboards & streaks</h1>
-<div class="tabs" role="tablist"><button class="chip" role="tab" id="tLb" aria-selected="true">Leaderboard</button><button class="chip" role="tab" id="tMe" aria-selected="false">My stats</button></div>
+<div class="tabs" role="tablist"><button class="chip" role="tab" id="tLb" aria-selected="true">Leaderboard</button><button class="chip" role="tab" id="tFr" aria-selected="false">Friends</button><button class="chip" role="tab" id="tMe" aria-selected="false">My stats</button></div>
 
 <section id="lbView">
   <div class="filters"><select id="game" aria-label="Game"><option value="">All games</option></select><select id="period" aria-label="Period"><option value="today">Today</option><option value="week" selected>Last 7 days</option><option value="month">Last 30 days</option><option value="all">All time</option></select></div>
-  <ol class="lb" id="lb"></ol><p class="empty" id="lbEmpty" hidden></p>
+  <ol class="lb" id="lb" style="min-height:60vh"></ol><p class="empty" id="lbEmpty" hidden></p>
   <p class="note">Points: up to 100 per game each day, with fewer hints, checks and wrong guesses scoring higher.</p>
+</section>
+
+<section id="frView" hidden>
+  <div class="invite" id="frInvite" hidden><h2 id="frInvTitle"></h2><p id="frInvText"></p><button class="btn" id="frInvBtn" type="button"></button></div>
+  <div id="frOut" class="empty" hidden><p>Sign in to make a leaderboard with your friends.</p><button class="btn" id="frIn" type="button">Sign in</button></div>
+  <div id="frMain" hidden>
+    <div class="chips" id="frChips"></div>
+    <div id="frBoard" hidden>
+      <div class="filters"><select id="frGame" aria-label="Game"><option value="">All games</option></select><select id="frPeriod" aria-label="Period"><option value="today">Today</option><option value="week" selected>Last 7 days</option><option value="month">Last 30 days</option><option value="all">All time</option></select></div>
+      <ol class="lb" id="frLb"></ol><p class="empty" id="frEmpty" hidden></p>
+      <div class="row2"><button class="btn" id="frShare" type="button">Invite friends</button><button class="btn ghost" id="frLeave" type="button">Leave group</button></div><p class="msg" id="frMsg" role="status" style="text-align:center"></p>
+    </div>
+    <p class="empty" id="frNone" hidden>You’re not in a group yet. Make one and send the link to your friends.</p>
+    <form class="mk" id="frForm"><h3>Start a new group</h3><div class="name"><input id="frName" aria-label="Group name" maxlength="30" placeholder="e.g. Sunday League Lads" autocomplete="off" required><button class="btn" type="submit">Create</button></div><p class="msg" id="frFormMsg" role="status"></p></form>
+  </div>
 </section>
 
 <section id="meView" hidden>
@@ -71,16 +92,77 @@ let F=null;
 const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Europe/London'});
 const addDays=(d,n)=>{const t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
 function streaks(days){const set=new Set(days);let best=0,run=0;[...set].sort().forEach((d,i,a)=>{run=i&&addDays(a[i-1],1)===d?run+1:1;best=Math.max(best,run)});let cur=0,d=set.has(today())?today():addDays(today(),-1);while(set.has(d)){cur++;d=addDays(d,-1)}return{cur,best}}
-function show(tab){const lb=tab==='lb';$('lbView').hidden=!lb;$('meView').hidden=lb;$('tLb').setAttribute('aria-selected',lb);$('tMe').setAttribute('aria-selected',!lb);try{history.replaceState(null,'',lb?'#':'#me')}catch(e){}if(lb)loadLb();else loadMe()}
-$('tLb').onclick=()=>show('lb');$('tMe').onclick=()=>show('me');$('meIn').onclick=()=>F&&F.openSignIn&&F.openSignIn();
+const curTab=()=>!$('frView').hidden?'fr':!$('meView').hidden?'me':'lb';
+function show(tab){const lb=tab==='lb',fr=tab==='fr',me=tab==='me';$('lbView').hidden=!lb;$('frView').hidden=!fr;$('meView').hidden=!me;$('tLb').setAttribute('aria-selected',lb);$('tFr').setAttribute('aria-selected',fr);$('tMe').setAttribute('aria-selected',me);try{history.replaceState(null,'',location.pathname+location.search+(lb?'':'#'+tab==='#fr'?'#friends':'#me'))}catch(e){}if(lb)loadLb();else if(fr)loadFr();else loadMe()}
+$('tLb').onclick=()=>show('lb');$('tFr').onclick=()=>show('fr');$('tMe').onclick=()=>show('me');$('meIn').onclick=$('frIn').onclick=()=>F&&F.openSignIn&&F.openSignIn();
+const rowsHtml=(data,me)=>data.map(r=>`<li class="${r.username===me?'me':''}"><span class="rk">${r.rank}</span><span class="nm">${esc(r.username)}${r.username===me?' (you)':''}<small>${r.wins} won · ${r.played} played</small></span><span class="pt">${r.points}</span></li>`).join('');
+let lbSeq=0,lbHtml='';
 async function loadLb(){
-  const list=$('lb'),empty=$('lbEmpty');list.innerHTML='';empty.hidden=true;
-  if(!F||!F.sb){empty.hidden=false;empty.textContent='Leaderboards aren’t switched on yet. Check back soon.';return}
+  const list=$('lb'),empty=$('lbEmpty'),seq=++lbSeq;
+  const msg=t=>{lbHtml='';list.innerHTML='';empty.hidden=false;empty.textContent=t};
+  if(!F||!F.sb){msg('Leaderboards aren’t switched on yet. Check back soon.');return}
   const {data,error}=await F.sb.rpc('leaderboard',{p_game:$('game').value||null,p_period:$('period').value});
-  if(error){empty.hidden=false;empty.textContent='Couldn’t load the leaderboard. Try again in a moment.';return}
-  if(!data.length){empty.hidden=false;empty.textContent='No scores yet for this period. Finish a game to get on the board.';return}
+  if(seq!==lbSeq)return;                       // a newer load is already running; don't flash stale rows
+  if(error){msg('Couldn’t load the leaderboard. Try again in a moment.');return}
+  if(!data.length){msg('No scores yet for this period. Finish a game to get on the board.');return}
   const me=F.profile&&F.profile.username;
-  list.innerHTML=data.map(r=>`<li class="${r.username===me?'me':''}"><span class="rk">${r.rank}</span><span class="nm">${esc(r.username)}${r.username===me?' (you)':''}<small>${r.wins} won · ${r.played} played</small></span><span class="pt">${r.points}</span></li>`).join('')}
+  const html=rowsHtml(data,me);
+  const _unused=data.map(r=>`<li class="${r.username===me?'me':''}"><span class="rk">${r.rank}</span><span class="nm">${esc(r.username)}${r.username===me?' (you)':''}<small>${r.wins} won · ${r.played} played</small></span><span class="pt">${r.points}</span></li>`).join('');
+  empty.hidden=true;
+  if(html!==lbHtml){list.innerHTML=html;lbHtml=html}   // leave the list alone if nothing changed
+}
+
+// ---------- friends ----------
+const PEND='fiqJoin';
+const qj=(new URLSearchParams(location.search).get('join')||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+if(qj){try{localStorage.setItem(PEND,qj)}catch(e){}}
+const pending=()=>{try{return localStorage.getItem(PEND)||''}catch(e){return ''}};
+const clearPending=()=>{try{localStorage.removeItem(PEND)}catch(e){}};
+let groups=[],curGroup='',frSeq=0,frHtml='';
+const frShow=id=>['frInvite','frOut','frMain'].forEach(k=>$(k).hidden=k!==id);
+async function loadFr(){
+  const seq=++frSeq;
+  if(!F||!F.sb){frShow('frOut');$('frOut').firstElementChild.textContent='Friends leaderboards aren’t switched on yet.';$('frIn').hidden=true;return}
+  const code=pending();
+  if(code){
+    if(!F.user){
+      const {data}=await F.sb.rpc('group_preview',{p_code:code});if(seq!==frSeq)return;
+      const g=data&&data[0];frShow('frInvite');
+      $('frInvTitle').textContent=g?`Join “${g.name}”`:'Invite not found';
+      $('frInvText').textContent=g?`${g.members} player${+g.members===1?'':'s'} already in. Sign in to join and compete on the leaderboard.`:'This invite link isn’t valid any more. Ask your friend for a new one.';
+      $('frInvBtn').hidden=!g;$('frInvBtn').textContent='Sign in to join';$('frInvBtn').onclick=()=>F.openSignIn();return}
+    const {data,error}=await F.sb.rpc('join_group',{p_code:code});clearPending();if(seq!==frSeq)return;
+    if(!error&&data&&data[0])curGroup=data[0].code;
+    else{frShow('frInvite');$('frInvTitle').textContent='Couldn’t join';$('frInvText').textContent=/full/.test(error&&error.message||'')?'That group is full.':'This invite link isn’t valid any more.';$('frInvBtn').hidden=true;return}
+    try{history.replaceState(null,'',location.pathname+'#friends')}catch(e){}
+  }
+  if(!F.user){frShow('frOut');$('frIn').hidden=false;$('frOut').firstElementChild.textContent='Sign in to make a leaderboard with your friends.';return}
+  const r=await F.sb.rpc('my_groups');if(seq!==frSeq)return;groups=r.data||[];
+  if(!groups.some(g=>g.code===curGroup))curGroup=groups[0]?groups[0].code:'';
+  frShow('frMain');
+  $('frChips').innerHTML=groups.map(g=>`<button class="chip" type="button" data-c="${esc(g.code)}" aria-pressed="${g.code===curGroup}">${esc(g.name)} · ${g.members}</button>`).join('');
+  $('frChips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{curGroup=b.dataset.c;frHtml='';loadFr()});
+  $('frNone').hidden=!!groups.length;$('frBoard').hidden=!groups.length;
+  if(groups.length)loadFrBoard();
+}
+async function loadFrBoard(){
+  const seq=++frSeq;
+  const {data,error}=await F.sb.rpc('group_leaderboard',{p_code:curGroup,p_game:$('frGame').value||null,p_period:$('frPeriod').value});
+  if(seq!==frSeq)return;
+  const list=$('frLb'),empty=$('frEmpty');
+  if(error||!data||!data.length){list.innerHTML='';frHtml='';empty.hidden=false;empty.textContent=error?'Couldn’t load this group. Try again in a moment.':'No players yet.';return}
+  empty.hidden=true;const html=rowsHtml(data,F.profile&&F.profile.username);if(html!==frHtml){list.innerHTML=html;frHtml=html}
+}
+const inviteUrl=()=>location.origin+'/stats.html?join='+curGroup;
+$('frShare').onclick=async()=>{const g=groups.find(x=>x.code===curGroup),url=inviteUrl(),m=$('frMsg');
+  try{if(navigator.share){await navigator.share({title:'FootballIQquiz leaderboard',text:`Join “${g?g.name:'my group'}” on FootballIQquiz and see who’s the real football brain.`,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(url);m.className='msg';m.textContent='Invite link copied. Send it to your friends.'}catch(e){m.className='msg';m.textContent=url}};
+$('frLeave').onclick=async()=>{const g=groups.find(x=>x.code===curGroup);if(!g||!confirm(`Leave “${g.name}”?`))return;await F.sb.rpc('leave_group',{p_code:curGroup});curGroup='';frHtml='';loadFr()};
+$('frForm').onsubmit=async e=>{e.preventDefault();const m=$('frFormMsg');m.className='msg';m.textContent='Creating…';
+  const {data,error}=await F.sb.rpc('create_group',{p_name:$('frName').value.trim()});
+  if(error){m.className='msg bad';m.textContent=/limit/.test(error.message)?'You’ve reached the limit of 10 groups.':'Couldn’t create the group. Try again.';return}
+  $('frName').value='';m.textContent='';curGroup=data[0].code;frHtml='';await loadFr();$('frShare').click()};
+$('frGame').onchange=$('frPeriod').onchange=()=>{frHtml='';loadFrBoard()};
 async function loadMe(){
   const out=$('meOut'),inn=$('meIn2');
   if(!F||!F.sb){out.hidden=false;inn.hidden=true;out.firstElementChild.textContent='Accounts aren’t switched on yet.';$('meIn').hidden=true;return}
@@ -91,9 +173,9 @@ async function loadMe(){
   const all=streaks(rows.map(r=>r.day));
   $('stats').innerHTML=`<div class="card wide"><h2>Every game</h2><div class="big">${all.cur}<small>day streak · best ${all.best} · ${rows.length} games played</small></div></div>`+Object.entries(F.GAME_NAMES).map(([g,n])=>card(n,by(g))).join('')}
 $('nameForm').onsubmit=async e=>{e.preventDefault();const m=$('nameMsg');m.className='msg';m.textContent='Saving…';const err=await F.setUsername($('nameIn').value.trim());m.className='msg'+(err?' bad':'');m.textContent=err||'Saved.'};
-window.FIQ&&FIQ.ready.then(f=>{F=f;Object.entries(f.GAME_NAMES).forEach(([g,n])=>{const o=document.createElement('option');o.value=g;o.textContent=n;$('game').appendChild(o)});
+window.FIQ&&FIQ.ready.then(f=>{F=f;Object.entries(f.GAME_NAMES).forEach(([g,n])=>{const o=document.createElement('option');o.value=g;o.textContent=n;$('game').appendChild(o);$('frGame').appendChild(o.cloneNode(true))});
   const qg=new URLSearchParams(location.search).get('game');if(qg&&f.GAME_NAMES[qg])$('game').value=qg;
-  const go=()=>show(location.hash==='#me'?'me':'lb');go();f.onChange(()=>{if(!$('lbView').hidden)loadLb();else loadMe()});
+  const go=()=>show(qj||location.hash==='#friends'?'fr':location.hash==='#me'?'me':'lb');go();f.onChange(()=>{const t=curTab();if(t==='lb')loadLb();else if(t==='fr')loadFr();else loadMe()});
   $('game').onchange=$('period').onchange=loadLb});
 </script>
 </body>

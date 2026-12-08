@@ -5,11 +5,11 @@
 // After the last date the puzzles repeat in order, so add new ones before then.
 const PUZZLES = [
   { date: '2026-12-08', no: 1, grid: ["SPELL","T#X#O","RETRO","I#R#S","PHASE"],
-    across: [{"n":1,"r":0,"c":0,"clue":"Brief stint at a club, perhaps on loan","answer":"SPELL"},{"n":4,"r":2,"c":0,"clue":"Throwback shirt style","answer":"RETRO"},{"n":5,"r":4,"c":0,"clue":"___ of play: one attack after another","answer":"PHASE"}],
+    across: [{"n":1,"r":0,"c":0,"clue":"Brief stint at a club, perhaps on loan","answer":"SPELL"},{"n":4,"r":2,"c":0,"clue":"Throwback shirt style","answer":"RETRO"},{"n":5,"r":4,"c":0,"clue":"Stage of a match, as in a ___ of play","answer":"PHASE"}],
     down: [{"n":1,"r":0,"c":0,"clue":"The club’s kit, in old-school terms","answer":"STRIP"},{"n":2,"r":0,"c":2,"clue":"___ time: what a level cup tie goes to","answer":"EXTRA"},{"n":3,"r":0,"c":4,"clue":"___ ball: anyone’s to win","answer":"LOOSE"}] },
   { date: '2026-12-09', no: 2, grid: ["#STAR","I#O#E","SQUAD","C#R#S","OPEN#"],
     across: [{"n":1,"r":0,"c":1,"clue":"Big name on the team sheet","answer":"STAR"},{"n":5,"r":2,"c":0,"clue":"The group of players a manager picks from","answer":"SQUAD"},{"n":6,"r":4,"c":0,"clue":"___ play: not a set piece","answer":"OPEN"}],
-    down: [{"n":2,"r":0,"c":2,"clue":"Ivorian who bossed City’s midfield, Yaya","answer":"TOURE"},{"n":3,"r":0,"c":4,"clue":"Liverpool’s nickname","answer":"REDS"},{"n":4,"r":1,"c":0,"clue":"Spanish playmaker at Real Madrid during their 2016–18 Champions League hat-trick","answer":"ISCO"}] },
+    down: [{"n":2,"r":0,"c":2,"clue":"Ivorian who bossed City’s midfield, Yaya","answer":"TOURE"},{"n":3,"r":0,"c":4,"clue":"Liverpool’s nickname","answer":"REDS"},{"n":4,"r":1,"c":0,"clue":"One-name Spanish playmaker in Real Madrid’s three-in-a-row Champions League sides","answer":"ISCO"}] },
   { date: '2026-12-10', no: 3, grid: ["S#ARM","I#G#E","LEEDS","V#N#S","AET#I"],
     across: [{"n":2,"r":0,"c":2,"clue":"Part of the body you must not use to control the ball","answer":"ARM"},{"n":4,"r":2,"c":0,"clue":"Elland Road club","answer":"LEEDS"},{"n":5,"r":4,"c":0,"clue":"Scoreline abbreviation after extra time","answer":"AET"}],
     down: [{"n":1,"r":0,"c":0,"clue":"Bernardo or David, a City playmaker","answer":"SILVA"},{"n":2,"r":0,"c":2,"clue":"Negotiator who works for a player","answer":"AGENT"},{"n":3,"r":0,"c":4,"clue":"Argentine with eight Ballons d’Or","answer":"MESSI"}] },
@@ -17,7 +17,7 @@ const PUZZLES = [
     across: [{"n":1,"r":0,"c":0,"clue":"Late drop on a dipping volley","answer":"DIP"},{"n":4,"r":2,"c":0,"clue":"Fearless, like a keeper diving at a striker’s feet","answer":"BRAVE"},{"n":5,"r":4,"c":2,"clue":"Half of the pitch you attack: swap ___s at half-time","answer":"END"}],
     down: [{"n":1,"r":0,"c":0,"clue":"First appearance for a club","answer":"DEBUT"},{"n":2,"r":0,"c":2,"clue":"Position in the league table","answer":"PLACE"},{"n":3,"r":0,"c":4,"clue":"Pace","answer":"SPEED"}] },
   { date: '2026-12-12', no: 5, grid: ["CHIP#","I#N#D","TITLE","Y#E#E","#TRIP"],
-    across: [{"n":1,"r":0,"c":0,"clue":"Delicate lift over the keeper","answer":"CHIP"},{"n":4,"r":2,"c":0,"clue":"What the league winners claim","answer":"TITLE"},{"n":5,"r":4,"c":1,"clue":"Foul with the foot","answer":"TRIP"}],
+    across: [{"n":1,"r":0,"c":0,"clue":"Delicate lift over the keeper","answer":"CHIP"},{"n":4,"r":2,"c":0,"clue":"What the league winners claim","answer":"TITLE"},{"n":5,"r":4,"c":1,"clue":"Foul that sends an opponent tumbling","answer":"TRIP"}],
     down: [{"n":1,"r":0,"c":0,"clue":"Manchester club in sky blue","answer":"CITY"},{"n":2,"r":0,"c":2,"clue":"Milan side in blue and black","answer":"INTER"},{"n":3,"r":1,"c":4,"clue":"___-lying playmaker","answer":"DEEP"}] },
   { date: '2026-12-13', no: 6, grid: ["REFER","##L#U","TRAIN","O#I##","EARLY"],
     across: [{"n":1,"r":0,"c":0,"clue":"Send a decision to the VAR","answer":"REFER"},{"n":4,"r":2,"c":0,"clue":"Practise on the training ground","answer":"TRAIN"},{"n":5,"r":4,"c":0,"clue":"___ goal: scored in the opening minutes","answer":"EARLY"}],
