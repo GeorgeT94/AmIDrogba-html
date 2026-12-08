@@ -618,7 +618,20 @@ html body #resultButton{display:none!important}
 html body .begin-sub{max-width:34ch!important}
 html body .begin-screen{min-height:0!important}
 @media(max-height:760px){html body .guessing-card-art{max-width:min(340px,calc((100svh - 400px)*1.39))!important;margin-bottom:14px!important}html body .begin-copy h1{font-size:clamp(36px,10.5vw,52px)!important}html body .begin-sub{margin-bottom:16px!important;font-size:16px!important}}
-</style></head>
+</style><style id="result-min">
+html body #modal .modal-kicker,html body #modal .modal-lede,html body #modal #resultFacts,html body #modal .bell,html body #modal #whatsappBtn{display:none!important}
+html body #modal .modal{max-width:380px!important;padding:22px 20px 20px!important}
+html body #modal h2{margin:0 0 14px!important;font-size:34px!important}
+html body #modal .result-player{margin:0 0 12px!important;padding:14px!important}
+html body #modal .stats{margin:0 0 12px!important;display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+html body #modal .stat{padding:10px 12px!important}
+html body #modal .iq-box{margin:0 0 14px!important;padding:14px!important}
+html body #modal .iq-top{margin:0!important}
+html body #modal .modal-actions{margin:0!important;display:block!important}
+html body #modal .modal-actions button{width:100%!important}
+@media(max-width:520px){html body #modal .modal{margin:0 auto!important;min-height:0}html body #modal.modal-backdrop,html body #modal{align-items:center!important;overflow:hidden!important}}
+</style>
+</head>
 <body>
 <script src="/nav.js"></script>
 <style>/* the site menu already names the game; keep only the in-game Home button */html body .topbar .brand,html body .issue span{display:none!important}html body .wrap:not(.game-active) .topbar{display:none!important}html body .wrap.game-active .topbar{justify-content:flex-end!important;height:48px!important;min-height:48px!important}</style>
