@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gaffer’s Riddle — FootballIQquiz</title>
+<meta name="description" content="Gaffer’s Riddle: one football cryptic clue a day on FootballIQquiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121212;--bg:#fff;--soft:#f4f4f1;--rule:#dcdcdc;--muted:#6b6b66;--pitch:#1f4d33;--mint:#b7e4a0;--chalk:#e9f5c9;--gold:#f6c667;--hit:#3f9b5a;--miss:#d4513f;--missbg:#f6cfca;
+--ui:'Libre Franklin',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--display:'Fraunces',Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);-webkit-text-size-adjust:100%}
+body{min-height:100dvh}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 16px;border-bottom:1px solid var(--rule);max-width:560px;margin:0 auto}
+.back{font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:6px 14px}.back:hover{background:var(--soft)}
+.brand{font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.01em;white-space:nowrap}.brand em{font-style:normal;background:var(--mint);padding:1px 7px;border-radius:6px;margin:0 2px}
+.top .sp{min-width:62px}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,8vw,38px);line-height:1.05;margin:0 0 4px;letter-spacing:-.02em}
+.sub{margin:0 0 18px;color:var(--muted);font-size:15px}
+.clue{background:var(--pitch);color:#fff;border-radius:14px;padding:26px 22px;margin-bottom:22px}
+.clue p{font-family:var(--display);font-weight:700;font-size:clamp(24px,6.6vw,32px);line-height:1.2;margin:0}
+.clue .len{display:block;margin-top:12px;font-family:var(--ui);font-weight:700;font-size:16px;color:var(--mint)}
+.boxes{--box:min(54px,calc((100vw - 32px - (var(--n) - 1) * 6px) / var(--n)));display:flex;gap:6px;justify-content:center;margin:0 0 14px}
+.box{width:var(--box);height:calc(var(--box) * 1.12);border:2px solid var(--ink);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:calc(var(--box) * .56);text-transform:uppercase;background:#fff}
+.box.cur{background:var(--gold)}
+.box.ok{background:var(--mint);border-color:var(--hit)}
+.boxes.shake{animation:shake .4s}
+.boxes.bad .box{background:var(--missbg);border-color:var(--miss)}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.status{min-height:24px;text-align:center;font-weight:600;font-size:15px;margin:0 0 14px}.status.good{color:var(--hit)}.status.bad{color:var(--miss)}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+.pill{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:10px 20px;font-weight:800;font-size:15px}.pill:hover{background:var(--soft)}.pill.solid{background:var(--ink);color:#fff}.pill.solid:hover{background:#333}.pill:disabled{opacity:.4;cursor:default}
+.hints{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-direction:column;gap:8px}
+.hints li{background:var(--chalk);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.35}.hints li b{font-weight:800}
+.explain{background:var(--mint);border-radius:12px;padding:16px 18px;margin-bottom:18px;font-size:16px;line-height:1.4}.explain h2{font-family:var(--display);font-size:22px;margin:0 0 4px}
+.kb{display:none;margin:18px -8px 0;gap:6px;flex-direction:column}.kb .row{display:flex;gap:5px;justify-content:center}
+.kb button{flex:1;max-width:42px;height:50px;border:0;border-radius:6px;background:var(--soft);font-weight:700;font-size:17px;text-transform:uppercase;padding:0}.kb button:active{background:var(--mint)}.kb .wide{max-width:64px;font-size:18px}
+@media (hover:none),(max-width:700px){.kb{display:flex}}
+.hidden{display:none!important}
+
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.arch-btn{flex:none;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:7px 16px;font-weight:800;font-size:14px;margin-top:4px}.arch-btn:hover{background:var(--soft)}
+.chip{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--gold);border-radius:10px;padding:10px 14px;margin:0 0 16px;font-weight:700;font-size:14px}.chip a{color:var(--ink);font-weight:800}.chip[hidden]{display:none}
+.archive{border:1px solid var(--rule);border-radius:12px;margin:0 0 18px;overflow:hidden}
+.archive h2{font-family:var(--display);font-size:20px;margin:0;padding:14px 16px 8px}
+.archive ul{list-style:none;margin:0;padding:0 8px 8px;max-height:320px;overflow:auto}
+.archive li a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+.archive li a:hover{background:var(--soft)}.archive li a.cur{background:var(--mint)}
+.archive .st{font-weight:700;font-size:13px;color:var(--muted)}.archive .st.good{color:var(--hit)}.archive .st.prog{color:#a56a00}
+</style>
+</head>
+<body>
+<script src="/nav.js"></script>
+<main>
+  <div class="titlerow"><div><h1>Gaffer’s Riddle</h1><p class="sub" id="sub">Loading today’s clue…</p></div><button class="arch-btn" id="archBtn" type="button" aria-expanded="false">Archive</button></div>
+  <div class="chip" id="dayChip" hidden><span></span><a href="/riddle.html">Back to today</a></div>
+  <section class="archive" id="archive" hidden aria-label="Archive"><h2>Archive</h2><ul id="archiveList"></ul></section>
+  <div class="clue"><p id="clue"></p><span class="len" id="len"></span></div>
+  <div class="boxes" id="boxes" role="group" aria-label="Your answer"></div>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+  <div class="actions" id="actions">
+    <button class="pill solid" id="submit" type="button">Submit</button>
+    <button class="pill" id="hintBtn" type="button">Hint</button>
+    <button class="pill" id="revealBtn" type="button">Reveal</button>
+  </div>
+  <ul class="hints" id="hints"></ul>
+  <div class="explain hidden" id="explain"><h2 id="exTitle"></h2><span id="exText"></span><div class="actions" style="margin:14px 0 0"><button class="pill solid" id="copyBtn" type="button">Copy result</button></div></div>
+  <div class="kb" id="kb" aria-label="On-screen keyboard"></div>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let P=null,letters=[],pos=0,hints=[],tries=0,done=false,revealed=false,answer='',explain='',busy=false;
+const key=()=>`amiDrogbaCryptic:${P.day}`;
+const save=()=>{try{localStorage.setItem(key(),JSON.stringify({letters,hints,tries,done,revealed,answer,explain}))}catch{}};
+const load=()=>{try{const d=JSON.parse(localStorage.getItem(key())||'null');if(!d)return false;letters=(d.letters||[]).slice(0,P.len).map(x=>/^[A-Z]$/.test(x)?x:'');while(letters.length<P.len)letters.push('');hints=Array.isArray(d.hints)?d.hints.slice(0,3):[];tries=d.tries|0;done=!!d.done;revealed=!!d.revealed;answer=d.answer||'';explain=d.explain||'';return true}catch{return false}};
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+async function api(body){const r=await fetch('/api/cryptic'+(body?'':dayParam),body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
+
+// ---- archive: every past day of this game, with the player's saved status ----
+const DAY=new URLSearchParams(location.search).get('day')||'';
+const dayParam=DAY?('?day='+encodeURIComponent(DAY)):'';
+const fmtDay=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+function savedStatus(day){try{const d=JSON.parse(localStorage.getItem('amiDrogbaCryptic:'+day)||'null');if(!d)return['',''];return d.done?(d.revealed?['Revealed','']:['Solved ✓','good']):((d.tries||(d.letters||[]).some(Boolean))?['In progress','prog']:['','']);}catch{return['','']}}
+async function buildArchive(){
+  try{const r=await fetch('/api/cryptic?list=1',{cache:'no-store'});if(!r.ok)return;const L=await r.json();
+    const ul=$('archiveList');ul.innerHTML='';
+    for(const x of L.days){const [t,k]=savedStatus(x.day);const li=document.createElement('li');
+      const isCur=(DAY||L.today)===x.day;
+      li.innerHTML=`<a href="${x.day===L.today?location.pathname:location.pathname+'?day='+x.day}"${isCur?' class="cur" aria-current="true"':''}><span>No. ${x.no} · ${fmtDay(x.day)}${x.day===L.today?' (today)':''}</span><span class="st ${k}">${t}</span></a>`;ul.appendChild(li)}
+    if(DAY&&DAY!==L.today){const c=$('dayChip');c.hidden=false;c.querySelector('span').textContent='Archive · '+fmtDay(DAY);}
+  }catch{}}
+$('archBtn').onclick=()=>{const a=$('archive');a.hidden=!a.hidden;if(!a.hidden)buildArchive();$('archBtn').setAttribute('aria-expanded',String(!a.hidden))};
+
+function status(m,k){const s=$('status');s.textContent=m||'';s.className='status'+(k?' '+k:'')}
+function render(){
+  $('boxes').style.setProperty('--n',P.len);
+  const bx=$('boxes');bx.innerHTML='';
+  for(let i=0;i<P.len;i++){const d=document.createElement('div');d.className='box'+(!done&&i===pos?' cur':'')+(done&&!revealed?' ok':'');d.textContent=letters[i]||'';d.addEventListener('click',()=>{if(!done){pos=i;render()}});bx.appendChild(d)}
+  $('hints').innerHTML=hints.map((h,i)=>`<li><b>Hint ${i+1}.</b> ${esc(h)}</li>`).join('');
+  $('hintBtn').disabled=done||hints.length>=P.hints;$('hintBtn').textContent=hints.length>=P.hints?'No more hints':'Hint';
+  $('submit').disabled=done;$('revealBtn').disabled=done;
+  const ex=$('explain');ex.classList.toggle('hidden',!done);
+  if(done){$('exTitle').textContent=revealed?`The answer was ${answer}`:'Solved!';$('exText').textContent=explain;$('actions').classList.add('hidden');$('kb').classList.add('hidden')}
+}
+function type(ch){if(done||busy)return;letters[pos]=ch;if(pos<P.len-1)pos++;status('');$('boxes').classList.remove('bad');save();render()}
+function back(){if(done||busy)return;if(letters[pos]){letters[pos]=''}else if(pos>0){pos--;letters[pos]=''}save();render()}
+document.addEventListener('keydown',e=>{if(!P||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+  if(/^[a-zA-Z]$/.test(k)){e.preventDefault();type(k.toUpperCase())}
+  else if(k==='Backspace'||k==='Delete'){e.preventDefault();back()}
+  else if(k==='ArrowLeft'){e.preventDefault();pos=Math.max(0,pos-1);render()}
+  else if(k==='ArrowRight'){e.preventDefault();pos=Math.min(P.len-1,pos+1);render()}
+  else if(k==='Enter'){e.preventDefault();submit()}});
+(()=>{const kb=$('kb');['qwertyuiop','asdfghjkl','zxcvbnm⌫'].forEach(r=>{const d=document.createElement('div');d.className='row';[...r].forEach(ch=>{const b=document.createElement('button');b.type='button';b.textContent=ch;b.setAttribute('aria-label',ch==='⌫'?'Delete':ch);if(ch==='⌫')b.className='wide';b.addEventListener('pointerdown',e=>e.preventDefault());b.addEventListener('click',()=>ch==='⌫'?back():type(ch.toUpperCase()));d.appendChild(b)});kb.appendChild(d)})})();
+
+async function submit(){if(done||busy)return;if(letters.some(x=>!x)){status(`Fill all ${P.len} letters first.`,'bad');return}
+  busy=true;try{const res=await api({day:P.day,action:'guess',answer:letters.join('')});tries++;
+    if(res.correct){done=true;answer=res.answer;explain=res.explain;save();render();status('');}
+    else{save();status('Not quite. Have another look at the clue.','bad');const b=$('boxes');b.classList.add('bad');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');setTimeout(()=>b.classList.remove('bad'),900)}
+  }catch{status('Couldn’t reach the server. Try again.','bad')}finally{busy=false}}
+$('submit').onclick=submit;
+$('hintBtn').onclick=async()=>{if(done||busy||hints.length>=P.hints)return;busy=true;try{const r=await api({day:P.day,action:'hint',n:hints.length+1});hints.push(r.hint);save();render()}catch{status('Couldn’t reach the server. Try again.','bad')}finally{busy=false}};
+let armed=0;$('revealBtn').onclick=async()=>{if(done||busy)return;
+  if(!armed){armed=1;$('revealBtn').textContent='Tap again to reveal';status('Revealing ends the puzzle without a clean solve.');setTimeout(()=>{armed=0;if(!done)$('revealBtn').textContent='Reveal'},3500);return}
+  armed=0;busy=true;try{const r=await api({day:P.day,action:'reveal'});answer=r.answer;explain=r.explain;letters=[...r.answer];done=true;revealed=true;save();status('');render()}catch{status('Couldn’t reach the server. Try again.','bad')}finally{busy=false}};
+const resultText=()=>revealed?`⚽ FootballIQquiz · Gaffer’s Riddle No. ${P.no}\n🏳️ Revealed after ${tries} ${tries===1?'try':'tries'}`:`⚽ FootballIQquiz · Gaffer’s Riddle No. ${P.no}\n✅ Solved in ${tries} ${tries===1?'try':'tries'} · ${hints.length?hints.length+' hint'+(hints.length===1?'':'s'):'no hints'}`;
+$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(resultText()+(location.protocol.startsWith('http')?`\n${location.origin}/riddle.html`:''));$('copyBtn').textContent='Copied ✓'}catch{$('copyBtn').textContent='Copy not available'}};
+buildArchive();
+(async()=>{try{P=await api()}catch{$('sub').textContent='Couldn’t load the clue. Refresh to try again.';return}
+  letters=Array(P.len).fill('');load();$('clue').textContent=P.clue;$('len').textContent=P.enumeration;$('sub').textContent=`Cryptic clue · No. ${P.no} · as many tries as you like`;
+  {const i=letters.findIndex(x=>!x);pos=i<0?P.len-1:i}render();
+  if(done)status(revealed?'Revealed. A new clue arrives tomorrow.':'Solved. A new clue arrives tomorrow.','good');
+})();
+})();
+</script>
+</body>
+</html>

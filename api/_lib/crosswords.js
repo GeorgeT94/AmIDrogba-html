@@ -65,4 +65,12 @@ function check(day, letters) {
 
 const reveal = day => crosswordFor(day).grid.slice();
 
-module.exports = { PUZZLES, crosswordFor, publicView, check, reveal, SIZE, words };
+// Every playable day from the first puzzle up to `today`, newest first, for the archive list.
+function listDays(today) {
+  const out = [];
+  const n = dayNumber(today);
+  for (let i = n; i >= 0; i--) out.push({ day: new Date(START + i * 86400000).toISOString().slice(0, 10), no: i + 1 });
+  return out;
+}
+
+module.exports = { listDays, PUZZLES, crosswordFor, publicView, check, reveal, SIZE, words };
