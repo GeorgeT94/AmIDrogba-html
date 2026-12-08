@@ -102,7 +102,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,8vw,38px);lin
 .review li b{display:block;font-weight:800;margin-bottom:2px}.review li.ok{background:var(--chalk)}.review li.no{background:var(--missbg)}
 .intro .pill{flex-wrap:wrap;row-gap:4px;padding-top:8px;padding-bottom:8px}.intro .pill>span{white-space:nowrap}.intro .tag{white-space:nowrap}
 </style>
-</head>
+<style>.lblink{margin-top:14px;font:700 15px "Libre Franklin",system-ui,sans-serif;color:#121212;text-decoration:underline;text-underline-offset:3px;text-align:center}.lblink[hidden]{display:none!important}.lblink:focus-visible{outline:3px solid #121212;outline-offset:3px;border-radius:4px}</style></head>
 <body><noscript><main style="max-width:640px;margin:24px auto;padding:0 16px;font-family:sans-serif"><h1>Are You an Anorak? — FootballIQquiz</h1><p>Are You an Anorak? Three hard football trivia questions every day. Test your football knowledge, get your score and share it. Free daily football quiz.</p><p>JavaScript is needed to play. FootballIQquiz has a new set of free football games every day:</p><ul><li><a href="/">Am I … Drogba?</a> — Daily football guessing game: ask questions to narrow down the mystery footballer, then go for goal.</li><li><a href="crossbar.html">Crossbar Challenge</a> — Free daily football mini crossword with a new 5x5 puzzle every day.</li><li><a href="corner.html">Cryptic Corner</a> — One football cryptic clue every day.</li><li><a href="trail.html">Football Heritage</a> — Guess the footballer from their career path, club by club. New player every day.</li><li><a href="anorak.html">Are You an Anorak?</a> — Three hard football trivia questions every day.</li></ul></main></noscript>
 <script src="/nav.js"></script><script src="/auth.js"></script>
 <main>
@@ -127,7 +127,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,8vw,38px);lin
 <text x="274" y="84" font-family="Arial,sans-serif" font-weight="800" font-size="15" fill="#242a32">winner in ’88?</text>
 </svg></div>
     <button class="pill solid" id="beginBtn" type="button" disabled><span id="beginLabel">Loading…</span><b class="tag" id="beginTag"></b></button>
-    <button class="pill" id="introArch" type="button">Play the archive</button>
+    <button class="pill" id="introArch" type="button">Play the archive</button><a class="lblink" id="lbLink" href="/stats.html?game=anorak" hidden>View leaderboard</a>
   </section>
   <div id="game" hidden>
     <div id="play">

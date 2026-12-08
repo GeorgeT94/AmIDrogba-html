@@ -7,6 +7,7 @@
   const SB_SRC = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
   const GAME = { Result: 'drogba', CW: 'crossbar', Cryptic: 'corner', Trail: 'trail', Anorak: 'anorak' };
   const GAME_NAMES = { drogba: 'Am I … Drogba?', crossbar: 'Crossbar Challenge', corner: 'Cryptic Corner', trail: 'Football Heritage', anorak: 'Are You an Anorak?' };
+  const AUTO_NAME = /^fan[0-9a-f]{6}$/;   // placeholder given by the database trigger until the player chooses
   const KEY_RE = /^amiDrogba([A-Za-z]+):(\d{4}-\d{2}-\d{2})$/;
   const J = s => { try { return JSON.parse(s); } catch (e) { return null; } };
   const clamp = (n, a, b) => Math.max(a, Math.min(b, Math.round(n)));
@@ -88,6 +89,7 @@
   }
   FIQ.setUsername = async name => {
     if (!/^[A-Za-z0-9_]{3,20}$/.test(name)) return 'Use 3–20 letters, numbers or underscores.';
+    if (AUTO_NAME.test(name)) return 'Please pick a different name.';
     const { error } = await FIQ.sb.from('profiles').update({ username: name }).eq('user_id', FIQ.user.id);
     if (error) return error.code === '23505' ? 'That username is taken.' : 'Couldn’t save that. Try again.';
     FIQ.profile = { username: name }; renderAcct(); emit(); return '';
@@ -116,6 +118,9 @@
   const modal = document.createElement('div'); modal.className = 'fiq-modal'; modal.id = 'fiqModal';
   modal.innerHTML = `<div class="fiq-card" role="dialog" aria-modal="true" aria-labelledby="fiqMT"><button class="fiq-x" type="button" aria-label="Close" id="fiqMX">×</button><h2 id="fiqMT">Sign in</h2><p id="fiqMP">Enter your email and we’ll send you a link. No password needed. Your progress and streaks will follow you to any device.</p><form id="fiqForm"><input class="fiq-in" id="fiqEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required aria-label="Email address"><button class="fiq-btn solid" type="submit" id="fiqSend">Email me a link</button></form><div class="fiq-msg" id="fiqMsg" role="status" aria-live="polite"></div></div>`;
   document.body.appendChild(modal);
+  const nm = document.createElement('div'); nm.className = 'fiq-modal'; nm.id = 'fiqName';
+  nm.innerHTML = `<div class="fiq-card" role="dialog" aria-modal="true" aria-labelledby="fiqNT"><h2 id="fiqNT">Choose a username</h2><p>This is the name other players will see on the leaderboards.</p><form id="fiqNameForm"><input class="fiq-in" id="fiqNameIn" type="text" maxlength="20" autocomplete="nickname" spellcheck="false" autocapitalize="off" placeholder="e.g. Gaffer_9" required aria-label="Username"><button class="fiq-btn solid" type="submit" id="fiqNameBtn">Save and play</button></form><div class="fiq-msg" id="fiqNameMsg" role="status" aria-live="polite">3–20 letters, numbers or underscores.</div><button class="fiq-btn" type="button" id="fiqNameOut" style="margin-top:10px;min-height:40px;font-size:14px;border-color:transparent;color:#6b6b66">Sign out</button></div>`;
+  document.body.appendChild(nm);
   const $ = id => document.getElementById(id);
   const openModal = () => { document.body.classList.remove('fiq-open'); modal.classList.add('open'); $('fiqEmail').focus(); };
   const closeModal = () => modal.classList.remove('open');
@@ -129,6 +134,17 @@
     if (error) { msg.className = 'fiq-msg bad'; msg.textContent = /rate|seconds/i.test(error.message) ? 'Please wait a minute before asking for another link.' : 'Couldn’t send the link. Check the address and try again.'; return; }
     $('fiqMT').textContent = 'Check your email'; $('fiqMP').textContent = `We sent a sign-in link to ${email}. Open it on this device to finish.`; $('fiqForm').hidden = true; msg.textContent = '';
   };
+
+  $('fiqNameForm').onsubmit = async e => {
+    e.preventDefault(); const msg = $('fiqNameMsg'), btn = $('fiqNameBtn');
+    btn.disabled = true; msg.className = 'fiq-msg'; msg.textContent = 'Saving…';
+    const err = await FIQ.setUsername($('fiqNameIn').value.trim());
+    btn.disabled = false;
+    if (err) { msg.className = 'fiq-msg bad'; msg.textContent = err; return; }
+    nm.classList.remove('open');
+  };
+  $('fiqNameOut').onclick = () => { nm.classList.remove('open'); FIQ.signOut(); };
+  const needName = () => { if (FIQ.profile && AUTO_NAME.test(FIQ.profile.username)) { document.body.classList.remove('fiq-open'); nm.classList.add('open'); $('fiqNameIn').focus(); } };
 
   let acct = null;
   function renderAcct() {
@@ -155,11 +171,12 @@
       await loadScript(SB_SRC);
       FIQ.sb = window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { storageKey: 'fiq-auth', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
       mountAcct();
+      document.querySelectorAll('.lblink').forEach(l => { l.hidden = false; });
       const onUser = async user => {
         if (user && FIQ.user && FIQ.user.id === user.id && FIQ.profile) return;   // token refresh / tab refocus
         FIQ.user = user || null; FIQ.profile = null;
         if (user) { try { await loadProfile(); await pull(); } catch (e) {} }
-        renderAcct(); emit();
+        renderAcct(); emit(); if (user) needName();
       };
       FIQ.sb.auth.onAuthStateChange((ev, session) => { if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT' || ev === 'INITIAL_SESSION') { if (ev === 'SIGNED_IN' && modal.classList.contains('open')) closeModal(); setTimeout(() => onUser(session && session.user), 0); } });
       const { data } = await FIQ.sb.auth.getSession();

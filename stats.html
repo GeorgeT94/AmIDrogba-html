@@ -92,6 +92,7 @@ async function loadMe(){
   $('stats').innerHTML=`<div class="card wide"><h2>Every game</h2><div class="big">${all.cur}<small>day streak · best ${all.best} · ${rows.length} games played</small></div></div>`+Object.entries(F.GAME_NAMES).map(([g,n])=>card(n,by(g))).join('')}
 $('nameForm').onsubmit=async e=>{e.preventDefault();const m=$('nameMsg');m.className='msg';m.textContent='Saving…';const err=await F.setUsername($('nameIn').value.trim());m.className='msg'+(err?' bad':'');m.textContent=err||'Saved.'};
 window.FIQ&&FIQ.ready.then(f=>{F=f;Object.entries(f.GAME_NAMES).forEach(([g,n])=>{const o=document.createElement('option');o.value=g;o.textContent=n;$('game').appendChild(o)});
+  const qg=new URLSearchParams(location.search).get('game');if(qg&&f.GAME_NAMES[qg])$('game').value=qg;
   const go=()=>show(location.hash==='#me'?'me':'lb');go();f.onChange(()=>{if(!$('lbView').hidden)loadLb();else loadMe()});
   $('game').onchange=$('period').onchange=loadLb});
 </script>

@@ -107,7 +107,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,8vw,38px);lin
 .hidden{display:none!important}
 .intro .pill{flex-wrap:wrap;row-gap:4px;padding-top:8px;padding-bottom:8px}.intro .pill>span{white-space:nowrap}.intro .tag{white-space:nowrap}
 </style>
-</head>
+<style>.lblink{margin-top:14px;font:700 15px "Libre Franklin",system-ui,sans-serif;color:#121212;text-decoration:underline;text-underline-offset:3px;text-align:center}.lblink[hidden]{display:none!important}.lblink:focus-visible{outline:3px solid #121212;outline-offset:3px;border-radius:4px}</style></head>
 <body><noscript><main style="max-width:640px;margin:24px auto;padding:0 16px;font-family:sans-serif"><h1>Football Heritage — FootballIQquiz</h1><p>Football Heritage is a daily career-path quiz: clubs are revealed one by one, you name the footballer. Free daily football game with a new player every day.</p><p>JavaScript is needed to play. FootballIQquiz has a new set of free football games every day:</p><ul><li><a href="/">Am I … Drogba?</a> — Daily football guessing game: ask questions to narrow down the mystery footballer, then go for goal.</li><li><a href="crossbar.html">Crossbar Challenge</a> — Free daily football mini crossword with a new 5x5 puzzle every day.</li><li><a href="corner.html">Cryptic Corner</a> — One football cryptic clue every day.</li><li><a href="trail.html">Football Heritage</a> — Guess the footballer from their career path, club by club. New player every day.</li><li><a href="anorak.html">Are You an Anorak?</a> — Three hard football trivia questions every day.</li></ul></main></noscript>
 <script src="/nav.js"></script><script src="/auth.js"></script>
 <main>
@@ -140,7 +140,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,8vw,38px);lin
 </g>
 </svg></div>
     <button class="pill solid" id="beginBtn" type="button" disabled><span id="beginLabel">Loading…</span><b class="tag" id="beginTag"></b></button>
-    <button class="pill" id="introArch" type="button">Play the archive</button>
+    <button class="pill" id="introArch" type="button">Play the archive</button><a class="lblink" id="lbLink" href="/stats.html?game=trail" hidden>View leaderboard</a>
   </section>
   <div id="game" hidden>
   <ol class="trail" id="trail" aria-label="Career so far"></ol>

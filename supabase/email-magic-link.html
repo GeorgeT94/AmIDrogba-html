@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Your FootballIQquiz sign-in link</title>
+</head>
+<body style="margin:0;padding:0;background:#b7e4a0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#b7e4a0;">
+  <tr><td align="center" style="padding:32px 16px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#ffffff;border-radius:24px;">
+      <tr><td style="padding:32px 28px 8px;font-family:Georgia,'Times New Roman',serif;font-weight:bold;font-size:22px;color:#121212;">
+        Football<span style="background:#b7e4a0;padding:1px 7px;border-radius:6px;">IQ</span>quiz
+      </td></tr>
+      <tr><td style="padding:8px 28px 0;font-family:Georgia,'Times New Roman',serif;font-weight:bold;font-size:32px;line-height:1.1;color:#121212;">
+        Your sign-in link
+      </td></tr>
+      <tr><td style="padding:12px 28px 24px;font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#6b6b66;">
+        Tap the button to sign in. Your streaks and progress will be waiting for you on any device.
+      </td></tr>
+      <tr><td style="padding:0 28px 24px;">
+        <a href="{{ .ConfirmationURL }}" style="display:block;background:#121212;color:#ffffff;font-family:Helvetica,Arial,sans-serif;font-weight:bold;font-size:17px;line-height:56px;height:56px;text-align:center;text-decoration:none;border-radius:999px;">Sign in to FootballIQquiz</a>
+      </td></tr>
+      <tr><td style="padding:0 28px 32px;font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;color:#6b6b66;">
+        This link works once and expires soon. If you didn't ask for it, you can ignore this email and nothing will happen.<br><br>
+        Button not working? Copy this address into your browser:<br>
+        <span style="word-break:break-all;color:#121212;">{{ .ConfirmationURL }}</span>
+      </td></tr>
+    </table>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;">
+      <tr><td align="center" style="padding:16px;font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#1f4d33;">A new football puzzle every day</td></tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>
