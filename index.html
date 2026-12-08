@@ -522,7 +522,81 @@ html body #modal .modal{position:relative}
 
 html body #resultButton[hidden]{display:none!important}
 html body #resultButton{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
-</style></head>
+</style><style id="tree-skin">
+/* Minimal decision-tree layout: a spine of answered questions, then the next choices branch off it. */
+html body #gameScreen{background:#fff!important}
+html body #gameScreen .layout{display:block!important;max-width:560px!important;margin:0 auto!important;padding:6px 16px 64px!important;gap:0!important}
+html body #gameScreen .top-row,html body #gameScreen .aside-note,html body #gameScreen .foot,html body #gameScreen #progress,html body #gameScreen .game-head-meta,html body #gameScreen #gameCard .section-head{display:none!important}
+html body #gameScreen #gameCard{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;border-radius:0!important}
+html body #gameScreen #gameCard::before,html body #gameScreen #gameCard::after{display:none!important}
+/* top line: how many players are left, lives, facts */
+.tbar{display:flex;align-items:center;gap:14px;padding:12px 0 14px;border-bottom:1.5px solid #121212;margin:0 0 18px}
+.tbar button{font:inherit;background:none;border:0;padding:0;color:#121212;cursor:pointer}
+.tpool{display:flex;align-items:baseline;gap:8px;text-align:left}
+.tpool b{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:34px;line-height:1;letter-spacing:-.02em}
+.tpool span{font:600 14px 'Libre Franklin',system-ui,sans-serif;color:#6b6b66}
+.tlives{margin-left:auto;display:flex;gap:6px}
+.tlives .life{display:block;width:11px;height:11px;border-radius:50%;background:#121212;box-shadow:none!important;margin:0!important;padding:0!important;border:0!important}
+.tlives .life.used{background:#d9d9d3!important}
+.tfacts{font:700 14px 'Libre Franklin',system-ui,sans-serif!important;border:1.5px solid #121212!important;border-radius:999px!important;padding:6px 12px!important}
+.tfacts b{font-weight:800}
+.tguesses{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-6px 0 16px;font:600 13px 'Libre Franklin',system-ui,sans-serif;color:#6b6b66}
+.tguesses em{font-style:normal;text-decoration:line-through;background:#f3f1ec;border-radius:999px;padding:3px 10px;color:#4a4a45}
+.tguesses:empty{display:none}
+/* the spine: every question you have answered */
+.ttrail{list-style:none;margin:0;padding:0;font-family:'Libre Franklin',system-ui,sans-serif}
+.ttrail li{position:relative;display:grid;grid-template-columns:32px 1fr auto auto;column-gap:10px;align-items:start;padding:0 0 16px}
+.ttrail li::before{content:"";position:absolute;left:15px;top:0;bottom:0;width:2px;background:#cfcfc7}
+.ttrail li.root::before{top:12px}
+.ttrail li.now::before{bottom:0}
+.ttrail .dot{position:relative;z-index:1;justify-self:center;width:16px;height:16px;border-radius:50%;margin-top:3px;box-sizing:border-box;background:#121212;border:2px solid #121212}
+.ttrail .yes .dot{background:#198451;border-color:#198451}
+.ttrail .no .dot{background:#fff;border-color:#c2402e}
+.ttrail .no .dot::after{content:"";position:absolute;left:1px;right:1px;top:50%;height:2px;margin-top:-1px;background:#c2402e;transform:rotate(-45deg)}
+.ttrail .root .dot{background:#fff}
+.ttrail .now .dot{background:#fff;border-color:#121212;box-shadow:0 0 0 4px #b7e4a0}
+.ttrail .q{font-weight:700;font-size:16px;line-height:1.3;color:#121212}
+.ttrail small{display:block;font-size:13px;color:#6b6b66;margin-top:2px;line-height:1.35}
+.ttrail .root .q{color:#6b6b66;font-weight:600}
+.ttrail .now .q{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:700;font-size:19px}
+.ttrail .ans{font-weight:800;font-size:14px;margin-top:1px}.ttrail .yes .ans{color:#198451}.ttrail .no .ans{color:#c2402e}
+.ttrail .n{font-weight:600;font-size:13px;color:#8a8a84;min-width:3.6em;text-align:right;margin-top:2px;font-variant-numeric:tabular-nums}
+.ttrail li.new{animation:tgrow .35s ease-out}
+@keyframes tgrow{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* the branches: your next choices */
+html body #gameScreen #questions{display:flex!important;flex-direction:column!important;gap:10px!important;position:relative!important;padding:0 0 0 42px!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;grid-template-columns:none!important}
+html body #gameScreen #questions.guess-only{padding-left:0!important}
+html body #gameScreen #questions .qbtn{display:block!important;position:relative!important;width:100%!important;min-height:0!important;margin:0!important;padding:13px 16px!important;text-align:left!important;background:#fff!important;border:2px solid #121212!important;border-radius:14px!important;box-shadow:none!important;transform:none!important;color:#121212!important;overflow:visible!important}
+html body #gameScreen #questions .qbtn:hover:not(:disabled){background:#e9f5c9!important}
+html body #gameScreen #questions .qbtn:focus-visible{outline:3px solid #121212!important;outline-offset:2px!important}
+html body #gameScreen #questions .qbtn:disabled{opacity:.55!important}
+html body #gameScreen #questions .qbtn .qtext{font:700 16px/1.3 'Libre Franklin',system-ui,sans-serif!important;color:#121212!important}
+html body #gameScreen #questions .qbtn::before{content:""!important;position:absolute!important;display:block!important;left:-27px!important;top:50%!important;right:auto!important;bottom:auto!important;width:25px!important;height:0!important;margin:0!important;background:none!important;border:0!important;border-top:2px solid #121212!important;border-radius:0!important;box-shadow:none!important;transform:none!important;opacity:1!important}
+html body #gameScreen #questions .qbtn::after{content:""!important;position:absolute!important;display:block!important;left:-27px!important;top:-12px!important;right:auto!important;bottom:auto!important;width:0!important;height:calc(50% + 12px)!important;margin:0!important;background:none!important;border:0!important;border-left:2px solid #121212!important;border-radius:0!important;box-shadow:none!important;transform:none!important;opacity:1!important}
+html body #gameScreen #questions:not(.guess-only) .qbtn:first-child::after{top:-16px!important;height:calc(50% + 16px)!important}
+.tbranchdot{display:none}
+html body #gameScreen #questions .early-guess-button{align-self:flex-start!important;background:none!important;border:0!important;border-bottom:2px solid #121212!important;border-radius:0!important;box-shadow:none!important;padding:4px 0!important;margin:8px 0 0!important;font:800 15px 'Libre Franklin',system-ui,sans-serif!important;color:#121212!important;cursor:pointer;width:auto!important;transform:none!important}
+html body #gameScreen #questions.guess-only .early-guess-button{margin-top:14px!important}
+/* guessing */
+html body #gameScreen #questions .guess-prompt{background:#fff!important;border:2px solid #121212!important;border-radius:16px!important;box-shadow:none!important;padding:16px!important;margin:0!important}
+html body #gameScreen #questions .guess-step{font:800 14px 'Libre Franklin',system-ui,sans-serif!important;color:#121212!important;margin:0 0 10px!important}
+html body #gameScreen #questions .guess-step span{font-weight:600;color:#6b6b66;margin-left:6px}
+html body #gameScreen #questions .guess-input{font:600 17px 'Libre Franklin',system-ui,sans-serif!important;border:2px solid #121212!important;border-radius:999px!important;background:#fff!important;box-shadow:none!important}
+html body #gameScreen #questions .guess-submit{background:#121212!important;color:#fff!important;border:0!important;border-radius:999px!important;box-shadow:none!important;min-height:50px;font:700 16px 'Libre Franklin',system-ui,sans-serif!important}
+html body #gameScreen #questions .qbtn{height:auto!important;min-height:52px!important;aspect-ratio:auto!important;flex:0 0 auto!important;max-height:none!important}
+html body #gameScreen #questions .qbtn .qtext{position:static!important;display:block!important;height:auto!important;transform:none!important}
+.tpool span,.tfacts{white-space:nowrap}
+.tpool span{font-size:13px!important;line-height:1.15}
+html body .ttrail li,html body .ttrail li.yes,html body .ttrail li.no{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;margin:0!important}
+html body #gameScreen #questions .qbtn,html body #gameScreen #questions .qbtn .qtext{text-align:left!important;justify-content:flex-start!important}
+html body #gameScreen #questions .guess-question-line{gap:10px!important}
+html body #gameScreen #questions .input-wrap{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;flex:1!important;min-width:0!important}
+html body #gameScreen #questions .guess-input{width:100%!important;padding:0 18px!important;height:48px!important}
+html body #gameScreen #questions .guess-prefix{font:800 18px 'Libre Franklin',system-ui,sans-serif!important}
+html body #gameScreen #questions .guess-suffix{font:800 18px 'Libre Franklin',system-ui,sans-serif!important}
+@media (prefers-reduced-motion:reduce){.ttrail li.new{animation:none}}
+</style>
+</head>
 <body>
 <script src="/nav.js"></script>
 <style>/* the site menu already names the game; keep only the in-game Home button */html body .topbar .brand,html body .issue span{display:none!important}html body .wrap:not(.game-active) .topbar{display:none!important}html body .wrap.game-active .topbar{justify-content:flex-end!important;height:48px!important;min-height:48px!important}</style>
@@ -652,4 +726,37 @@ function apiError(){let t=$('apiToast');if(!t){t=document.createElement('div');t
 async function loadPuzzle(){const b=$('beginButton'),label=b.querySelector('span:first-child'),setLabel=x=>{if(label&&label.firstChild)label.firstChild.nodeValue=x};b.disabled=true;setLabel('Loading today’s game ');try{const p=await api('/api/puzzle');Wild=p.wild||[];Routes=p.routes.map(r=>({id:r.id,name:r.name,blurb:r.blurb,length:r.length,asked:0,steps:[],next:r.next}));issueNo=String(p.no).padStart(3,'0');puzzleDay=p.day;dailyPlayedKey=`amiDrogbaPlayed:${puzzleDay}`;puzzleReady=true;document.querySelector('.issue span').textContent='No. '+issueNo;setLabel("Play today's game ");b.disabled=false;$('fixtureRating').textContent=p.difficulty.charAt(0)+p.difficulty.slice(1).toLowerCase();$('fixtureRating').style.color=({'TRAINING GROUND':'#84d49d','LEAGUE FIXTURE':'#f1d27c','DERBY DAY':'#ffad72','CUP FINAL':'#ff8080'})[p.difficulty]||'';let played=false;try{played=localStorage.getItem(dailyPlayedKey)==='1';if(played)lockTodayButton()}catch{}if(!played&&restoreProgress()){setLabel('Continue today’s game ');const done=state.guesses.some(g=>g.correct)||state.guesses.length>=MAX_GUESSES;render();if(done)finish(state.guesses.some(g=>g.correct));return}render()}catch(e){puzzleReady=false;setLabel('Couldn’t load · tap to retry ');$('fixtureRating').textContent='';b.disabled=false}}
 $('copyBtn').onclick=async()=>{const questions=lastResult?lastResult.questions:state.history.length,s=`⚽ Am I … Drogba? · No. ${issueNo}\n🧠 Football IQ: ${$('iqScore').textContent} · ${$('tier').textContent}\n❓ Questions asked: ${questions}\n🎯 Player guesses: ${lastResult?lastResult.acc:state.guesses.length}/${MAX_GUESSES}${shareUrlLine()}`;try{await navigator.clipboard.writeText(s);$('copyBtn').textContent='Copied ✓'}catch{$('copyBtn').textContent='COPY NOT AVAILABLE'}};$('whatsappBtn').onclick=()=>{const questions=lastResult?lastResult.questions:state.history.length,identified=lastResult?lastResult.won:state.guesses.some(g=>g.correct),summary=`⚽ Am I … Drogba? · No. ${issueNo}\n${identified?'✅ Player identified':'🟥 Out of guesses'}\n❓ Questions asked: ${questions}\n🎯 Player guesses: ${lastResult?lastResult.acc:state.guesses.length}/${MAX_GUESSES}\n🧠 Football IQ: ${$('iqScore').textContent} · ${$('tier').textContent}${shareUrlLine()}`;window.open(`https://wa.me/?text=${encodeURIComponent(summary)}`,'_blank','noopener,noreferrer')};$('homeNavButton').onclick=()=>{if(state.animating)return;clearTimeout(overlayTimer);$('overlay').classList.remove('show','kickoff','guess','guess-correct','guess-wrong');for(const id of ['modal','factModal','shortlistModal','statusModal']){$(id).classList.remove('open');$(id).setAttribute('aria-hidden','true')}$('gameScreen').classList.add('hidden');$('beginScreen').classList.remove('hidden');document.querySelector('.wrap').classList.remove('game-active');window.scrollTo({top:0,behavior:'smooth'})};$('resultButton').onclick=()=>{const r=lastResult||savedResult();if(r){showSavedResult(r);return}let t=$('apiToast');if(!t){t=document.createElement('div');t.id='apiToast';t.setAttribute('role','alert');t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1b1b1b;color:#fff;padding:10px 16px;border-radius:12px;font:600 14px system-ui,sans-serif;z-index:9999;max-width:90vw;text-align:center';document.body.appendChild(t)}t.textContent='Today’s result wasn’t saved on this device. Tomorrow’s will be.';t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>{t.style.display='none'},4000)};$('resultClose').onclick=()=>{$('modal').classList.remove('open');$('modal').setAttribute('aria-hidden','true')};$('beginButton').onclick=()=>{if(!puzzleReady&&!$('beginButton').disabled){loadPuzzle();return}if(state.done||$('beginButton').disabled||!puzzleReady)return;$('beginScreen').classList.add('hidden');$('gameScreen').classList.remove('hidden');document.querySelector('.wrap').classList.add('game-active');window.scrollTo({top:0,behavior:'smooth'});clearTimeout(overlayTimer);const box=$('overlay');box.classList.remove('goal','near','miss','kickoff','guess','guess-correct','guess-wrong','answer-fact','answer-yes','answer-no','show');$('playCall').textContent='KICK OFF!';box.classList.add('kickoff','show');overlayTimer=setTimeout(()=>box.classList.remove('show','kickoff'),1700)};loadPuzzle();render();
 document.querySelector('.issue span').textContent='No. '+issueNo;
-</script></body></html>
+</script>
+<script>
+/* Minimal tree layout: draws the top line and the spine of answered questions from the same game state. */
+(()=>{
+  const host=document.querySelector('#gameScreen .layout'),card=document.getElementById('gameCard');
+  if(!host||!card)return;
+  const bar=document.createElement('div');bar.className='tbar';bar.id='treeBar';
+  bar.innerHTML='<button type="button" class="tpool" id="tbPool" aria-label="Browse players still in contention"><b id="tbPoolN"></b><span>players left</span></button><span class="tlives" id="tbLives" role="img" aria-label="Guesses left"></span><button type="button" class="tfacts" id="tbFacts">Facts <b id="tbFactsN">0</b></button>';
+  const guessed=document.createElement('div');guessed.className='tguesses';guessed.id='tbGuesses';
+  const trail=document.createElement('ol');trail.className='ttrail';trail.id='treeTrail';trail.setAttribute('aria-label','Your path so far');
+  host.insertBefore(guessed,host.firstChild);host.insertBefore(bar,host.firstChild);card.insertBefore(trail,card.firstChild);
+  document.getElementById('tbPool').onclick=()=>document.getElementById('shortlistCard').click();
+  document.getElementById('tbFacts').onclick=()=>document.getElementById('factTrigger').click();
+  const fmt=n=>n.toLocaleString('en-GB'),esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+  let shown=0;
+  function renderTree(){
+    document.getElementById('tbPoolN').textContent=fmt(state.remaining.length);
+    document.getElementById('tbLives').innerHTML=document.getElementById('lives').innerHTML;
+    document.getElementById('tbLives').setAttribute('aria-label',(MAX_GUESSES-state.guesses.length)+' guesses left');
+    document.getElementById('tbFactsN').textContent=state.history.length;
+    const wrong=state.guesses.filter(g=>!g.correct);
+    document.getElementById('tbGuesses').innerHTML=wrong.length?'<span>Ruled out</span>'+wrong.map(g=>'<em>'+esc(g.name)+'</em>').join(''):'';
+    let left=players.length;
+    let html='<li class="root"><i class="dot"></i><div><span class="q">Every player</span></div><span></span><span class="n">'+fmt(left)+'</span></li>';
+    state.history.forEach((h,i)=>{left-=h.delta||0;html+='<li class="'+(h.yes?'yes':'no')+(i>=shown&&shown>0?' new':'')+'"><i class="dot"></i><div><span class="q">'+h.text+'</span>'+(h.note?'<small>'+h.note+'</small>':'')+'</div><span class="ans">'+(h.yes?'Yes':'No')+'</span><span class="n">'+fmt(left)+'</span></li>'});
+    if(!state.done)html+='<li class="now"><i class="dot"></i><div><span class="q">'+document.getElementById('setTitle').textContent+'</span></div></li>';
+    document.getElementById('treeTrail').innerHTML=html;shown=state.history.length;
+  }
+  const baseRender=render;
+  render=function(){const r=baseRender.apply(this,arguments);renderTree();return r};
+  renderTree();
+})();
+</script>
+</body></html>
