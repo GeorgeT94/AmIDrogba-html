@@ -4,7 +4,8 @@
   const GAMES = [
     { href: '/', name: 'Am I … Drogba?', tag: 'Guess the player', on: p => p === '/' || p === '/index.html' },
     { href: '/crossbar.html', name: 'Crossbar Challenge', tag: 'Mini crossword', on: p => p.startsWith('/crossbar') },
-    { href: '/corner.html', name: 'Cryptic Corner', tag: 'Cryptic clue', on: p => p.startsWith('/corner') }
+    { href: '/corner.html', name: 'Cryptic Corner', tag: 'Cryptic clue', on: p => p.startsWith('/corner') },
+    { href: '/trail.html', name: 'Boot Trail', tag: 'Career path', on: p => p.startsWith('/trail') }
   ];
   if (!document.querySelector('link[href*="Fraunces"]') && !document.getElementById('fiqFonts')) {
     const l = document.createElement('link'); l.id = 'fiqFonts'; l.rel = 'stylesheet';

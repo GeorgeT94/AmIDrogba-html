@@ -1,0 +1,84 @@
+'use strict';
+// Boot Trail: a daily career-path puzzle. Clubs are revealed in career order; the player's name, nationality, position and
+// extra facts stay on the server until needed. To add a day: append { date, no, title, name, aliases, clubs:[[club, years]…],
+// hints:[nationality, position, fact], explain }. After the last date the trails repeat in order.
+const MAX_GUESSES = 6;
+const START_SHOWN = 2;
+const TRAILS = [
+  { date: '2026-12-08', no: 1, title: 'Packed Bags', name: 'Thierry Henry', aliases: ['henry', 'thierry'],
+    clubs: [['Monaco', '1994–1999'], ['Juventus', '1999'], ['Arsenal', '1999–2007'], ['Barcelona', '2007–2010'], ['New York Red Bulls', '2010–2014']],
+    hints: ['He is French.', 'He played as a forward.', 'He is his most famous club’s all-time record goalscorer.'],
+    explain: 'Thierry Henry is Arsenal’s all-time record goalscorer and won the 1998 World Cup with France.' },
+  { date: '2026-12-09', no: 2, title: 'Passport Control', name: 'Zlatan Ibrahimović', aliases: ['zlatan', 'ibrahimovic', 'ibra'],
+    clubs: [['Malmö', '1999–2001'], ['Ajax', '2001–2004'], ['Juventus', '2004–2006'], ['Inter', '2006–2009'], ['Barcelona', '2009–2010'], ['AC Milan', '2010–2012'], ['Paris Saint-Germain', '2012–2016'], ['Manchester United', '2016–2018'], ['LA Galaxy', '2018–2019'], ['AC Milan', '2020–2023']],
+    hints: ['He is Swedish.', 'He played as a forward.', 'He won league titles in four different countries.'],
+    explain: 'Zlatan Ibrahimović played in seven countries and won league titles in the Netherlands, Italy, Spain and France.' },
+  { date: '2026-12-10', no: 3, title: 'Frequent Flyer', name: 'Didier Drogba', aliases: ['drogba', 'didier'],
+    clubs: [['Le Mans', '1998–2002'], ['Guingamp', '2002–2003'], ['Marseille', '2003–2004'], ['Chelsea', '2004–2012'], ['Shanghai Shenhua', '2012–2013'], ['Galatasaray', '2013–2014'], ['Chelsea', '2014–2015'], ['Montreal Impact', '2015–2016'], ['Phoenix Rising', '2017–2018']],
+    hints: ['He is Ivorian.', 'He played as a forward.', 'He scored the equaliser and the winning penalty in a Champions League final.'],
+    explain: 'Didier Drogba scored a late equaliser and the winning penalty as Chelsea won the 2012 Champions League final.' },
+  { date: '2026-12-11', no: 4, title: 'Lost Luggage', name: 'Cristiano Ronaldo', aliases: ['ronaldo', 'cristiano', 'cr7'],
+    clubs: [['Sporting CP', '2002–2003'], ['Manchester United', '2003–2009'], ['Real Madrid', '2009–2018'], ['Juventus', '2018–2021'], ['Manchester United', '2021–2022'], ['Al Nassr', '2023–']],
+    hints: ['He is Portuguese.', 'He plays as a forward.', 'He has won the Ballon d’Or five times.'],
+    explain: 'Cristiano Ronaldo has scored over 900 career goals and won the Champions League five times.' },
+  { date: '2026-12-12', no: 5, title: 'Departure Lounge', name: 'Gareth Bale', aliases: ['bale', 'gareth'],
+    clubs: [['Southampton', '2006–2007'], ['Tottenham', '2007–2013'], ['Real Madrid', '2013–2022'], ['Tottenham', '2020–2021 (loan)'], ['Los Angeles FC', '2022–2023']],
+    hints: ['He is Welsh.', 'He played as a winger.', 'He scored an overhead kick in a Champions League final.'],
+    explain: 'Gareth Bale’s overhead kick in the 2018 Champions League final is one of the greatest goals in the competition’s history.' },
+  { date: '2026-12-13', no: 6, title: 'Boarding Pass', name: 'Andrea Pirlo', aliases: ['pirlo', 'andrea'],
+    clubs: [['Brescia', '1995–1998'], ['Inter', '1998–2001'], ['AC Milan', '2001–2011'], ['Juventus', '2011–2015'], ['New York City FC', '2015–2017']],
+    hints: ['He is Italian.', 'He played in midfield.', 'Nicknamed “The Architect”, he was famous for his passing and free kicks.'],
+    explain: 'Andrea Pirlo won the 2006 World Cup with Italy and four straight Serie A titles with Juventus.' },
+  { date: '2026-12-14', no: 7, title: 'Duty Free', name: 'Luis Suárez', aliases: ['suarez', 'luis'],
+    clubs: [['Nacional', '2005–2006'], ['Groningen', '2006–2007'], ['Ajax', '2007–2011'], ['Liverpool', '2011–2014'], ['Barcelona', '2014–2020'], ['Atlético Madrid', '2020–2022'], ['Nacional', '2022'], ['Grêmio', '2022–2023'], ['Inter Miami', '2024–']],
+    hints: ['He is Uruguayan.', 'He plays as a forward.', 'He won the Premier League Golden Boot in 2013–14.'],
+    explain: 'Luis Suárez won the European Golden Shoe in 2014 and 2016 and is Uruguay’s all-time top scorer.' }
+];
+
+// Legends who are not in the current-player roster, so guesses from the list include them.
+const LEGENDS = ['Thierry Henry', 'Zlatan Ibrahimović', 'Didier Drogba', 'Cristiano Ronaldo', 'Gareth Bale', 'Andrea Pirlo', 'Luis Suárez', 'Lionel Messi', 'Neymar', 'Kylian Mbappé', 'Erling Haaland', 'Wayne Rooney', 'Steven Gerrard', 'Frank Lampard', 'David Beckham', 'Ryan Giggs', 'Paul Scholes', 'Roy Keane', 'Alan Shearer', 'Michael Owen', 'Harry Kane', 'Raheem Sterling', 'Sergio Agüero', 'Carlos Tevez', 'Fernando Torres', 'Xavi', 'Andrés Iniesta', 'Sergio Ramos', 'Gerard Piqué', 'Carles Puyol', 'Iker Casillas', 'Gianluigi Buffon', 'Paolo Maldini', 'Francesco Totti', 'Alessandro Del Piero', 'Roberto Baggio', 'Ronaldo Nazário', 'Ronaldinho', 'Rivaldo', 'Kaká', 'Zinedine Zidane', 'Patrick Vieira', 'Robert Pirès', 'Dennis Bergkamp', 'Patrick Kluivert', 'Ruud van Nistelrooy', 'Robin van Persie', 'Arjen Robben', 'Wesley Sneijder', 'Clarence Seedorf', 'Edgar Davids', 'Samuel Eto’o', 'Yaya Touré', 'Michael Essien', 'Mohamed Salah', 'Sadio Mané', 'Eden Hazard', 'Kevin De Bruyne', 'Vincent Kompany', 'Romelu Lukaku', 'Edinson Cavani', 'Diego Forlán', 'Radamel Falcao', 'James Rodríguez', 'Gonzalo Higuaín', 'Javier Mascherano', 'Ángel Di María', 'Mesut Özil', 'Bastian Schweinsteiger', 'Philipp Lahm', 'Miroslav Klose', 'Thomas Müller', 'Manuel Neuer', 'Robert Lewandowski', 'Luka Modrić', 'Ivan Rakitić', 'Mario Mandžukić', 'Zlatko Zahovič', 'Eric Cantona', 'Gianfranco Zola', 'Peter Schmeichel', 'Petr Čech', 'Ashley Cole', 'John Terry', 'Rio Ferdinand', 'Nemanja Vidić', 'Jamie Carragher', 'Jamie Vardy', 'Teddy Sheringham', 'Ian Wright', 'Gary Lineker', 'Kenny Dalglish', 'George Best', 'Johan Cruyff', 'Diego Maradona', 'Pelé'];
+
+const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+let _names = null;
+function names() {
+  if (_names) return _names;
+  const roster = require('./roster.json');
+  const set = new Set([...roster.map(p => p.name), ...LEGENDS, ...TRAILS.map(t => t.name)]);
+  _names = [...set].sort((a, b) => a.localeCompare(b));
+  return _names;
+}
+let _known = null;
+const known = () => _known || (_known = new Set(names().map(norm)));
+
+const START = Date.UTC(2026, 11, 8);
+const dayNumber = day => Math.round((Date.parse(day + 'T00:00:00Z') - START) / 86400000);
+TRAILS.forEach(t => { t._accept = new Set([norm(t.name), ...t.aliases.map(norm)]); });
+function trailFor(day) {
+  const exact = TRAILS.find(t => t.date === day);
+  if (exact) return exact;
+  const n = dayNumber(day);
+  return TRAILS[((n % TRAILS.length) + TRAILS.length) % TRAILS.length];
+}
+const issue = (day, t) => (t.date === day ? t.no : Math.max(1, dayNumber(day) + 1));
+// Clubs on show after `wrong` wrong guesses: START_SHOWN to begin with, everything by the last guess.
+const shown = (t, wrong) => Math.min(t.clubs.length, START_SHOWN + Math.max(0, wrong) * Math.ceil((t.clubs.length - START_SHOWN) / (MAX_GUESSES - 1)));
+const clubsOf = (t, k) => t.clubs.slice(0, k).map(([club, years]) => ({ club, years }));
+
+function publicView(day) {
+  const t = trailFor(day);
+  return { day, no: issue(day, t), title: t.title, total: t.clubs.length, maxGuesses: MAX_GUESSES, hints: t.hints.length, clubs: clubsOf(t, shown(t, 0)) };
+}
+function guess(day, name, wrong) {
+  const t = trailFor(day), w = Math.min(MAX_GUESSES, Math.max(0, wrong | 0)), q = norm(name);
+  if (!q || !known().has(q) && !t._accept.has(q)) return { unknown: true };
+  if (t._accept.has(q)) return { correct: true, name: t.name, clubs: clubsOf(t, t.clubs.length), explain: t.explain };
+  return { correct: false, clubs: clubsOf(t, shown(t, w + 1)) };
+}
+function hint(day, n) { const t = trailFor(day); return n >= 1 && n <= t.hints.length ? { hint: t.hints[n - 1] } : null; }
+function reveal(day) { const t = trailFor(day); return { name: t.name, clubs: clubsOf(t, t.clubs.length), explain: t.explain }; }
+function listDays(today) {
+  const out = [], n = dayNumber(today);
+  for (let i = n; i >= 0; i--) { const day = new Date(START + i * 86400000).toISOString().slice(0, 10); out.push({ day, no: i + 1, title: trailFor(day).title }); }
+  return out;
+}
+module.exports = { TRAILS, names, publicView, guess, hint, reveal, listDays, MAX_GUESSES };
