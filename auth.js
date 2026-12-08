@@ -1,9 +1,8 @@
 // FootballIQquiz accounts (Supabase). Loaded on every page after nav.js.
 // - Email magic-link sign-in. Playing without an account still works exactly as before.
-// - When signed in: saved game state syncs across devices (public.fiq_saves) and finished games are
-//   recorded (public.fiq_results) for streaks, stats and leaderboards.
-// All Supabase objects are prefixed fiq_ so other apps sharing the database aren't affected, and the
-// auth session is stored under its own key ("fiq-auth").
+// - When signed in: saved game state syncs across devices (public.saves) and finished games are
+//   recorded (public.results) for streaks, stats and leaderboards.
+// Tables: profiles, saves, results (see supabase/schema.sql).
 (() => {
   const SB_SRC = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
   const GAME = { Result: 'drogba', CW: 'crossbar', Cryptic: 'corner', Trail: 'trail', Anorak: 'anorak' };
@@ -54,9 +53,9 @@
       if (r) res.push({ user_id: uid, day: m[2], ...r });
     }
     try {
-      if (up.length) await FIQ.sb.from('fiq_saves').upsert(up, { onConflict: 'user_id,key' });
-      if (del.length) await FIQ.sb.from('fiq_saves').delete().eq('user_id', uid).in('key', del);
-      if (res.length) await FIQ.sb.from('fiq_results').upsert(res, { onConflict: 'user_id,game,day' });
+      if (up.length) await FIQ.sb.from('saves').upsert(up, { onConflict: 'user_id,key' });
+      if (del.length) await FIQ.sb.from('saves').delete().eq('user_id', uid).in('key', del);
+      if (res.length) await FIQ.sb.from('results').upsert(res, { onConflict: 'user_id,game,day' });
     } catch (e) { keys.forEach(k => queue.add(k)); }
   }
   // watch game saves made by the pages
@@ -64,7 +63,7 @@
   Storage.prototype.removeItem = function (k) { rawRemove.call(this, k); if (this === localStorage && KEY_RE.test(k)) queueKey(k); };
 
   async function pull() {
-    const { data, error } = await FIQ.sb.from('fiq_saves').select('key,value');
+    const { data, error } = await FIQ.sb.from('saves').select('key,value');
     if (error) return;
     const remote = new Map((data || []).map(r => [r.key, r.value]));
     let changed = false;
@@ -81,19 +80,15 @@
     let did = false; try { did = sessionStorage.getItem('fiqSynced') === '1'; } catch (e) {}
     if (changed && !did) { try { sessionStorage.setItem('fiqSynced', '1'); } catch (e) {} location.reload(); }
   }
-  async function ensureProfile() {
-    const uid = FIQ.user.id;
-    let { data } = await FIQ.sb.from('fiq_profiles').select('username').eq('user_id', uid).maybeSingle();
-    for (let i = 0; !data && i < 6; i++) {
-      const name = 'fan' + Math.floor(1000 + Math.random() * 90000);
-      const r = await FIQ.sb.from('fiq_profiles').insert({ user_id: uid, username: name }).select('username').single();
-      if (!r.error) data = r.data; else if (r.error.code !== '23505') break;
+  async function loadProfile() {   // the row is created by a database trigger when the account is created
+    for (let i = 0; i < 4 && !FIQ.profile; i++) {
+      const { data } = await FIQ.sb.from('profiles').select('username').eq('user_id', FIQ.user.id).maybeSingle();
+      if (data) FIQ.profile = data; else await new Promise(r => setTimeout(r, 500));
     }
-    FIQ.profile = data || null;
   }
   FIQ.setUsername = async name => {
     if (!/^[A-Za-z0-9_]{3,20}$/.test(name)) return 'Use 3–20 letters, numbers or underscores.';
-    const { error } = await FIQ.sb.from('fiq_profiles').update({ username: name }).eq('user_id', FIQ.user.id);
+    const { error } = await FIQ.sb.from('profiles').update({ username: name }).eq('user_id', FIQ.user.id);
     if (error) return error.code === '23505' ? 'That username is taken.' : 'Couldn’t save that. Try again.';
     FIQ.profile = { username: name }; renderAcct(); emit(); return '';
   };
@@ -163,7 +158,7 @@
       const onUser = async user => {
         if (user && FIQ.user && FIQ.user.id === user.id && FIQ.profile) return;   // token refresh / tab refocus
         FIQ.user = user || null; FIQ.profile = null;
-        if (user) { try { await ensureProfile(); await pull(); } catch (e) {} }
+        if (user) { try { await loadProfile(); await pull(); } catch (e) {} }
         renderAcct(); emit();
       };
       FIQ.sb.auth.onAuthStateChange((ev, session) => { if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT' || ev === 'INITIAL_SESSION') { if (ev === 'SIGNED_IN' && modal.classList.contains('open')) closeModal(); setTimeout(() => onUser(session && session.user), 0); } });

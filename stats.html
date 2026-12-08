@@ -76,7 +76,7 @@ $('tLb').onclick=()=>show('lb');$('tMe').onclick=()=>show('me');$('meIn').onclic
 async function loadLb(){
   const list=$('lb'),empty=$('lbEmpty');list.innerHTML='';empty.hidden=true;
   if(!F||!F.sb){empty.hidden=false;empty.textContent='Leaderboards aren’t switched on yet. Check back soon.';return}
-  const {data,error}=await F.sb.rpc('fiq_leaderboard',{p_game:$('game').value||null,p_period:$('period').value});
+  const {data,error}=await F.sb.rpc('leaderboard',{p_game:$('game').value||null,p_period:$('period').value});
   if(error){empty.hidden=false;empty.textContent='Couldn’t load the leaderboard. Try again in a moment.';return}
   if(!data.length){empty.hidden=false;empty.textContent='No scores yet for this period. Finish a game to get on the board.';return}
   const me=F.profile&&F.profile.username;
@@ -86,7 +86,7 @@ async function loadMe(){
   if(!F||!F.sb){out.hidden=false;inn.hidden=true;out.firstElementChild.textContent='Accounts aren’t switched on yet.';$('meIn').hidden=true;return}
   if(!F.user){out.hidden=false;inn.hidden=true;return}
   out.hidden=true;inn.hidden=false;$('nameIn').value=F.profile?F.profile.username:'';
-  const {data}=await F.sb.from('fiq_results').select('game,day,won,points');const rows=data||[];
+  const {data}=await F.sb.from('results').select('game,day,won,points');const rows=data||[];
   const by=g=>rows.filter(r=>r.game===g),card=(title,rs)=>{const s=streaks(rs.map(r=>r.day)),w=rs.filter(r=>r.won).length,avg=rs.length?Math.round(rs.reduce((a,r)=>a+r.points,0)/rs.length):0;return `<div class="card"><h2>${esc(title)}</h2><div class="big">${s.cur}<small>day streak</small></div><div class="kv"><span>Best streak</span><b>${s.best}</b></div><div class="kv"><span>Played</span><b>${rs.length}</b></div><div class="kv"><span>Won</span><b>${w}</b></div><div class="kv"><span>Avg points</span><b>${avg}</b></div></div>`};
   const all=streaks(rows.map(r=>r.day));
   $('stats').innerHTML=`<div class="card wide"><h2>Every game</h2><div class="big">${all.cur}<small>day streak · best ${all.best} · ${rows.length} games played</small></div></div>`+Object.entries(F.GAME_NAMES).map(([g,n])=>card(n,by(g))).join('')}
