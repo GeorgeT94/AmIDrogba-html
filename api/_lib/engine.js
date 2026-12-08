@@ -5,7 +5,7 @@
 const rosterData=require('./roster.json');
 const {DAILY}=require('./puzzles');
 
-const MAX_GUESSES=6;
+const MAX_GUESSES=3;   // 1st miss = warning, 2nd = yellow card, 3rd = red card
 const TZ='Europe/London';   // the puzzle changes at midnight in this time zone for everyone
 
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,'').trim().replace(/\s+/g,' ')}
