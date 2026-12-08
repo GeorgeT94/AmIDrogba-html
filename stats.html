@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Football Quiz Leaderboards & Streaks — FootballIQquiz</title>
+<meta name="description" content="Daily football quiz leaderboards, streaks and stats across all FootballIQquiz games.">
+<link rel="canonical" href="https://footballiqquiz.com/stats.html">
+<meta name="theme-color" content="#b7e4a0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--mint:#b7e4a0;--chalk:#e9f5c9;--gold:#f6c667;--ink:#121212;--muted:#6b6b66;--soft:#f3f3ef;--display:'Fraunces',Georgia,serif;--ui:'Libre Franklin',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--ui);-webkit-font-smoothing:antialiased}
+main{max-width:640px;margin:0 auto;padding:24px 16px 56px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,8vw,48px);line-height:1;letter-spacing:-.02em;margin:0 0 18px;text-align:center}
+.tabs{display:flex;gap:8px;justify-content:center;margin-bottom:18px}
+.chip{font:700 15px var(--ui);min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"],.chip[aria-selected="true"]{background:var(--ink);color:#fff}
+.chip:focus-visible,select:focus-visible,input:focus-visible,.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+select{font:600 15px var(--ui);min-height:40px;padding:0 12px;border:1.5px solid var(--ink);border-radius:12px;background:#fff}
+ol.lb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.lb li{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--ink);border-radius:16px;background:#fff}
+.lb li.me{background:var(--chalk)}
+.lb .rk{width:30px;font-family:var(--display);font-weight:800;font-size:20px;text-align:center}
+.lb li:nth-child(-n+3) .rk{background:var(--gold);border-radius:999px;height:30px;line-height:30px;font-size:16px}
+.lb .nm{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.lb .nm small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+.lb .pt{font-family:var(--display);font-weight:800;font-size:22px}
+.empty,.note{text-align:center;color:var(--muted);line-height:1.45;margin:22px 0}
+.grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.card{border:1.5px solid var(--ink);border-radius:18px;padding:14px;background:#fff}
+.card.wide{grid-column:1/-1;background:var(--chalk)}
+.card h2{font-size:15px;font-weight:800;margin:0 0 10px;line-height:1.2}
+.big{font-family:var(--display);font-weight:800;font-size:40px;line-height:1}
+.big small{font:600 13px var(--ui);color:var(--muted);margin-left:4px}
+.kv{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-top:6px}.kv b{color:var(--ink)}
+.name{display:flex;gap:8px;margin:0 0 14px}
+.name input{flex:1;min-width:0;min-height:44px;border:1.5px solid var(--ink);border-radius:12px;padding:0 12px;font:500 16px var(--ui)}
+.btn{font:700 15px var(--ui);min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.msg{min-height:20px;font-size:14px;color:var(--muted);margin:-6px 0 12px}.msg.bad{color:#b3261e}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Leaderboards & streaks</h1>
+<div class="tabs" role="tablist"><button class="chip" role="tab" id="tLb" aria-selected="true">Leaderboard</button><button class="chip" role="tab" id="tMe" aria-selected="false">My stats</button></div>
+
+<section id="lbView">
+  <div class="filters"><select id="game" aria-label="Game"><option value="">All games</option></select><select id="period" aria-label="Period"><option value="today">Today</option><option value="week" selected>Last 7 days</option><option value="month">Last 30 days</option><option value="all">All time</option></select></div>
+  <ol class="lb" id="lb"></ol><p class="empty" id="lbEmpty" hidden></p>
+  <p class="note">Points: up to 100 per game each day, with fewer hints, checks and wrong guesses scoring higher.</p>
+</section>
+
+<section id="meView" hidden>
+  <div id="meOut" class="empty" hidden><p>Sign in to see your streaks and stats, and to appear on the leaderboards.</p><button class="btn" id="meIn" type="button">Sign in</button></div>
+  <div id="meIn2" hidden>
+    <form class="name" id="nameForm"><input id="nameIn" aria-label="Username" maxlength="20" autocomplete="off" spellcheck="false"><button class="btn" type="submit">Save name</button></form><p class="msg" id="nameMsg" role="status"></p>
+    <div class="grid" id="stats"></div>
+  </div>
+</section>
+</main>
+<script src="/nav.js"></script>
+<script src="/auth.js"></script>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let F=null;
+const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Europe/London'});
+const addDays=(d,n)=>{const t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
+function streaks(days){const set=new Set(days);let best=0,run=0;[...set].sort().forEach((d,i,a)=>{run=i&&addDays(a[i-1],1)===d?run+1:1;best=Math.max(best,run)});let cur=0,d=set.has(today())?today():addDays(today(),-1);while(set.has(d)){cur++;d=addDays(d,-1)}return{cur,best}}
+function show(tab){const lb=tab==='lb';$('lbView').hidden=!lb;$('meView').hidden=lb;$('tLb').setAttribute('aria-selected',lb);$('tMe').setAttribute('aria-selected',!lb);try{history.replaceState(null,'',lb?'#':'#me')}catch(e){}if(lb)loadLb();else loadMe()}
+$('tLb').onclick=()=>show('lb');$('tMe').onclick=()=>show('me');$('meIn').onclick=()=>F&&F.openSignIn&&F.openSignIn();
+async function loadLb(){
+  const list=$('lb'),empty=$('lbEmpty');list.innerHTML='';empty.hidden=true;
+  if(!F||!F.sb){empty.hidden=false;empty.textContent='Leaderboards aren’t switched on yet. Check back soon.';return}
+  const {data,error}=await F.sb.rpc('fiq_leaderboard',{p_game:$('game').value||null,p_period:$('period').value});
+  if(error){empty.hidden=false;empty.textContent='Couldn’t load the leaderboard. Try again in a moment.';return}
+  if(!data.length){empty.hidden=false;empty.textContent='No scores yet for this period. Finish a game to get on the board.';return}
+  const me=F.profile&&F.profile.username;
+  list.innerHTML=data.map(r=>`<li class="${r.username===me?'me':''}"><span class="rk">${r.rank}</span><span class="nm">${esc(r.username)}${r.username===me?' (you)':''}<small>${r.wins} won · ${r.played} played</small></span><span class="pt">${r.points}</span></li>`).join('')}
+async function loadMe(){
+  const out=$('meOut'),inn=$('meIn2');
+  if(!F||!F.sb){out.hidden=false;inn.hidden=true;out.firstElementChild.textContent='Accounts aren’t switched on yet.';$('meIn').hidden=true;return}
+  if(!F.user){out.hidden=false;inn.hidden=true;return}
+  out.hidden=true;inn.hidden=false;$('nameIn').value=F.profile?F.profile.username:'';
+  const {data}=await F.sb.from('fiq_results').select('game,day,won,points');const rows=data||[];
+  const by=g=>rows.filter(r=>r.game===g),card=(title,rs)=>{const s=streaks(rs.map(r=>r.day)),w=rs.filter(r=>r.won).length,avg=rs.length?Math.round(rs.reduce((a,r)=>a+r.points,0)/rs.length):0;return `<div class="card"><h2>${esc(title)}</h2><div class="big">${s.cur}<small>day streak</small></div><div class="kv"><span>Best streak</span><b>${s.best}</b></div><div class="kv"><span>Played</span><b>${rs.length}</b></div><div class="kv"><span>Won</span><b>${w}</b></div><div class="kv"><span>Avg points</span><b>${avg}</b></div></div>`};
+  const all=streaks(rows.map(r=>r.day));
+  $('stats').innerHTML=`<div class="card wide"><h2>Every game</h2><div class="big">${all.cur}<small>day streak · best ${all.best} · ${rows.length} games played</small></div></div>`+Object.entries(F.GAME_NAMES).map(([g,n])=>card(n,by(g))).join('')}
+$('nameForm').onsubmit=async e=>{e.preventDefault();const m=$('nameMsg');m.className='msg';m.textContent='Saving…';const err=await F.setUsername($('nameIn').value.trim());m.className='msg'+(err?' bad':'');m.textContent=err||'Saved.'};
+window.FIQ&&FIQ.ready.then(f=>{F=f;Object.entries(f.GAME_NAMES).forEach(([g,n])=>{const o=document.createElement('option');o.value=g;o.textContent=n;$('game').appendChild(o)});
+  const go=()=>show(location.hash==='#me'?'me':'lb');go();f.onChange(()=>{if(!$('lbView').hidden)loadLb();else loadMe()});
+  $('game').onchange=$('period').onchange=loadLb});
+</script>
+</body>
+</html>

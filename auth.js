@@ -1,0 +1,176 @@
+// FootballIQquiz accounts (Supabase). Loaded on every page after nav.js.
+// - Email magic-link sign-in. Playing without an account still works exactly as before.
+// - When signed in: saved game state syncs across devices (public.fiq_saves) and finished games are
+//   recorded (public.fiq_results) for streaks, stats and leaderboards.
+// All Supabase objects are prefixed fiq_ so other apps sharing the database aren't affected, and the
+// auth session is stored under its own key ("fiq-auth").
+(() => {
+  const SB_SRC = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
+  const GAME = { Result: 'drogba', CW: 'crossbar', Cryptic: 'corner', Trail: 'trail', Anorak: 'anorak' };
+  const GAME_NAMES = { drogba: 'Am I … Drogba?', crossbar: 'Crossbar Challenge', corner: 'Cryptic Corner', trail: 'Football Heritage', anorak: 'Are You an Anorak?' };
+  const KEY_RE = /^amiDrogba([A-Za-z]+):(\d{4}-\d{2}-\d{2})$/;
+  const J = s => { try { return JSON.parse(s); } catch (e) { return null; } };
+  const clamp = (n, a, b) => Math.max(a, Math.min(b, Math.round(n)));
+  const cnt = v => Array.isArray(v) ? v.length : (+v || 0);
+  const rawSet = Storage.prototype.setItem, rawRemove = Storage.prototype.removeItem;
+
+  const FIQ = window.FIQ = { sb: null, user: null, profile: null, GAME_NAMES, listeners: [], onChange(fn) { this.listeners.push(fn); } };
+  let resolveReady; FIQ.ready = new Promise(r => { resolveReady = r; });
+  const emit = () => FIQ.listeners.forEach(fn => { try { fn(FIQ); } catch (e) {} });
+
+  // ---- what counts as finished, and how many points (0-100) a finished game earns ----
+  function isDone(kind, val) {
+    if (kind === 'Played' || kind === 'Result') return true;
+    if (kind === 'Progress') return false;
+    const d = J(val); if (!d) return false;
+    if (kind === 'Anorak') return Array.isArray(d.res) && d.res.length >= 3;
+    return !!d.done;
+  }
+  function toResult(kind, val) {
+    const game = GAME[kind]; if (!game) return null;
+    const d = J(val); if (!d || !isDone(kind, val)) return null;
+    if (kind === 'Result') { const won = !!d.won; return { game, won, points: won ? clamp((+d.score || 100) - 30, 20, 100) : 0, detail: { score: d.score, questions: d.questions, guesses: d.acc } }; }
+    if (kind === 'CW') { const won = !d.wasRevealed; return { game, won, points: won ? clamp(100 - 5 * (d.checks || 0) - Math.floor((d.elapsed || 0) / 30), 40, 100) : 0, detail: { seconds: d.elapsed, checks: d.checks } }; }
+    if (kind === 'Cryptic') { const won = !d.revealed; return { game, won, points: won ? clamp(100 - 10 * cnt(d.hints) - 5 * Math.max(0, cnt(d.tries) - 1), 40, 100) : 0, detail: { hints: cnt(d.hints), tries: cnt(d.tries) } }; }
+    if (kind === 'Trail') { const won = d.result === 'solved'; return { game, won, points: won ? clamp(100 - 10 * cnt(d.hints) - 10 * cnt(d.wrong), 30, 100) : 0, detail: { hints: cnt(d.hints), wrong: cnt(d.wrong) } }; }
+    if (kind === 'Anorak') { const c = d.res.filter(r => r && r.correct).length; return { game, won: c >= 2, points: Math.round(c * 100 / 3), detail: { correct: c } }; }
+    return null;
+  }
+
+  // ---- Supabase plumbing ----
+  const loadScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  const localKeys = () => { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (KEY_RE.test(k)) out.push(k); } } catch (e) {} return out; };
+  let queue = new Set(), timer = null;
+  function queueKey(k) { if (!FIQ.user) return; queue.add(k); clearTimeout(timer); timer = setTimeout(flush, 1800); }
+  async function flush() {
+    if (!FIQ.user || !queue.size) return;
+    const keys = [...queue]; queue = new Set();
+    const uid = FIQ.user.id, up = [], del = [], res = [];
+    for (const k of keys) {
+      const v = localStorage.getItem(k);
+      if (v == null) { del.push(k); continue; }
+      up.push({ user_id: uid, key: k, value: v, updated_at: new Date().toISOString() });
+      const m = KEY_RE.exec(k), r = m && toResult(m[1], v);
+      if (r) res.push({ user_id: uid, day: m[2], ...r });
+    }
+    try {
+      if (up.length) await FIQ.sb.from('fiq_saves').upsert(up, { onConflict: 'user_id,key' });
+      if (del.length) await FIQ.sb.from('fiq_saves').delete().eq('user_id', uid).in('key', del);
+      if (res.length) await FIQ.sb.from('fiq_results').upsert(res, { onConflict: 'user_id,game,day' });
+    } catch (e) { keys.forEach(k => queue.add(k)); }
+  }
+  // watch game saves made by the pages
+  Storage.prototype.setItem = function (k, v) { rawSet.call(this, k, v); if (this === localStorage && KEY_RE.test(k)) queueKey(k); };
+  Storage.prototype.removeItem = function (k) { rawRemove.call(this, k); if (this === localStorage && KEY_RE.test(k)) queueKey(k); };
+
+  async function pull() {
+    const { data, error } = await FIQ.sb.from('fiq_saves').select('key,value');
+    if (error) return;
+    const remote = new Map((data || []).map(r => [r.key, r.value]));
+    let changed = false;
+    for (const [k, rv] of remote) {
+      const kind = KEY_RE.exec(k)[1], lv = localStorage.getItem(k);
+      if (lv == null) { rawSet.call(localStorage, k, rv); changed = true; }
+      else if (lv !== rv) {
+        if (isDone(kind, rv) && !isDone(kind, lv)) { rawSet.call(localStorage, k, rv); changed = true; }
+        else queue.add(k);
+      }
+    }
+    localKeys().forEach(k => { if (!remote.has(k)) queue.add(k); });   // device-only progress goes up (also records results)
+    await flush();
+    let did = false; try { did = sessionStorage.getItem('fiqSynced') === '1'; } catch (e) {}
+    if (changed && !did) { try { sessionStorage.setItem('fiqSynced', '1'); } catch (e) {} location.reload(); }
+  }
+  async function ensureProfile() {
+    const uid = FIQ.user.id;
+    let { data } = await FIQ.sb.from('fiq_profiles').select('username').eq('user_id', uid).maybeSingle();
+    for (let i = 0; !data && i < 6; i++) {
+      const name = 'fan' + Math.floor(1000 + Math.random() * 90000);
+      const r = await FIQ.sb.from('fiq_profiles').insert({ user_id: uid, username: name }).select('username').single();
+      if (!r.error) data = r.data; else if (r.error.code !== '23505') break;
+    }
+    FIQ.profile = data || null;
+  }
+  FIQ.setUsername = async name => {
+    if (!/^[A-Za-z0-9_]{3,20}$/.test(name)) return 'Use 3–20 letters, numbers or underscores.';
+    const { error } = await FIQ.sb.from('fiq_profiles').update({ username: name }).eq('user_id', FIQ.user.id);
+    if (error) return error.code === '23505' ? 'That username is taken.' : 'Couldn’t save that. Try again.';
+    FIQ.profile = { username: name }; renderAcct(); emit(); return '';
+  };
+  FIQ.signOut = async () => { try { sessionStorage.removeItem('fiqSynced'); } catch (e) {} await flush(); await FIQ.sb.auth.signOut(); };
+
+  // ---- UI ----
+  const css = `
+  .fiq-acct{display:flex;flex-direction:column;gap:8px;padding:12px;border:1.5px solid #121212;border-radius:14px;background:#e9f5c9;font-family:'Libre Franklin',system-ui,sans-serif}
+  .fiq-acct b{font-size:14px;font-weight:800;line-height:1.2;word-break:break-word}.fiq-acct small{font-size:12px;color:#4a4a45;line-height:1.35}
+  .fiq-acct .row{display:flex;gap:8px;flex-wrap:wrap}
+  .fiq-btn{font:700 14px 'Libre Franklin',system-ui,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #121212;background:#fff;color:#121212;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+  .fiq-btn.solid{background:#121212;color:#fff}
+  .fiq-btn:focus-visible,.fiq-in:focus-visible{outline:3px solid #121212;outline-offset:2px}
+  .fiq-modal{position:fixed;inset:0;z-index:90;background:rgba(18,18,18,.5);display:none;align-items:center;justify-content:center;padding:16px}
+  .fiq-modal.open{display:flex}
+  .fiq-card{background:#fff;border-radius:24px;padding:26px 22px 22px;width:100%;max-width:380px;font-family:'Libre Franklin',system-ui,sans-serif;position:relative}
+  .fiq-card h2{font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:28px;line-height:1.1;margin:0 0 8px}
+  .fiq-card p{margin:0 0 16px;color:#6b6b66;font-size:15px;line-height:1.45}
+  .fiq-in{width:100%;min-height:52px;border:1.5px solid #121212;border-radius:14px;padding:0 16px;font:500 17px 'Libre Franklin',system-ui,sans-serif;margin-bottom:12px}
+  .fiq-card .fiq-btn{width:100%;min-height:52px;font-size:17px}
+  .fiq-x{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;background:transparent;font-size:26px;cursor:pointer}
+  .fiq-msg{min-height:20px;font-size:14px;margin:10px 0 0;color:#6b6b66}.fiq-msg.bad{color:#b3261e}`;
+  const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const modal = document.createElement('div'); modal.className = 'fiq-modal'; modal.id = 'fiqModal';
+  modal.innerHTML = `<div class="fiq-card" role="dialog" aria-modal="true" aria-labelledby="fiqMT"><button class="fiq-x" type="button" aria-label="Close" id="fiqMX">×</button><h2 id="fiqMT">Sign in</h2><p id="fiqMP">Enter your email and we’ll send you a link. No password needed. Your progress and streaks will follow you to any device.</p><form id="fiqForm"><input class="fiq-in" id="fiqEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required aria-label="Email address"><button class="fiq-btn solid" type="submit" id="fiqSend">Email me a link</button></form><div class="fiq-msg" id="fiqMsg" role="status" aria-live="polite"></div></div>`;
+  document.body.appendChild(modal);
+  const $ = id => document.getElementById(id);
+  const openModal = () => { document.body.classList.remove('fiq-open'); modal.classList.add('open'); $('fiqEmail').focus(); };
+  const closeModal = () => modal.classList.remove('open');
+  $('fiqMX').onclick = closeModal; modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+  $('fiqForm').onsubmit = async e => {
+    e.preventDefault(); const email = $('fiqEmail').value.trim(), msg = $('fiqMsg'), btn = $('fiqSend');
+    btn.disabled = true; msg.className = 'fiq-msg'; msg.textContent = 'Sending…';
+    const { error } = await FIQ.sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.href.split('#')[0] } });
+    btn.disabled = false;
+    if (error) { msg.className = 'fiq-msg bad'; msg.textContent = /rate|seconds/i.test(error.message) ? 'Please wait a minute before asking for another link.' : 'Couldn’t send the link. Check the address and try again.'; return; }
+    $('fiqMT').textContent = 'Check your email'; $('fiqMP').textContent = `We sent a sign-in link to ${email}. Open it on this device to finish.`; $('fiqForm').hidden = true; msg.textContent = '';
+  };
+
+  let acct = null;
+  function renderAcct() {
+    if (!acct) return;
+    const u = FIQ.user;
+    acct.innerHTML = u
+      ? `<b>${esc(FIQ.profile ? FIQ.profile.username : u.email)}</b><small>Signed in · progress syncs across devices</small><div class="row"><a class="fiq-btn solid" href="/stats.html">Stats</a><button class="fiq-btn" type="button" id="fiqOut">Sign out</button></div>`
+      : `<b>Save your progress</b><small>Sign in to keep streaks, sync devices and join the leaderboards.</small><div class="row"><button class="fiq-btn solid" type="button" id="fiqIn">Sign in</button><a class="fiq-btn" href="/stats.html">Leaderboards</a></div>`;
+    const i = $('fiqIn'), o = $('fiqOut');
+    if (i) i.onclick = openModal;
+    if (o) o.onclick = () => FIQ.signOut();
+  }
+  function mountAcct() {
+    const foot = document.querySelector('#fiqSide .fiq-foot'); if (!foot || acct) return;
+    acct = document.createElement('div'); acct.className = 'fiq-acct'; foot.parentNode.insertBefore(acct, foot); renderAcct();
+  }
+  FIQ.openSignIn = openModal;
+
+  // ---- start ----
+  (async () => {
+    try {
+      const cfg = await (await fetch('/api/config', { cache: 'no-store' })).json();
+      if (!cfg.url || !cfg.anonKey) return resolveReady(FIQ);          // not configured: stay silent
+      await loadScript(SB_SRC);
+      FIQ.sb = window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { storageKey: 'fiq-auth', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+      mountAcct();
+      const onUser = async user => {
+        if (user && FIQ.user && FIQ.user.id === user.id && FIQ.profile) return;   // token refresh / tab refocus
+        FIQ.user = user || null; FIQ.profile = null;
+        if (user) { try { await ensureProfile(); await pull(); } catch (e) {} }
+        renderAcct(); emit();
+      };
+      FIQ.sb.auth.onAuthStateChange((ev, session) => { if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT' || ev === 'INITIAL_SESSION') { if (ev === 'SIGNED_IN' && modal.classList.contains('open')) closeModal(); setTimeout(() => onUser(session && session.user), 0); } });
+      const { data } = await FIQ.sb.auth.getSession();
+      if (!data.session) { renderAcct(); emit(); }
+    } catch (e) { /* offline or blocked: the games keep working locally */ }
+    resolveReady(FIQ);
+  })();
+  addEventListener('pagehide', () => { if (FIQ.user && queue.size) flush(); });
+})();
