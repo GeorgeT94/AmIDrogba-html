@@ -1,5 +1,5 @@
 'use strict';
-// Boot Trail: a daily career-path puzzle. Clubs are revealed in career order; the player's name, nationality, position and
+// Football Heritage: a daily career-path puzzle. Clubs are revealed in career order; the player's name, nationality, position and
 // extra facts stay on the server until needed. To add a day: append { date, no, title, name, aliases, clubs:[[club, years]…],
 // hints:[nationality, position, fact], explain }. After the last date the trails repeat in order.
 const MAX_GUESSES = 6;

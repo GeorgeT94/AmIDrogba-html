@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Boot Trail — FootballIQquiz</title>
-<meta name="description" content="Boot Trail: guess the footballer from their career path. A new one every day on FootballIQquiz.">
+<title>Football Heritage — FootballIQquiz</title>
+<meta name="description" content="Football Heritage: guess the footballer from their career path. A new one every day on FootballIQquiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -102,22 +102,33 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,8vw,38px);lin
 <body>
 <script src="/nav.js"></script>
 <main>
-  <div class="titlerow"><div><h1>Boot Trail</h1><p class="sub" id="sub">Loading today’s trail…</p></div><button class="arch-btn" id="archBtn" type="button" aria-expanded="false">Archive</button></div>
+  <div class="titlerow"><div><h1>Football Heritage</h1><p class="sub" id="sub">Loading today’s trail…</p></div><button class="arch-btn" id="archBtn" type="button" aria-expanded="false">Archive</button></div>
   <div class="chip" id="dayChip" hidden><span></span><a href="/trail.html">Back to today</a></div>
   <section class="archive" id="archive" hidden aria-label="Archive"><h2>Archive</h2><ul id="archiveList"></ul></section>
   <section class="intro" id="intro" hidden aria-label="Start">
-    <h1 class="introh">Boot Trail</h1>
+    <h1 class="introh">Football Heritage</h1>
     <p class="isub">Follow a footballer’s career, club by club, and name them before you run out of guesses.</p>
-    <div class="art" role="img" aria-label="A dotted trail winding between numbered map pins, ending at a gold question mark"><svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <div class="art" role="img" aria-label="A gold trophy on a plinth beside an old leather football, under a string of club pennants"><svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <rect x="0" y="262" width="420" height="38" fill="#9fd183"/>
-<path d="M52 236 C130 120 200 276 262 170 S366 96 372 62" fill="none" stroke="#242a32" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round"/>
-<g font-family="Arial,sans-serif" font-weight="800" font-size="17" text-anchor="middle" stroke="#242a32" stroke-width="2.5">
-<g transform="translate(52 236)"><circle r="19" fill="#fffefa"/><text y="6" stroke="none" fill="#242a32">1</text></g>
-<g transform="translate(150 186)"><circle r="19" fill="#fffefa"/><text y="6" stroke="none" fill="#242a32">2</text></g>
-<g transform="translate(262 170)"><circle r="19" fill="#fffefa"/><text y="6" stroke="none" fill="#242a32">3</text></g>
-<g transform="translate(372 62)"><circle r="25" fill="#f6c667"/><text y="9" font-size="26" stroke="none" fill="#242a32">?</text></g>
+<path d="M0 34 Q210 78 420 34" fill="none" stroke="#242a32" stroke-width="3"/>
+<g stroke="#242a32" stroke-width="2.5" stroke-linejoin="round">
+<path d="M34 42 l28 6 -10 30z" fill="#fffefa"/><path d="M92 54 l28 6 -10 30z" fill="#f6c667"/><path d="M150 62 l28 4 -9 30z" fill="#fffefa"/><path d="M212 65 l28 -1 -4 30z" fill="#e07a5f"/><path d="M272 62 l28 -4 1 30z" fill="#fffefa"/><path d="M330 54 l28 -6 8 30z" fill="#f6c667"/>
 </g>
-<g transform="translate(76 252) rotate(-12)" stroke="#242a32" stroke-width="2.5" stroke-linejoin="round"><path d="M0 0h22l4-14h14q10 0 12 8l2 10v8H0z" fill="#fffefa"/><path d="M3 8h46" fill="none"/></g>
+<g stroke="#242a32" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<rect x="116" y="212" width="116" height="50" rx="4" fill="#6b4f3a"/><rect x="106" y="200" width="136" height="16" rx="4" fill="#8a6a4f"/>
+<path d="M142 200v-18h64v18z" fill="#f6c667"/>
+<path d="M136 96h76v38q0 34-38 44-38-10-38-44z" fill="#f6c667"/>
+<path d="M136 108q-30 0-30 24t34 28M212 108q30 0 30 24t-34 28" fill="none"/>
+<path d="M174 178v8" fill="none"/>
+<path d="M156 118q0 28 12 38" fill="none" stroke="#fffefa" stroke-width="5"/>
+</g>
+<path d="M160 232h28" stroke="#fffefa" stroke-width="4" stroke-linecap="round"/>
+<g transform="translate(316 224) rotate(-8)" stroke="#242a32" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<circle r="38" fill="#fffefa"/>
+<path d="M0 -14l13 10-5 15h-16l-5-15z" fill="#242a32"/>
+<path d="M0 -14V-38M13 -4l24-8M8 11l14 20M-8 11l-14 20M-13 -4l-24-8" fill="none" stroke-width="2.5"/>
+<path d="M-30 -22l12 -4-2 12zM30 -22l-12 -4 2 12zM0 38l-10 -8h20z" fill="#242a32" stroke-width="2"/>
+</g>
 </svg></div>
     <button class="pill solid" id="beginBtn" type="button" disabled><span id="beginLabel">Loading…</span><b class="tag" id="beginTag"></b></button>
     <button class="pill" id="introArch" type="button">Play the archive</button>
@@ -215,7 +226,7 @@ $('hintBtn').onclick=async()=>{if(done||busy||hints.length>=P.hints)return;busy=
 let armed=0;$('revealBtn').onclick=async()=>{if(done||busy)return;
   if(!armed){armed=1;$('revealBtn').textContent='Tap again to give up';status('Giving up shows the answer and ends today’s trail.');setTimeout(()=>{armed=0;if(!done)$('revealBtn').textContent='Give up'},3500);return}
   armed=0;busy=true;try{const r=await api({day:P.day,action:'reveal'});finish(r,'missed')}catch{status('Couldn’t reach the server. Try again.','bad')}finally{busy=false}};
-const resultText=()=>{const h=hints.length?hints.length+' hint'+(hints.length===1?'':'s'):'no hints',t=`⚽ FootballIQquiz · Boot Trail No. ${P.no}${P.title?' · “'+P.title+'”':''}\n`;
+const resultText=()=>{const h=hints.length?hints.length+' hint'+(hints.length===1?'':'s'):'no hints',t=`⚽ FootballIQquiz · Football Heritage No. ${P.no}${P.title?' · “'+P.title+'”':''}\n`;
   return result==='solved'?t+`✅ Solved on guess ${wrong.length+1}/${MAX} · ${h}`:t+`❌ Missed after ${wrong.length} wrong guess${wrong.length===1?'':'es'}`};
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(resultText()+(location.protocol.startsWith('http')?`\n${location.origin}/trail.html`:''));$('copyBtn').textContent='Copied ✓'}catch{$('copyBtn').textContent='Copy not available'}};
 
