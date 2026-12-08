@@ -26,15 +26,15 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,9vw,60px);lin
 .card:hover{transform:translateY(-2px);box-shadow:0 4px 0 var(--ink)}
 .card:active{transform:scale(.985)}
 .card:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.ico{flex:none;width:76px;height:76px;border-radius:18px;background:var(--c);display:grid;place-items:center}
-.ico svg{width:54px;height:54px}
+.ico{flex:none;width:128px;aspect-ratio:7/5;border-radius:16px;background:var(--mint);padding:8px 5px 0;overflow:hidden;display:block}
+.ico svg{display:block;width:100%;height:100%}
 .txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
 .txt small{font-size:13px;font-weight:700;color:var(--muted)}
 .txt b{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.1;letter-spacing:-.01em}
 .txt span{font-size:14.5px;line-height:1.35;color:var(--muted)}
 .go{flex:none;background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px}
 .note{text-align:center;color:var(--muted);font-size:14px;margin:26px 0 0}
-@media(max-width:520px){.go{display:none}.ico{width:64px;height:64px}.ico svg{width:44px;height:44px}}
+@media(max-width:520px){.go{display:none}}
 @media(min-width:900px){.grid{grid-template-columns:1fr 1fr}.card:first-child{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
@@ -42,7 +42,95 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,9vw,60px);lin
 <body>
 <main>
 <section class="hero"><h1>Football games, every day.</h1><p class="lede">Five free football games. New puzzles every day, with an archive for everything you’ve missed.</p></section>
-<nav class="grid" aria-label="Games"><a class="card" href="/drogba.html" style="--c:#b7e4a0"><span class="ico"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="26" r="13" fill="#fffefa" stroke="#121212" stroke-width="3"/><path d="M10 58q22-26 44 0z" fill="#fffefa" stroke="#121212" stroke-width="3"/><text x="32" y="32" text-anchor="middle" font-family="Georgia,serif" font-weight="800" font-size="18" fill="#121212">?</text></svg></span><span class="txt"><small>Guess the player</small><b>Am I … Drogba?</b><span>Ask yes/no questions to narrow down a mystery footballer, then go for goal. Three wrong guesses and you’re off.</span></span><span class="go" aria-hidden="true">Play</span></a><a class="card" href="/crossbar.html" style="--c:#f6c667"><span class="ico"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="4" fill="#fffefa" stroke="#121212" stroke-width="3"/><path d="M24 8v48M40 8v48M8 24h48M8 40h48" stroke="#121212" stroke-width="2"/><rect x="24" y="24" width="16" height="16" fill="#121212"/></svg></span><span class="txt"><small>Mini crossword</small><b>Crossbar Challenge</b><span>A five-by-five football crossword with a new grid every day.</span></span><span class="go" aria-hidden="true">Play</span></a><a class="card" href="/corner.html" style="--c:#e07a5f"><span class="ico"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14h44v30H30l-12 10V44h-8z" fill="#fffefa" stroke="#121212" stroke-width="3" stroke-linejoin="round"/><path d="M22 26q10-10 20 0t-10 8" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="38" r="1.8" fill="#121212"/></svg></span><span class="txt"><small>Cryptic clue</small><b>Cryptic Corner</b><span>One devilish football cryptic clue a day. Mind the wordplay.</span></span><span class="go" aria-hidden="true">Play</span></a><a class="card" href="/trail.html" style="--c:#b7e4a0"><span class="ico"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 12h28v14q0 14-14 18-14-4-14-18z" fill="#f6c667" stroke="#121212" stroke-width="3" stroke-linejoin="round"/><path d="M18 18q-10 0-10 8t12 8M46 18q10 0 10 8t-12 8" fill="none" stroke="#121212" stroke-width="3"/><path d="M26 54h12M32 44v10" stroke="#121212" stroke-width="3" stroke-linecap="round"/></svg></span><span class="txt"><small>Career path</small><b>Football Heritage</b><span>Clubs are revealed one by one. Name the player from their career.</span></span><span class="go" aria-hidden="true">Play</span></a><a class="card" href="/anorak.html" style="--c:#f6c667"><span class="ico"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8l6 14 15 1-11 10 4 15-14-8-14 8 4-15L11 23l15-1z" fill="#fffefa" stroke="#121212" stroke-width="3" stroke-linejoin="round"/></svg></span><span class="txt"><small>Hard trivia</small><b>Are You an Anorak?</b><span>Three tough football trivia questions a day. How much do you really know?</span></span><span class="go" aria-hidden="true">Play</span></a></nav>
+<nav class="grid" aria-label="Games"><a class="card" href="/drogba.html"><span class="ico"><svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<path d="M28 278q128 13 323 0" fill="none" stroke="#e5e1d8" stroke-width="3" stroke-linecap="round"/>
+<!-- Host's shoulders and casual sweatshirt -->
+<path d="M108 190q20-20 53-20t55 20l20 79H86z" fill="#627e72" stroke="#242a32" stroke-width="3" stroke-linejoin="round"/>
+<path d="M142 173v19l19 17 19-17v-19" fill="#d8a27b" stroke="#242a32" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="m141 191 20 18 20-18m-20 18v59" fill="none" stroke="#d4c6a4" stroke-width="3" stroke-linecap="round"/>
+<path d="M103 200q-19 8-27 28l-10 28 17 7 19-26 19-10m80-27q19 8 27 28l7 20" fill="none" stroke="#627e72" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- headphones -->
+<path d="M119 130q-7-61 42-65 52 3 47 66" fill="none" stroke="#242a32" stroke-width="9" stroke-linecap="round"/>
+<path d="M119 119q-12 2-13 15v24q2 12 15 11l9-4v-43zm84 0q12 2 13 15v24q-2 12-15 11l-9-4v-43z" fill="#343a40" stroke="#242a32" stroke-width="3" stroke-linejoin="round"/>
+<!-- face, hair and glasses -->
+<ellipse cx="161" cy="125" rx="39" ry="45" fill="#d8a27b" stroke="#242a32" stroke-width="3"/>
+<path d="M122 119q-2-36 29-44 31-9 48 13 6 8 7 25-13-3-21-17-19 17-63 19z" fill="#4a392e" stroke="#242a32" stroke-width="3" stroke-linejoin="round"/>
+<path d="M132 120q7-8 17-3m25 0q9-5 17 3" fill="none" stroke="#4a392e" stroke-width="3" stroke-linecap="round"/>
+<rect x="130" y="121" width="24" height="17" rx="6" fill="none" stroke="#242a32" stroke-width="2.5"/><rect x="168" y="121" width="24" height="17" rx="6" fill="none" stroke="#242a32" stroke-width="2.5"/><path d="M154 127h14" stroke="#242a32" stroke-width="2.5"/>
+<circle cx="142" cy="130" r="2.2" fill="#242a32"/><circle cx="180" cy="130" r="2.2" fill="#242a32"/>
+<path d="m160 136-4 10 8 1m-12 9q9 8 18 0" fill="none" stroke="#8a4f44" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M145 164q16 8 32 0" fill="none" stroke="#4a392e" stroke-width="3" stroke-linecap="round"/>
+<!-- studio microphone on a simple boom arm -->
+<path d="M42 169h26l24-22m-24 22 5 29m-14 0h20" fill="none" stroke="#242a32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="82" y="125" width="20" height="42" rx="10" fill="#343a40" stroke="#242a32" stroke-width="3"/>
+<path d="M84 136h16m-16 7h16m-16 7h16" stroke="#a8aaa4" stroke-width="2"/>
+<circle cx="92" cy="122" r="3" fill="#c84f45"/>
+<!-- name card resting on the headphones -->
+<path d="M144 68v8m34-8v8" stroke="#b58b48" stroke-width="3" stroke-linecap="round"/>
+<g transform="rotate(-3 161 43)"><rect x="91" y="17" width="140" height="51" rx="3" fill="#fffefa" stroke="#242a32" stroke-width="3"/><path d="M101 26h120" stroke="#e1ddd4" stroke-width="2"/><text x="161" y="52" text-anchor="middle" fill="#202329" font-family="Arial,sans-serif" font-size="19" font-weight="800" letter-spacing="2">PALMER</text></g>
+<!-- The bubble enters from beyond the edge of the scene. -->
+<path d="M291 104h110q9 0 9 9v30l30 17-30 17v-6q0 9-9 9H291q-9 0-9-9v-58q0-9 9-9z" fill="#fffefa" stroke="#242a32" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="341" y="130" text-anchor="middle" fill="#202329" font-family="Arial,sans-serif" font-size="13" font-weight="700"><tspan x="341" dy="0">Drogba is</tspan><tspan x="341" dy="19">retired mate.</tspan></text>
+</svg></span><span class="txt"><small>Guess the player</small><b>Am I … Drogba?</b><span>Ask yes/no questions to narrow down a mystery footballer, then go for goal. Three wrong guesses and you’re off.</span></span><span class="go" aria-hidden="true">Play</span></a><a class="card" href="/crossbar.html"><span class="ico"><svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<rect x="0" y="262" width="420" height="38" fill="#9fd183"/>
+<rect x="74" y="84" width="272" height="178" fill="#d7efc6"/>
+<rect x="60" y="70" width="14" height="192" fill="#fffefa" stroke="#242a32" stroke-width="2.5"/>
+<rect x="346" y="70" width="14" height="192" fill="#fffefa" stroke="#242a32" stroke-width="2.5"/>
+<rect x="60" y="70" width="300" height="14" rx="3" fill="#fffefa" stroke="#242a32" stroke-width="2.5"/>
+<g stroke="#242a32" stroke-width="2">
+<rect x="125" y="92" width="34" height="34" fill="#fffefa"/><rect x="159" y="92" width="34" height="34" fill="#fffefa"/><rect x="193" y="92" width="34" height="34" fill="#fffefa"/><rect x="227" y="92" width="34" height="34" fill="#fffefa"/><rect x="261" y="92" width="34" height="34" fill="#fffefa"/><rect x="125" y="126" width="34" height="34" fill="#fffefa"/><rect x="159" y="126" width="34" height="34" fill="#1f4d33"/><rect x="193" y="126" width="34" height="34" fill="#fffefa"/><rect x="227" y="126" width="34" height="34" fill="#1f4d33"/><rect x="261" y="126" width="34" height="34" fill="#fffefa"/><rect x="125" y="160" width="34" height="34" fill="#fffefa"/><rect x="159" y="160" width="34" height="34" fill="#fffefa"/><rect x="193" y="160" width="34" height="34" fill="#fffefa"/><rect x="227" y="160" width="34" height="34" fill="#fffefa"/><rect x="261" y="160" width="34" height="34" fill="#fffefa"/><rect x="125" y="194" width="34" height="34" fill="#fffefa"/><rect x="159" y="194" width="34" height="34" fill="#1f4d33"/><rect x="193" y="194" width="34" height="34" fill="#fffefa"/><rect x="227" y="194" width="34" height="34" fill="#1f4d33"/><rect x="261" y="194" width="34" height="34" fill="#fffefa"/><rect x="125" y="228" width="34" height="34" fill="#fffefa"/><rect x="159" y="228" width="34" height="34" fill="#fffefa"/><rect x="193" y="228" width="34" height="34" fill="#fffefa"/><rect x="227" y="228" width="34" height="34" fill="#fffefa"/><rect x="261" y="228" width="34" height="34" fill="#fffefa"/>
+</g>
+<g font-family="Arial,sans-serif" font-weight="800" font-size="20" fill="#242a32" text-anchor="middle">
+<text x="142" y="116">G</text><text x="176" y="116">O</text><text x="210" y="116">A</text><text x="244" y="116">L</text><text x="278" y="116">S</text>
+</g>
+<g transform="translate(318 44)"><circle r="21" fill="#fffefa" stroke="#242a32" stroke-width="2.5"/><path d="M0-9l9 7-3 10h-12l-3-10z" fill="#242a32"/><path d="M0-21v12M20-6l-11 4M12 17l-6-7M-12 17l6-7M-20-6l11 4" stroke="#242a32" stroke-width="2" fill="none"/></g>
+<path d="M356 22l16-8M362 44l20 0M356 66l14 8" stroke="#242a32" stroke-width="3" stroke-linecap="round" fill="none"/>
+<text x="102" y="56" font-family="Arial,sans-serif" font-weight="800" font-size="17" fill="#242a32" transform="rotate(-8 102 56)">CLANG!</text>
+</svg></span><span class="txt"><small>Mini crossword</small><b>Crossbar Challenge</b><span>A five-by-five football crossword with a new grid every day.</span></span><span class="go" aria-hidden="true">Play</span></a><a class="card" href="/corner.html"><span class="ico"><svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<rect x="0" y="262" width="420" height="38" fill="#9fd183"/>
+<path d="M22 262 A62 62 0 0 0 84 300" fill="none" stroke="#fffefa" stroke-width="5"/>
+<rect x="95" y="104" width="7" height="162" rx="2" fill="#fffefa" stroke="#242a32" stroke-width="2.5"/>
+<path d="M102 106 L168 130 L102 154 Z" fill="#f6c667" stroke="#242a32" stroke-width="2.5" stroke-linejoin="round"/>
+<g transform="translate(160 244)"><circle r="19" fill="#fffefa" stroke="#242a32" stroke-width="2.5"/><path d="M0-8l8 6-3 9h-10l-3-9z" fill="#242a32"/></g>
+<path d="M214 48h168q10 0 10 10v104q0 10-10 10H268l-34 24 6-24h-26q-10 0-10-10V58q0-10 10-10z" fill="#fffefa" stroke="#242a32" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="224" y="78" font-family="Arial,sans-serif" font-weight="800" font-size="15" fill="#242a32">Read between</text>
+<text x="224" y="98" font-family="Arial,sans-serif" font-weight="800" font-size="15" fill="#242a32">the lines…</text>
+<rect x="222" y="116" width="20" height="24" rx="3" fill="#e9f5c9" stroke="#242a32" stroke-width="2"/><rect x="245" y="116" width="20" height="24" rx="3" fill="#e9f5c9" stroke="#242a32" stroke-width="2"/><rect x="268" y="116" width="20" height="24" rx="3" fill="#e9f5c9" stroke="#242a32" stroke-width="2"/><rect x="291" y="116" width="20" height="24" rx="3" fill="#e9f5c9" stroke="#242a32" stroke-width="2"/><rect x="314" y="116" width="20" height="24" rx="3" fill="#e9f5c9" stroke="#242a32" stroke-width="2"/><rect x="337" y="116" width="20" height="24" rx="3" fill="#e9f5c9" stroke="#242a32" stroke-width="2"/><rect x="360" y="116" width="20" height="24" rx="3" fill="#e9f5c9" stroke="#242a32" stroke-width="2"/>
+</svg></span><span class="txt"><small>Cryptic clue</small><b>Cryptic Corner</b><span>One devilish football cryptic clue a day. Mind the wordplay.</span></span><span class="go" aria-hidden="true">Play</span></a><a class="card" href="/trail.html"><span class="ico"><svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<rect x="0" y="262" width="420" height="38" fill="#9fd183"/>
+<path d="M0 34 Q210 78 420 34" fill="none" stroke="#242a32" stroke-width="3"/>
+<g stroke="#242a32" stroke-width="2.5" stroke-linejoin="round">
+<path d="M34 42 l28 6 -10 30z" fill="#fffefa"/><path d="M92 54 l28 6 -10 30z" fill="#f6c667"/><path d="M150 62 l28 4 -9 30z" fill="#fffefa"/><path d="M212 65 l28 -1 -4 30z" fill="#e07a5f"/><path d="M272 62 l28 -4 1 30z" fill="#fffefa"/><path d="M330 54 l28 -6 8 30z" fill="#f6c667"/>
+</g>
+<g stroke="#242a32" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<rect x="116" y="212" width="116" height="50" rx="4" fill="#6b4f3a"/><rect x="106" y="200" width="136" height="16" rx="4" fill="#8a6a4f"/>
+<path d="M142 200v-18h64v18z" fill="#f6c667"/>
+<path d="M136 96h76v38q0 34-38 44-38-10-38-44z" fill="#f6c667"/>
+<path d="M136 108q-30 0-30 24t34 28M212 108q30 0 30 24t-34 28" fill="none"/>
+<path d="M174 178v8" fill="none"/>
+<path d="M156 118q0 28 12 38" fill="none" stroke="#fffefa" stroke-width="5"/>
+</g>
+<path d="M160 232h28" stroke="#fffefa" stroke-width="4" stroke-linecap="round"/>
+<g transform="translate(316 224) rotate(-8)" stroke="#242a32" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<circle r="38" fill="#fffefa"/>
+<path d="M0 -14l13 10-5 15h-16l-5-15z" fill="#242a32"/>
+<path d="M0 -14V-38M13 -4l24-8M8 11l14 20M-8 11l-14 20M-13 -4l-24-8" fill="none" stroke-width="2.5"/>
+<path d="M-30 -22l12 -4-2 12zM30 -22l-12 -4 2 12zM0 38l-10 -8h20z" fill="#242a32" stroke-width="2"/>
+</g>
+</svg></span><span class="txt"><small>Career path</small><b>Football Heritage</b><span>Clubs are revealed one by one. Name the player from their career.</span></span><span class="go" aria-hidden="true">Play</span></a><a class="card" href="/anorak.html"><span class="ico"><svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<rect x="0" y="262" width="420" height="38" fill="#9fd183"/>
+<path d="M92 300 L100 214 Q108 188 150 180 L270 180 Q312 188 320 214 L328 300 Z" fill="#f6c667" stroke="#242a32" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="210" cy="128" r="68" fill="#f6c667" stroke="#242a32" stroke-width="2.5"/>
+<ellipse cx="210" cy="132" rx="46" ry="50" fill="#f1d2b0" stroke="#242a32" stroke-width="2.5"/>
+<g fill="none" stroke="#242a32" stroke-width="2.5"><circle cx="192" cy="126" r="13" fill="#fffefa"/><circle cx="228" cy="126" r="13" fill="#fffefa"/><path d="M205 126h10"/><path d="M194 156q16 14 32 0"/></g>
+<circle cx="192" cy="127" r="4" fill="#242a32"/><circle cx="228" cy="127" r="4" fill="#242a32"/>
+<path d="M210 180v120" stroke="#242a32" stroke-width="2.5"/>
+<rect x="238" y="232" width="52" height="34" rx="5" fill="#fffefa" stroke="#242a32" stroke-width="2.5"/><path d="M238 244h52" stroke="#242a32" stroke-width="2.5"/>
+<g transform="translate(120 238) rotate(-10)"><rect width="46" height="58" rx="4" fill="#e9f5c9" stroke="#242a32" stroke-width="2.5"/><path d="M8 14h30M8 26h30M8 38h20" stroke="#242a32" stroke-width="2.5" stroke-linecap="round"/></g>
+<path d="M262 36h140q10 0 10 10v50q0 10-10 10H330l-26 22 4-22h-46q-10 0-10-10V46q0-10 10-10z" fill="#fffefa" stroke="#242a32" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="274" y="64" font-family="Arial,sans-serif" font-weight="800" font-size="15" fill="#242a32">Who scored the</text>
+<text x="274" y="84" font-family="Arial,sans-serif" font-weight="800" font-size="15" fill="#242a32">winner in ’88?</text>
+</svg></span><span class="txt"><small>Hard trivia</small><b>Are You an Anorak?</b><span>Three tough football trivia questions a day. How much do you really know?</span></span><span class="go" aria-hidden="true">Play</span></a></nav>
 <p class="note">Fresh puzzles every day at midnight (UK time).</p>
 </main>
 <script src="/nav.js"></script>
