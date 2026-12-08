@@ -2,7 +2,8 @@
 // Each game is its own page with its own puzzles, archive and saved progress.
 (() => {
   const GAMES = [
-    { href: '/', name: 'Am I … Drogba?', tag: 'Guess the player', on: p => p === '/' || p === '/index.html' },
+    { href: '/', name: 'All games', tag: 'Home', on: p => p === '/' || p === '/index.html' },
+    { href: '/drogba.html', name: 'Am I … Drogba?', tag: 'Guess the player', on: p => p.startsWith('/drogba') },
     { href: '/crossbar.html', name: 'Crossbar Challenge', tag: 'Mini crossword', on: p => p.startsWith('/crossbar') },
     { href: '/corner.html', name: 'Cryptic Corner', tag: 'Cryptic clue', on: p => p.startsWith('/corner') },
     { href: '/trail.html', name: 'Football Heritage', tag: 'Career path', on: p => p.startsWith('/trail') },
