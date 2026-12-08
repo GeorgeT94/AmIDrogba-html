@@ -164,7 +164,9 @@ $('archBtn').onclick=()=>{const a=$('archive');a.hidden=!a.hidden;if(!a.hidden)b
 const RATE=['Fair-weather fan','Casual supporter','Part-time anorak','Certified anorak'];
 const score=()=>res.filter(r=>r.correct).length;
 function status(m,k){const s=$('status');s.textContent=m||'';s.className='status'+(k?' '+k:'')}
+let advT;
 function render(){
+  clearTimeout(advT);
   const finished=res.length>=3;
   $('play').classList.toggle('hidden',finished);$('finish').classList.toggle('hidden',!finished);
   if(finished){
@@ -180,13 +182,12 @@ function render(){
 function reveal(i,r){ // colour the options and show the fact for an answered question
   const btns=[...$('opts').querySelectorAll('.opt')];
   btns.forEach((b,j)=>{b.disabled=true;if(j===r.answer)b.classList.add('right');else if(j===r.pick)b.classList.add('wrong');else b.classList.add('dim')});
-  $('fact').innerHTML=`<b>${r.correct?'Correct.':'Not quite.'}</b> ${esc(r.fact)}`;$('fact').classList.remove('hidden');
-  const last=res.length>=3;$('nextBtn').textContent=last?'See my score':'Next question';$('nextBtn').classList.remove('hidden');
+  $('fact').innerHTML=`<b>${r.correct?'Correct!':'Not quite.'}</b>`;$('fact').classList.remove('hidden');$('nextBtn').classList.add('hidden');
   $('qdots').innerHTML=[0,1,2].map(k=>`<i class="${k<res.length?(res[k].correct?'ok':'no'):''}"></i>`).join('');
 }
 $('opts').addEventListener('click',async e=>{const b=e.target.closest('.opt');if(!b||busy||b.disabled)return;const pick=+b.dataset.i,i=res.length;
   busy=true;try{const r=await api({day:P.day,action:'answer',i,pick});res.push({pick,correct:r.correct,answer:r.answer,fact:r.fact});save();reveal(i,res[i]);
-    $('nextBtn').focus()}catch{status('Couldn’t reach the server. Try again.','bad')}finally{busy=false}});
+    clearTimeout(advT);advT=setTimeout(()=>{render();window.scrollTo({top:0,behavior:'smooth'})},1300)}catch{status('Couldn’t reach the server. Try again.','bad')}finally{busy=false}});
 $('nextBtn').onclick=()=>{render();window.scrollTo({top:0,behavior:'smooth'})};
 const resultText=()=>`⚽ FootballIQquiz · Are You an Anorak? No. ${P.no}${P.title?' · “'+P.title+'”':''}\n${res.map(r=>r.correct?'🟩':'🟥').join('')} ${score()}/3 · ${RATE[score()]}`;
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(resultText()+(location.protocol.startsWith('http')?`\n${location.origin}/anorak.html`:''));$('copyBtn').textContent='Copied ✓'}catch{$('copyBtn').textContent='Copy not available'}};
