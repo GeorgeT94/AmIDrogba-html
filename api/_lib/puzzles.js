@@ -24,7 +24,7 @@ const routes=def=>ROUTE_META.map(m=>{
 const wild=rows=>{if(rows.length!==8)throw new Error('wild needs exactly 8 questions');return rows.map((r,i)=>({id:'w'+(i+1),text:r[0],attribute:r[1],expectedValue:r[2]}))};
 
 const DAILY=[
-{date:'2026-11-29',no:44,target:'Emiliano Martínez',routes:routes({
+{date:'2026-11-29',no:1,target:'Emiliano Martínez',routes:routes({
  club:[
   ['Do I play my football in England right now?','curLeague:Premier League',true],
   ['Do I play in the north of England?','curAny:Newcastle Utd|Sunderland|Leeds United|Hull City|Liverpool|Manchester City|Man Utd|Everton',false],
@@ -69,7 +69,7 @@ const DAILY=[
   ['Have I played in La Liga?','leagueLaLiga',true],
   ['Have I played for three or more senior clubs?','clubs>=3',true],
   ['Do I play in Germany right now?','curLeague:Bundesliga',false]])},
-{date:'2026-11-30',no:45,target:'Kevin De Bruyne',routes:routes({
+{date:'2026-11-30',no:2,target:'Kevin De Bruyne',routes:routes({
  club:[
   ['Do I play my football in Italy right now?','curLeague:Serie A Enilive',true],
   ['Do I play in the north of Italy?','curAny:Bergamo Calcio|Bologna|Como|Genoa|Juventus|Lombardia FC|Milano FC|Monza|Parma|Sassuolo|Torino|Udinese|Venezia',false],
@@ -114,7 +114,7 @@ const DAILY=[
   ['Have I played for four or more senior clubs?','clubs>=4',true],
   ['Have I played in two or more leagues?','leagues>=2',true],
   ['Do I play my club football in my home country?','playsAtHome',false]])},
-{date:'2026-12-01',no:46,target:'Virgil van Dijk',routes:routes({
+{date:'2026-12-01',no:3,target:'Virgil van Dijk',routes:routes({
  club:[
   ['Do I play my football in England right now?','curLeague:Premier League',true],
   ['Do I play in the south of England, London or the south coast?','curAny:AFC Bournemouth|Arsenal|Brentford|Brighton|Chelsea|Crystal Palace|Fulham|Spurs',false],
@@ -159,7 +159,7 @@ const DAILY=[
   ['Do I play in Italy right now?','curLeague:Serie A Enilive',false],
   ['Have I played for four or more senior clubs?','clubs>=4',true],
   ['Have I played in two or more leagues?','leagues>=2',true]])},
-{date:'2026-12-02',no:47,target:'Eberechi Eze',routes:routes({
+{date:'2026-12-02',no:4,target:'Eberechi Eze',routes:routes({
  club:[
   ['Do I play my football in England right now?','curLeague:Premier League',true],
   ['Do I play in the north of England?','curAny:Newcastle Utd|Sunderland|Leeds United|Hull City|Liverpool|Manchester City|Man Utd|Everton',false],
@@ -204,7 +204,7 @@ const DAILY=[
   ['Do I play in France right now?',"curLeague:Ligue 1 McDonald's",false],
   ['Have I played for four or more senior clubs?','clubs>=4',true],
   ['Have I played in two or more leagues?','leagues>=2',true]])},
-{date:'2026-12-03',no:48,target:'Lamine Yamal',routes:routes({
+{date:'2026-12-03',no:5,target:'Lamine Yamal',routes:routes({
  club:[
   ['Do I play my football in Spain right now?','curLeague:LALIGA EA SPORTS',true],
   ['Do I play in the north of Spain?','curAny:Athletic Club|CA Osasuna|Celta|D. Alavés|R. Racing Club|Real Sociedad|RC Deportivo',false],
@@ -249,7 +249,7 @@ const DAILY=[
   ['Do I play in the Premier League right now?','curLeague:Premier League',false],
   ['Have I played in La Liga?','leagueLaLiga',true],
   ['Have I played in the Bundesliga?','leagueBundesliga',false]])},
-{date:'2026-12-04',no:49,target:'Erling Haaland',routes:routes({
+{date:'2026-12-04',no:6,target:'Erling Haaland',routes:routes({
  club:[
   ['Do I play my football in England right now?','curLeague:Premier League',true],
   ['Do I play in London?','curAny:Arsenal|Chelsea|Spurs|Crystal Palace|Brentford|Fulham',false],
@@ -294,7 +294,7 @@ const DAILY=[
   ['Have I played in the Bundesliga?','leagueBundesliga',true],
   ['Have I played in the Premier League?','leaguePremierLeague',true],
   ['Do I play my club football in my home country?','playsAtHome',false]])},
-{date:'2026-12-05',no:50,target:'Michael Olise',routes:routes({
+{date:'2026-12-05',no:7,target:'Michael Olise',routes:routes({
  club:[
   ['Do I play my football in Germany right now?','curLeague:Bundesliga',true],
   ['Do I play in the north of Germany?','curAny:Hamburger SV|SV Werder Bremen|Union Berlin|M\'gladbach|FC Schalke 04|SC Paderborn 07',false],
@@ -339,7 +339,7 @@ const DAILY=[
   ['Do I play in Italy right now?','curLeague:Serie A Enilive',false],
   ['Do I play in Spain right now?','curLeague:LALIGA EA SPORTS',false],
   ['Have I played in La Liga?','leagueLaLiga',false]])},
-{date:'2026-12-06',no:51,target:'Jude Bellingham',routes:routes({
+{date:'2026-12-06',no:8,target:'Jude Bellingham',routes:routes({
  club:[
   ['Do I play my football in Spain right now?','curLeague:LALIGA EA SPORTS',true],
   ['Do I play in the north of Spain?','curAny:Athletic Club|CA Osasuna|Celta|D. Alavés|R. Racing Club|Real Sociedad|RC Deportivo',false],
@@ -384,7 +384,7 @@ const DAILY=[
   ['Do I play in Germany right now?','curLeague:Bundesliga',false],
   ['Do I play in the Premier League right now?','curLeague:Premier League',false],
   ['Have I played in Serie A?','leagueSerieA',false]])},
-{date:'2026-12-07',no:52,target:'Achraf Hakimi',routes:routes({
+{date:'2026-12-07',no:9,target:'Achraf Hakimi',routes:routes({
  club:[
   ['Do I play my football in France right now?','curLeague:Ligue 1 McDonald\'s',true],
   ['Do I play in the north of France?','curAny:RC Lens|LOSC Lille|ESTAC Troyes|Stade Brestois 29|Havre AC',false],
@@ -429,7 +429,7 @@ const DAILY=[
   ['Do I play in Spain right now?','curLeague:LALIGA EA SPORTS',false],
   ['Do I play in the Premier League right now?','curLeague:Premier League',false],
   ['Do I play my club football in my home country?','playsAtHome',false]])},
-{date:'2026-12-08',no:53,target:'Nicolò Barella',routes:routes({
+{date:'2026-12-08',no:10,target:'Nicolò Barella',routes:routes({
  club:[
   ['Do I play my football in Italy right now?','curLeague:Serie A Enilive',true],
   ['Do I play in the south of Italy?','curAny:SSC Napoli|AS Roma|SS Lazio|Lecce|Cagliari|Frosinone',false],
@@ -474,7 +474,7 @@ const DAILY=[
   ['Do I play in Germany right now?','curLeague:Bundesliga',false],
   ['Have I played in the Premier League?','leaguePremierLeague',false],
   ['Have I played in La Liga?','leagueLaLiga',false]])},
-{date:'2026-12-09',no:54,target:'Luis Díaz',routes:routes({
+{date:'2026-12-09',no:11,target:'Luis Díaz',routes:routes({
  club:[
   ['Do I play my football in Germany right now?','curLeague:Bundesliga',true],
   ['Do I play in the east of Germany?','curAny:RB Leipzig|Union Berlin',false],
@@ -519,7 +519,7 @@ const DAILY=[
   ['Do I play in Spain right now?','curLeague:LALIGA EA SPORTS',false],
   ['Have I played in La Liga?','leagueLaLiga',false],
   ['Do I play my club football in my home country?','playsAtHome',false]])},
-{date:'2026-12-10',no:55,target:'Rúben Dias',routes:routes({
+{date:'2026-12-10',no:12,target:'Rúben Dias',routes:routes({
  club:[
   ['Do I play my football in England right now?','curLeague:Premier League',true],
   ['Do I play in London?','curAny:Arsenal|Chelsea|Spurs|Crystal Palace|Brentford|Fulham',false],

@@ -58,7 +58,7 @@ ol.lb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:
 <div class="tabs" role="tablist"><button class="chip" role="tab" id="tLb" aria-selected="true">Leaderboard</button><button class="chip" role="tab" id="tFr" aria-selected="false">Friends</button><button class="chip" role="tab" id="tMe" aria-selected="false">My stats</button></div>
 
 <section id="lbView">
-  <div class="filters"><select id="game" aria-label="Game"><option value="">All games</option></select><select id="period" aria-label="Period"><option value="today">Today</option><option value="week" selected>Last 7 days</option><option value="month">Last 30 days</option><option value="all">All time</option></select></div>
+  <div class="filters"><select id="game" aria-label="Game"><option value="">All games</option></select><select id="period" aria-label="Period"><option value="today" selected>Today</option><option value="week">Last 7 days</option><option value="month">Last 30 days</option><option value="all">All time</option></select></div>
   <ol class="lb" id="lb" style="min-height:60vh"></ol><p class="empty" id="lbEmpty" hidden></p>
   <p class="note">Points: up to 100 per game each day, with fewer hints, checks and wrong guesses scoring higher.</p>
 </section>
@@ -69,7 +69,7 @@ ol.lb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:
   <div id="frMain" hidden>
     <div class="chips" id="frChips"></div>
     <div id="frBoard" hidden>
-      <div class="filters"><select id="frGame" aria-label="Game"><option value="">All games</option></select><select id="frPeriod" aria-label="Period"><option value="today">Today</option><option value="week" selected>Last 7 days</option><option value="month">Last 30 days</option><option value="all">All time</option></select></div>
+      <div class="filters"><select id="frGame" aria-label="Game"><option value="">All games</option></select><select id="frPeriod" aria-label="Period"><option value="today" selected>Today</option><option value="week">Last 7 days</option><option value="month">Last 30 days</option><option value="all">All time</option></select></div>
       <ol class="lb" id="frLb"></ol><p class="empty" id="frEmpty" hidden></p>
       <div class="row2"><button class="btn" id="frShare" type="button">Invite friends</button><button class="btn ghost" id="frLeave" type="button">Leave group</button></div><p class="msg" id="frMsg" role="status" style="text-align:center"></p>
     </div>
