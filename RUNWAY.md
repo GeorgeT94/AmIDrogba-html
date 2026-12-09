@@ -11,7 +11,7 @@ Check it any time: `https://<your-domain>/api/runway`
 | `CRON_SECRET` | any long random string (Vercel sends it with the cron call) |
 | `RESEND_API_KEY` | your Resend API key (added automatically by the Resend integration) |
 | `ALERT_EMAIL` | where alerts go |
-| `ALERT_FROM` | optional, e.g. `The Daily Rondo <alerts@yourdomain.com>` (needs a verified domain). Without it, mail comes from `onboarding@resend.dev`, which Resend only delivers to your own Resend account email |
+| `ALERT_FROM` | optional, e.g. `The Daily Rondo <alerts@thedailyrondo.com>` (needs a verified domain). Without it, mail comes from `onboarding@resend.dev`, which Resend only delivers to your own Resend account email |
 
 Redeploy afterwards. Until the email variables are set, a low-runway warning is written to the function logs instead.
 
