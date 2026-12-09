@@ -1,4 +1,4 @@
-// FootballIQquiz accounts (Supabase). Loaded on every page after nav.js.
+// The Daily Rondo accounts (Supabase). Loaded on every page after nav.js.
 // - Email magic-link sign-in. Playing without an account still works exactly as before.
 // - When signed in: saved game state syncs across devices (public.saves) and finished games are
 //   recorded (public.results) for streaks, stats and leaderboards.
@@ -116,13 +116,16 @@
   .fiq-card p{margin:0 0 16px;color:#6b6b66;font-size:15px;line-height:1.45}
   .fiq-in{width:100%;min-height:52px;border:1.5px solid #121212;border-radius:14px;padding:0 16px;font:500 17px 'Libre Franklin',system-ui,sans-serif;margin-bottom:12px}
   .fiq-card .fiq-btn{width:100%;min-height:52px;font-size:17px}
+  .fiq-gbtn{width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid #747775;border-radius:999px;background:#fff;color:#1f1f1f;font:500 16px/1 'Roboto','Libre Franklin',system-ui,sans-serif;cursor:pointer;margin-bottom:14px;transition:background .15s,box-shadow .15s}
+  .fiq-gbtn:hover{background:#f6f8fa;box-shadow:0 1px 3px rgba(60,64,67,.3)}.fiq-gbtn:focus-visible{outline:3px solid #121212;outline-offset:2px}.fiq-gbtn[disabled]{opacity:.6;cursor:default}
+  .fiq-or{display:flex;align-items:center;gap:12px;color:#6b6b66;font-size:13px;margin:0 0 14px}.fiq-or:before,.fiq-or:after{content:'';flex:1;height:1px;background:#d9d9d2}
   .fiq-x{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;background:transparent;font-size:26px;cursor:pointer}
   a.fiq-locked{opacity:.8}.fiq-lock{flex:none;display:inline-flex;align-items:center;margin-left:8px;color:#121212}.fiq-lock svg{width:16px;height:16px}
   .fiq-msg{min-height:20px;font-size:14px;margin:10px 0 0;color:#6b6b66}.fiq-msg.bad{color:#b3261e}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const modal = document.createElement('div'); modal.className = 'fiq-modal'; modal.id = 'fiqModal';
-  modal.innerHTML = `<div class="fiq-card" role="dialog" aria-modal="true" aria-labelledby="fiqMT"><button class="fiq-x" type="button" aria-label="Close" id="fiqMX">×</button><h2 id="fiqMT">Sign in</h2><p id="fiqMP">Enter your email and we’ll send you a link. No password needed. Your progress and streaks will follow you to any device.</p><form id="fiqForm"><input class="fiq-in" id="fiqEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required aria-label="Email address"><button class="fiq-btn solid" type="submit" id="fiqSend">Email me a link</button></form><div class="fiq-msg" id="fiqMsg" role="status" aria-live="polite"></div></div>`;
+  modal.innerHTML = `<div class="fiq-card" role="dialog" aria-modal="true" aria-labelledby="fiqMT"><button class="fiq-x" type="button" aria-label="Close" id="fiqMX">×</button><h2 id="fiqMT">Sign in</h2><p id="fiqMP">Save your progress and streaks, and pick up on any device. No password needed.</p><div id="fiqAlt"><button class="fiq-gbtn" type="button" id="fiqGoogle"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59A14.5 14.5 0 0 1 9.5 24c0-1.59.28-3.14.76-4.59l-7.98-6.19A23.99 23.99 0 0 0 0 24c0 3.87.92 7.52 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continue with Google</span></button><div class="fiq-or"><span>or use email</span></div></div><form id="fiqForm"><input class="fiq-in" id="fiqEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required aria-label="Email address"><button class="fiq-btn solid" type="submit" id="fiqSend">Email me a link</button></form><div class="fiq-msg" id="fiqMsg" role="status" aria-live="polite"></div></div>`;
   document.body.appendChild(modal);
   const nm = document.createElement('div'); nm.className = 'fiq-modal'; nm.id = 'fiqName';
   nm.innerHTML = `<div class="fiq-card" role="dialog" aria-modal="true" aria-labelledby="fiqNT"><h2 id="fiqNT">Choose a username</h2><p>This is the name other players will see on the leaderboards.</p><form id="fiqNameForm"><input class="fiq-in" id="fiqNameIn" type="text" maxlength="20" autocomplete="nickname" spellcheck="false" autocapitalize="off" placeholder="e.g. Gaffer_9" required aria-label="Username"><button class="fiq-btn solid" type="submit" id="fiqNameBtn">Save and play</button></form><div class="fiq-msg" id="fiqNameMsg" role="status" aria-live="polite">3–20 letters, numbers or underscores.</div><button class="fiq-btn" type="button" id="fiqNameOut" style="margin-top:10px;min-height:40px;font-size:14px;border-color:transparent;color:#6b6b66">Sign out</button></div>`;
@@ -136,10 +139,10 @@
   FIQ.showPaywall = reason => {
     const T = pw.querySelector('#fiqPT'), P = pw.querySelector('#fiqPP'), A = pw.querySelector('#fiqPA'), B = pw.querySelector('#fiqPB');
     if (!FIQ.user || reason === 'signin') {
-      T.textContent = 'Unlock the archive'; P.textContent = 'Play every past puzzle in every game with FootballIQ Plus. Create a free account to start your 7-day free trial.';
+      T.textContent = 'Unlock the archive'; P.textContent = 'Play every past puzzle in every game with Daily Rondo Plus. Create a free account to start your 7-day free trial.';
       A.textContent = 'Start free trial'; A.onclick = () => { pw.classList.remove('open'); openModal(); }; B.textContent = 'Not now'; B.hidden = false;
     } else {
-      T.textContent = 'Your free trial has ended'; P.textContent = 'The archive is part of FootballIQ Plus. Subscriptions are launching soon, and you’ll be able to subscribe right here.';
+      T.textContent = 'Your free trial has ended'; P.textContent = 'The archive is part of Daily Rondo Plus. Subscriptions are launching soon, and you’ll be able to subscribe right here.';
       A.textContent = 'Got it'; A.onclick = closePaywall; B.hidden = true;
     }
     B.onclick = closePaywall; document.body.classList.remove('fiq-open'); pw.classList.add('open'); A.focus();
@@ -163,13 +166,18 @@
   const closeModal = () => modal.classList.remove('open');
   $('fiqMX').onclick = closeModal; modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+  $('fiqGoogle').onclick = async () => {
+    const btn = $('fiqGoogle'), msg = $('fiqMsg'); btn.disabled = true; msg.className = 'fiq-msg'; msg.textContent = '';
+    const { error } = await FIQ.sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.href.split('#')[0] } });
+    if (error) { btn.disabled = false; msg.className = 'fiq-msg bad'; msg.textContent = 'Couldn’t start Google sign-in. Try the email link instead.'; }
+  };
   $('fiqForm').onsubmit = async e => {
     e.preventDefault(); const email = $('fiqEmail').value.trim(), msg = $('fiqMsg'), btn = $('fiqSend');
     btn.disabled = true; msg.className = 'fiq-msg'; msg.textContent = 'Sending…';
     const { error } = await FIQ.sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.href.split('#')[0] } });
     btn.disabled = false;
     if (error) { msg.className = 'fiq-msg bad'; msg.textContent = /rate|seconds/i.test(error.message) ? 'Please wait a minute before asking for another link.' : 'Couldn’t send the link. Check the address and try again.'; return; }
-    $('fiqMT').textContent = 'Check your email'; $('fiqMP').textContent = `We sent a sign-in link to ${email}. Open it on this device to finish.`; $('fiqForm').hidden = true; msg.textContent = '';
+    $('fiqMT').textContent = 'Check your email'; $('fiqMP').textContent = `We sent a sign-in link to ${email}. Open it on this device to finish.`; $('fiqForm').hidden = true; $('fiqAlt').hidden = true; msg.textContent = '';
   };
 
   $('fiqNameForm').onsubmit = async e => {
@@ -188,7 +196,7 @@
     if (!acct) return;
     const u = FIQ.user, a = FIQ.access;
     const left = a && a.trial_ends ? Math.max(0, Math.ceil((Date.parse(a.trial_ends) - Date.now()) / 86400000)) : 0;
-    const plan = !a ? 'Signed in · progress syncs across devices' : a.status === 'subscribed' ? 'FootballIQ Plus · archive unlocked' : a.status === 'trial' ? `Free trial: ${left} day${left === 1 ? '' : 's'} left · archive unlocked` : 'Free trial ended · archive locked';
+    const plan = !a ? 'Signed in · progress syncs across devices' : a.status === 'subscribed' ? 'Daily Rondo Plus · archive unlocked' : a.status === 'trial' ? `Free trial: ${left} day${left === 1 ? '' : 's'} left · archive unlocked` : 'Free trial ended · archive locked';
     acct.innerHTML = u
       ? `<b>${esc(FIQ.profile ? FIQ.profile.username : u.email)}</b><small>${plan}</small><div class="row"><a class="fiq-btn solid" href="/stats.html">Stats</a><button class="fiq-btn" type="button" id="fiqOut">Sign out</button></div>`
       : `<b>Save your progress</b><small>Create an account for a 7-day free trial of the archive, plus streaks and leaderboards.</small><div class="row"><button class="fiq-btn solid" type="button" id="fiqIn">Sign in</button><a class="fiq-btn" href="/stats.html">Leaderboards</a></div>`;

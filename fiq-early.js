@@ -1,4 +1,4 @@
-// FootballIQquiz early script (loaded in <head>, before the games run).
+// The Daily Rondo early script (loaded in <head>, before the games run).
 // Sends the player's session token with requests for earlier days, so the server can check archive access,
 // and shows the paywall if the server says the day is locked. auth.js (loaded later) fills in the rest.
 (() => {

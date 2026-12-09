@@ -1,4 +1,4 @@
-// Shared menu for FootballIQquiz: a sidebar on wide screens, a burger + slide-out drawer on phones.
+// Shared menu for The Daily Rondo: a sidebar on wide screens, a burger + slide-out drawer on phones.
 // Each game is its own page with its own puzzles, archive and saved progress.
 (() => {
   const GAMES = [
@@ -56,10 +56,10 @@
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   const path = location.pathname, cur = GAMES.find(g => g.on(path));
   const bar = document.createElement('header'); bar.className = 'fiq-bar';
-  bar.innerHTML = `<button class="fiq-burger" id="fiqBurger" aria-label="Open games menu" aria-expanded="false" aria-controls="fiqSide"><i></i><i></i><i></i></button><a class="fiq-brand" href="/" aria-label="FootballIQquiz home">Football<em>IQ</em>quiz</a>${cur ? `<span class="fiq-here">${cur.name}</span>` : ''}`;
+  bar.innerHTML = `<button class="fiq-burger" id="fiqBurger" aria-label="Open games menu" aria-expanded="false" aria-controls="fiqSide"><i></i><i></i><i></i></button><a class="fiq-brand" href="/" aria-label="The Daily Rondo home">Daily <em>Rondo</em></a>${cur ? `<span class="fiq-here">${cur.name}</span>` : ''}`;
   const scrim = document.createElement('div'); scrim.className = 'fiq-scrim';
   const side = document.createElement('aside'); side.className = 'fiq-side'; side.id = 'fiqSide'; side.setAttribute('aria-label', 'Games');
-  side.innerHTML = `<div class="fiq-sidehead"><a class="fiq-brand" href="/" aria-label="FootballIQquiz home">Football<em>IQ</em>quiz</a><button class="fiq-close" id="fiqClose" aria-label="Close menu">×</button><button class="fiq-collapse" id="fiqCollapse" aria-label="Collapse menu" aria-expanded="true" title="Collapse menu">‹</button></div><nav class="fiq-tabs">${
+  side.innerHTML = `<div class="fiq-sidehead"><a class="fiq-brand" href="/" aria-label="The Daily Rondo home">Daily <em>Rondo</em></a><button class="fiq-close" id="fiqClose" aria-label="Close menu">×</button><button class="fiq-collapse" id="fiqCollapse" aria-label="Collapse menu" aria-expanded="true" title="Collapse menu">‹</button></div><nav class="fiq-tabs">${
     GAMES.map(g => `<a class="fiq-tab${g.on(path) ? ' on' : ''}" href="${g.href}"${g.on(path) ? ' aria-current="page"' : ''}><b>${g.name}</b><small>${g.tag}</small></a>`).join('')}</nav><p class="fiq-foot">A new puzzle in every game each day. Each game keeps its own archive.</p>`;
   document.body.classList.add('fiq-has');
   try { if (localStorage.getItem('fiqCollapsed') === '1') document.body.classList.add('fiq-collapsed'); } catch (e) {}

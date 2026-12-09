@@ -2,27 +2,27 @@
 // One cryptic clue a day. The answer, hints and explanation stay on the server until the player asks for them.
 // To add a day: append { date, no, clue, answer, hints:[3 strings], explain }. After the last date the clues repeat in order.
 const CLUES = [
-  { date: '2026-12-08', no: 1, clue: 'Not on team, caught in an illegal position', answer: 'OFFSIDE',
-    hints: ['It is a charade: two smaller words placed side by side.', 'The definition is at the end: “caught in an illegal position”.', '“Not on” gives the first three letters: OFF.'],
-    explain: 'OFF (not on) + SIDE (team) = OFFSIDE. “Caught in an illegal position” is the definition.' },
-  { date: '2026-12-09', no: 2, clue: 'Strangely, a tin cap makes the skipper', answer: 'CAPTAIN',
-    hints: ['It is an anagram: “strangely” tells you to shuffle some letters.', 'The letters to shuffle are A TIN CAP. The definition is “the skipper”.', 'The answer wears the armband.'],
-    explain: 'An anagram of A TIN CAP (“strangely”) gives CAPTAIN. “The skipper” is the definition.' },
-  { date: '2026-12-10', no: 3, clue: 'Forward who may walk out on the job', answer: 'STRIKER',
-    hints: ['Both halves of the clue define the answer: a double definition.', 'One meaning is a forward; the other is someone who walks out on the job.', 'It starts with S and a forward’s job is to find the net.'],
-    explain: 'Double definition: a forward in football, and a worker who has downed tools (is on strike).' },
-  { date: '2026-12-11', no: 4, clue: 'Official found in I prefer', answer: 'REF',
-    hints: ['It is a hidden word: the answer is tucked inside other words.', 'Look inside “I prefer”.', 'The definition is the first word: “official”.'],
-    explain: 'Hidden in “I pREFer”. “Official” is the definition.' },
-  { date: '2026-12-12', no: 5, clue: 'Challenge on the pitch, or fishing gear', answer: 'TACKLE',
-    hints: ['Another double definition.', 'One meaning is a challenge for the ball; the other is gear for angling.', 'It rhymes with “shackle”.'],
-    explain: 'Double definition: a challenge to win the ball, and equipment for fishing.' },
-  { date: '2026-12-13', no: 6, clue: 'Throw on the playing surface', answer: 'PITCH',
-    hints: ['A double definition again.', 'One meaning is to throw; the other is where the match is played.', 'It also means the tone of a note.'],
-    explain: 'Double definition: to throw, and the field of play.' },
-  { date: '2026-12-14', no: 7, clue: 'Angry ball from the wing', answer: 'CROSS',
-    hints: ['A double definition.', 'One meaning is annoyed; the other is a ball sent in from the touchline.', 'It is also a mark made with two lines.'],
-    explain: 'Double definition: angry, and a ball delivered from the flank into the box.' }
+  { date: '2026-12-08', no: 1, clue: "Muddle by setter produces Argentine genius", answer: 'MESSI',
+    hints: ["It is a charade: two small pieces joined together.","“Muddle” gives the first four letters; “setter” (the person writing the clue) is a single letter.","The definition is “Argentine genius”."],
+    explain: "MESS (muddle) + I (the setter) = MESSI. “Argentine genius” is the definition." },
+  { date: '2026-12-09', no: 2, clue: "Strangely, a tin cap makes the skipper", answer: 'CAPTAIN',
+    hints: ["It is an anagram: “strangely” tells you to shuffle some letters.","The letters to shuffle are A TIN CAP. The definition is “the skipper”.","The answer wears the armband."],
+    explain: "An anagram of A TIN CAP (“strangely”) gives CAPTAIN. “The skipper” is the definition." },
+  { date: '2026-12-10', no: 3, clue: "Spurs striker, we hear, has a walking stick", answer: 'KANE',
+    hints: ["“We hear” signals a homophone: the answer sounds like another word.","The other word is a walking stick.","The definition is “Spurs striker”."],
+    explain: "KANE sounds like CANE (a walking stick). “Spurs striker” is the definition." },
+  { date: '2026-12-11', no: 4, clue: "Gunners reworked learns a", answer: 'ARSENAL',
+    hints: ["It is an anagram: “reworked” tells you to shuffle some letters.","The letters to shuffle are LEARNS A. The definition is “Gunners”.","The club plays at the Emirates."],
+    explain: "An anagram of LEARNS A (“reworked”) gives ARSENAL. “Gunners” is the definition." },
+  { date: '2026-12-12', no: 5, clue: "Arsenal great: bird followed by railway", answer: 'HENRY',
+    hints: ["It is a charade: two small pieces joined together.","A farmyard bird, then the usual abbreviation for railway.","The definition is “Arsenal great”; his first name is Thierry."],
+    explain: "HEN (bird) + RY (railway) = HENRY. “Arsenal great” is the definition." },
+  { date: '2026-12-13', no: 6, clue: "Arsenal boss for decades: cyst followed by Germany, briefly", answer: 'WENGER',
+    hints: ["It is a charade: two small pieces joined together.","A cyst or lump on the skin, then an abbreviation of Germany.","The definition is “Arsenal boss for decades”; he is Arsène."],
+    explain: "WEN (cyst) + GER (Germany, briefly) = WENGER. “Arsenal boss for decades” is the definition." },
+  { date: '2026-12-14', no: 7, clue: "Not on team, caught in an illegal position", answer: 'OFFSIDE',
+    hints: ["It is a charade: two smaller words placed side by side.","The definition is at the end: “caught in an illegal position”.","“Not on” gives the first three letters: OFF."],
+    explain: "OFF (not on) + SIDE (team) = OFFSIDE. “Caught in an illegal position” is the definition." }
 ];
 
 const START = Date.UTC(2026, 11, 8);

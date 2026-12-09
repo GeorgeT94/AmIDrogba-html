@@ -1,4 +1,4 @@
-# FootballIQquiz accounts: Supabase setup
+# The Daily Rondo accounts: Supabase setup
 
 Players can sign in with an email magic link. Signing in is optional: every game still works without it.
 When signed in, saved progress syncs across devices, finished games feed streaks and stats, and players appear on leaderboards.
@@ -8,8 +8,8 @@ Supabase dashboard → **SQL Editor** → paste `supabase/schema.sql` → **Run*
 
 ## 2. Allow the sign-in link to return to the site
 Supabase dashboard → **Authentication → URL Configuration**
-- **Site URL**: your live domain, e.g. `https://footballiqquiz.com`
-- **Redirect URLs**: add `https://footballiqquiz.com/**` (and `https://*-<your-team>.vercel.app/**` if you want sign-in on preview deployments)
+- **Site URL**: your live domain, e.g. `https://thedailyrondo.com`
+- **Redirect URLs**: add `https://thedailyrondo.com/**` (and `https://*-<your-team>.vercel.app/**` if you want sign-in on preview deployments)
 
 Email sign-in is on by default (**Authentication → Providers → Email**). The built-in email sender is heavily rate-limited, so before launch add your own SMTP provider under **Authentication → SMTP Settings**.
 
@@ -26,3 +26,14 @@ Players can make a group on the stats page (Friends tab) and share an invite lin
 ## Good to know
 - Results are recorded by the player's browser, so a determined player could submit made-up scores. That's fine for a friendly leaderboard; if it matters later, have the answer APIs record results server-side.
 - Daily points (0 to 100): fewer hints, checks and wrong guesses score higher; a miss scores 0.
+
+
+## Google sign-in
+
+1. Google Cloud Console → APIs & Services → Credentials → Create credentials → OAuth client ID → Web application.
+2. Add this under *Authorised redirect URIs*: `https://<your-project-ref>.supabase.co/auth/v1/callback`.
+3. Copy the Client ID and Client secret.
+4. Supabase → Authentication → Providers → Google → enable, paste both, save.
+5. Supabase → Authentication → URL Configuration: make sure your site URL (e.g. `https://thedailyrondo.com`) is the Site URL and is listed under Redirect URLs.
+
+Also set the OAuth consent screen to *External* and publish it, otherwise only test users can sign in. Users who sign in with Google and later use the same email for a magic link end up on the same account.

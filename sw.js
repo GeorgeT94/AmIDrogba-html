@@ -1,9 +1,9 @@
-// FootballIQquiz service worker: makes the site installable and lets it open offline.
+// The Daily Rondo service worker: makes the site installable and lets it open offline.
 // - Pages and scripts: network first (so updates arrive straight away), cached copy when offline.
 // - Today's puzzles (public GET /api/... without a day): cached so they can be opened offline.
 //   Answers are still checked on the server, so checking/hints need a connection.
 // - Never cached: anything with ?day= (archive, may be paywalled), POSTs, /api/runway, /api/config for other origins.
-const VERSION = 'fiq-v1';
+const VERSION = 'fiq-v3';
 const SHELL = ['/', '/drogba.html', '/crossbar.html', '/corner.html', '/trail.html', '/anorak.html', '/stats.html',
   '/nav.js', '/auth.js', '/fiq-early.js', '/favicon.svg', '/manifest.webmanifest', '/icon-192.png'];
 const TODAY = ['/api/puzzle', '/api/crossword', '/api/cryptic', '/api/trail', '/api/anorak', '/api/trail?names=1'];

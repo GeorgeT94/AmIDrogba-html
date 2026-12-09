@@ -1,4 +1,4 @@
--- FootballIQquiz — Supabase schema (dedicated project)
+-- The Daily Rondo — Supabase schema (dedicated project)
 -- Run once in the Supabase SQL editor. Safe to re-run.
 
 -- ---------- tables ----------

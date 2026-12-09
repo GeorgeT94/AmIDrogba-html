@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Football Quiz Leaderboards & Streaks — FootballIQquiz</title>
-<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#b7e4a0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FootballIQ">
+<title>Football Quiz Leaderboards & Streaks — The Daily Rondo</title>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#b7e4a0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Daily Rondo">
 <script src="/fiq-early.js"></script>
-<meta name="description" content="Daily football quiz leaderboards, streaks and stats across all FootballIQquiz games.">
-<link rel="canonical" href="https://footballiqquiz.com/stats.html">
+<meta name="description" content="Daily football quiz leaderboards, streaks and stats across all The Daily Rondo games.">
+<link rel="canonical" href="https://thedailyrondo.com/stats.html">
 <meta name="theme-color" content="#b7e4a0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -157,7 +157,7 @@ async function loadFrBoard(){
 }
 const inviteUrl=()=>location.origin+'/stats.html?join='+curGroup;
 $('frShare').onclick=async()=>{const g=groups.find(x=>x.code===curGroup),url=inviteUrl(),m=$('frMsg');
-  try{if(navigator.share){await navigator.share({title:'FootballIQquiz leaderboard',text:`Join “${g?g.name:'my group'}” on FootballIQquiz and see who’s the real football brain.`,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{if(navigator.share){await navigator.share({title:'The Daily Rondo leaderboard',text:`Join “${g?g.name:'my group'}” on The Daily Rondo and see who’s the real football brain.`,url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url);m.className='msg';m.textContent='Invite link copied. Send it to your friends.'}catch(e){m.className='msg';m.textContent=url}};
 $('frLeave').onclick=async()=>{const g=groups.find(x=>x.code===curGroup);if(!g||!confirm(`Leave “${g.name}”?`))return;await F.sb.rpc('leave_group',{p_code:curGroup});curGroup='';frHtml='';loadFr()};
 $('frForm').onsubmit=async e=>{e.preventDefault();const m=$('frFormMsg');m.className='msg';m.textContent='Creating…';

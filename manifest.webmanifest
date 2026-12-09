@@ -1,6 +1,6 @@
 {
-  "name": "FootballIQquiz",
-  "short_name": "FootballIQ",
+  "name": "The Daily Rondo",
+  "short_name": "Daily Rondo",
   "description": "Daily football games: guess the player, crossword, cryptic clue, career path and hard trivia.",
   "start_url": "/",
   "scope": "/",

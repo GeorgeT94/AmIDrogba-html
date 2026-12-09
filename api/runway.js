@@ -30,13 +30,13 @@ function runway(today) {
 async function sendAlert(rows, today) {
   const low = rows.filter(r => r.low);
   const lines = low.map(r => `• ${r.game}: ${r.daysLeft} day${r.daysLeft === 1 ? '' : 's'} left (last new puzzle ${r.lastPuzzle})`).join('\n');
-  const text = `These FootballIQquiz games are running out of new puzzles (checked ${today}):\n\n${lines}\n\nAfter the last date the games stop showing new puzzles (Am I … Drogba? repeats its last player; the others cycle back to the first). Add more days to the files in api/_lib.`;
+  const text = `These The Daily Rondo games are running out of new puzzles (checked ${today}):\n\n${lines}\n\nAfter the last date the games stop showing new puzzles (Am I … Drogba? repeats its last player; the others cycle back to the first). Add more days to the files in api/_lib.`;
   const { RESEND_API_KEY, ALERT_EMAIL, ALERT_FROM } = process.env;
   if (!RESEND_API_KEY || !ALERT_EMAIL) { console.warn('[runway] LOW but email not configured:\n' + text); return 'not-configured'; }
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + RESEND_API_KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: ALERT_FROM || 'FootballIQquiz <onboarding@resend.dev>', to: [ALERT_EMAIL], subject: `Puzzles running low: ${low.map(l => l.game).join(', ')}`, text }),
+    body: JSON.stringify({ from: ALERT_FROM || 'The Daily Rondo <onboarding@resend.dev>', to: [ALERT_EMAIL], subject: `Puzzles running low: ${low.map(l => l.game).join(', ')}`, text }),
   });
   if (!r.ok) { console.error('[runway] email failed', r.status, await r.text()); return 'failed'; }
   return 'sent';
