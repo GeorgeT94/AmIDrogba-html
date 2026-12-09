@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact Us — The Daily Rondo</title>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Daily Rondo">
+<script src="/fiq-early.js"></script>
+<meta name="description" content="Get in touch with The Daily Rondo: feedback, bug reports, puzzle ideas and questions about your account.">
+<link rel="canonical" href="https://thedailyrondo.com/contact.html">
+<meta name="theme-color" content="#b7e4a0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--mint:#b7e4a0;--chalk:#e9f5c9;--ink:#121212;--muted:#6b6b66;--display:'Fraunces',Georgia,serif;--ui:'Libre Franklin',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--ui);-webkit-font-smoothing:antialiased}
+main{max-width:560px;margin:0 auto;padding:24px 16px 56px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,8vw,48px);line-height:1;letter-spacing:-.02em;margin:0 0 10px;text-align:center}
+.lede{text-align:center;color:var(--muted);line-height:1.45;margin:0 0 22px}
+label{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+input,textarea{width:100%;border:1.5px solid var(--ink);border-radius:14px;padding:14px 16px;font:500 17px var(--ui);background:#fff;color:var(--ink);margin-bottom:16px}
+input{min-height:52px}textarea{min-height:160px;resize:vertical;line-height:1.4}
+input:focus-visible,textarea:focus-visible,.send:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.send{width:100%;min-height:56px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:700 18px var(--ui);cursor:pointer}
+.send[disabled]{opacity:.6;cursor:default}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.msg{min-height:22px;margin:12px 0 0;text-align:center;font-size:15px;color:var(--muted)}.msg.bad{color:#b3261e}
+.done{text-align:center;background:var(--chalk);border:1.5px solid var(--ink);border-radius:20px;padding:28px 20px}
+.done h2{font-family:var(--display);font-weight:800;font-size:28px;margin:0 0 8px}.done p{margin:0;color:var(--muted);line-height:1.45}
+.done a{display:inline-block;margin-top:18px;font-weight:700;color:var(--ink)}
+.small{font-size:13px;color:var(--muted);text-align:center;margin:16px 0 0;line-height:1.45}
+</style>
+</head>
+<body>
+<noscript><main><h1>Contact Us</h1><p>Please enable JavaScript to use the contact form.</p></main></noscript>
+<main id="app">
+<h1>Contact us</h1>
+<p class="lede">Feedback, a bug, a puzzle idea or an account question. We read everything.</p>
+<form id="f" novalidate>
+  <label for="name">Name <span style="font-weight:500;color:var(--muted)">(optional)</span></label>
+  <input id="name" name="name" autocomplete="name" maxlength="80">
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" required placeholder="you@example.com">
+  <label for="message">Message</label>
+  <textarea id="message" name="message" maxlength="4000" required></textarea>
+  <div class="hp" aria-hidden="true"><label>Website <input id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <button class="send" id="send" type="submit">Send message</button>
+  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+</form>
+<p class="small">We only use your email to reply to you.</p>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const from=document.referrer&&new URL(document.referrer,location.href).origin===location.origin?new URL(document.referrer).pathname:'';
+// Prefill the email once we know who is signed in.
+let tries=0;const t=setInterval(()=>{const u=window.FIQ&&window.FIQ.user;if(u&&u.email&&!$('email').value){$('email').value=u.email;clearInterval(t)}if(++tries>20)clearInterval(t)},250);
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();const msg=$('msg'),btn=$('send');msg.className='msg';
+  const body={name:$('name').value,email:$('email').value.trim(),message:$('message').value.trim(),website:$('website').value,page:from};
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email)){msg.className='msg bad';msg.textContent='Enter a valid email address so we can reply.';$('email').focus();return}
+  if(body.message.length<5){msg.className='msg bad';msg.textContent='Write a short message first.';$('message').focus();return}
+  btn.disabled=true;msg.textContent='Sending…';
+  try{
+    const headers={'Content-Type':'application/json'};if(window.FIQ&&window.FIQ.token)headers.Authorization='Bearer '+window.FIQ.token;
+    const r=await fetch('/api/contact',{method:'POST',headers,body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.error||'Couldn’t send your message. Please try again.');
+    $('app').innerHTML='<div class="done"><h2>Message sent</h2><p>Thanks for getting in touch. We’ll reply to the email you gave us.</p><a href="/">Back to the games</a></div>';
+  }catch(err){btn.disabled=false;msg.className='msg bad';msg.textContent=err.message||'Couldn’t send your message. Please try again.'}
+});
+})();
+</script>
+<script src="/nav.js"></script><script src="/auth.js"></script>
+</body>
+</html>

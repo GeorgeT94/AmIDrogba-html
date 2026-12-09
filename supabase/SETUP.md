@@ -37,3 +37,11 @@ Players can make a group on the stats page (Friends tab) and share an invite lin
 5. Supabase → Authentication → URL Configuration: make sure your site URL (e.g. `https://thedailyrondo.com`) is the Site URL and is listed under Redirect URLs.
 
 Also set the OAuth consent screen to *External* and publish it, otherwise only test users can sign in. Users who sign in with Google and later use the same email for a magic link end up on the same account.
+
+## Contact form
+
+The form lives at `/contact.html` and posts to `/api/contact`. Each message is saved to the `contact_messages` table (re-run `schema.sql` to create it) and emailed to you.
+
+- **Read messages:** Supabase → Table Editor → `contact_messages`. Tick the `handled` column as you reply. Visitors can add messages but can't read any, because the table has no read policy.
+- **Get them by email:** in Vercel → Settings → Environment Variables, set `RESEND_API_KEY` and `CONTACT_EMAIL` (your inbox; if unset it falls back to `ALERT_EMAIL`), and optionally `ALERT_FROM` (a sender on a domain verified in Resend). Reply straight from your inbox; the visitor's address is set as Reply-To.
+- Spam is limited by a hidden honeypot field and 5 messages per hour per visitor.

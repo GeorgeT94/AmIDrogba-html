@@ -6,5 +6,6 @@
 <url><loc>https://thedailyrondo.com/corner.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
 <url><loc>https://thedailyrondo.com/trail.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
 <url><loc>https://thedailyrondo.com/anorak.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+<url><loc>https://thedailyrondo.com/contact.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 <url><loc>https://thedailyrondo.com/stats.html</loc><changefreq>daily</changefreq><priority>0.5</priority></url>
 </urlset>

@@ -252,3 +252,23 @@ begin
 end $$;
 revoke all on function public.my_access() from public;
 grant execute on function public.my_access() to authenticated;
+
+
+-- ============================================================
+-- Contact form messages
+-- Anyone can submit a message; nobody can read them through the API.
+-- Read them in Supabase: Table Editor -> contact_messages (the dashboard bypasses row-level security).
+-- ============================================================
+create table if not exists public.contact_messages (
+  id         bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  name       text not null default '' check (char_length(name) <= 80),
+  email      text not null check (char_length(email) between 5 and 200),
+  message    text not null check (char_length(message) between 5 and 4000),
+  page       text not null default '' check (char_length(page) <= 200),
+  handled    boolean not null default false
+);
+alter table public.contact_messages enable row level security;
+drop policy if exists "anyone can send a message" on public.contact_messages;
+create policy "anyone can send a message" on public.contact_messages for insert to anon, authenticated with check (true);
+grant insert on public.contact_messages to anon, authenticated;
