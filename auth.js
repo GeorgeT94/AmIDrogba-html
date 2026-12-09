@@ -227,6 +227,18 @@
         renderAcct(); emit(); refreshLocks(); settleAuth(); if (user) needName();
       };
       FIQ.sb.auth.onAuthStateChange((ev, session) => { FIQ.token = session ? session.access_token : null; if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT' || ev === 'INITIAL_SESSION') { if (ev === 'SIGNED_IN' && modal.classList.contains('open')) closeModal(); setTimeout(() => onUser(session && session.user), 0); } });
+      // Sign-in links in our emails point at this site (?token_hash=…&type=email) instead of the Supabase address.
+      // Swap that one-time code for a session here, then tidy the URL.
+      try {
+        const q = new URLSearchParams(location.search), th = q.get('token_hash');
+        if (th) {
+          const type = q.get('type') || 'email';
+          const { error } = await FIQ.sb.auth.verifyOtp({ token_hash: th, type });
+          q.delete('token_hash'); q.delete('type');
+          history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+          if (error) setTimeout(() => { openModal(); $('fiqMT').textContent = 'That link has expired'; $('fiqMP').textContent = 'Sign-in links work once and expire quickly. Request a new one below.'; }, 300);
+        }
+      } catch (e) { /* fall through: the games keep working signed out */ }
       const { data } = await FIQ.sb.auth.getSession();
       FIQ.token = data.session ? data.session.access_token : null;
       if (!data.session) { FIQ.access = { status: 'anon' }; renderAcct(); emit(); refreshLocks(); settleAuth(); }

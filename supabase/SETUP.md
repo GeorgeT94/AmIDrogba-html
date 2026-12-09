@@ -45,3 +45,13 @@ The form lives at `/contact.html` and posts to `/api/contact`. Each message is s
 - **Read messages:** Supabase → Table Editor → `contact_messages`. Tick the `handled` column as you reply. Visitors can add messages but can't read any, because the table has no read policy.
 - **Get them by email:** in Vercel → Settings → Environment Variables, set `RESEND_API_KEY` and `CONTACT_EMAIL` (your inbox; if unset it falls back to `ALERT_EMAIL`), and optionally `ALERT_FROM` (a sender on a domain verified in Resend). Reply straight from your inbox; the visitor's address is set as Reply-To.
 - Spam is limited by a hidden honeypot field and 5 messages per hour per visitor.
+
+## Sign-in links that point at your own domain
+
+The emails link to `https://thedailyrondo.com/?token_hash=…` instead of a long supabase.co address, and the site completes the sign-in itself.
+
+1. Supabase → Authentication → Email Templates. Paste `email-magic-link.html` into **both** the *Magic Link* and the *Confirm signup* templates (new users get the second one).
+2. Make sure Authentication → URL Configuration → *Site URL* is `https://thedailyrondo.com` (no trailing slash).
+3. Request a fresh link to test; old emails keep their old links.
+
+Google sign-in still passes through supabase.co for a moment, and Google's consent screen shows that address. Only Supabase's paid *Custom Domain* add-on (e.g. `auth.thedailyrondo.com`) changes that.

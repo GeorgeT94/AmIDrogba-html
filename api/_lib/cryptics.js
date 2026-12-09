@@ -11,9 +11,10 @@ const CLUES = [
   { date: '2026-12-10', no: 3, clue: "Spurs striker, we hear, has a walking stick", answer: 'KANE',
     hints: ["“We hear” signals a homophone: the answer sounds like another word.","The other word is a walking stick.","The definition is “Spurs striker”."],
     explain: "KANE sounds like CANE (a walking stick). “Spurs striker” is the definition." },
-  { date: '2026-12-11', no: 4, clue: "Gunners reworked learns a", answer: 'ARSENAL',
-    hints: ["It is an anagram: “reworked” tells you to shuffle some letters.","The letters to shuffle are LEARNS A. The definition is “Gunners”.","The club plays at the Emirates."],
-    explain: "An anagram of LEARNS A (“reworked”) gives ARSENAL. “Gunners” is the definition." },
+  { date: '2026-12-11', no: 4, clue: "Goalkeeper is where Woods often found himself", answer: 'WOODS',
+    hints: ["Think golf rather than football for a moment.","Tiger.","The answer is the surname of a famous golfer."],
+    explain: "A pun on the golfer Tiger Woods, who often found himself in the woods. WOODS is the answer.",
+    by: 'Max Bougeard' },
   { date: '2026-12-12', no: 5, clue: "Arsenal great: bird followed by railway", answer: 'HENRY',
     hints: ["It is a charade: two small pieces joined together.","A farmyard bird, then the usual abbreviation for railway.","The definition is “Arsenal great”; his first name is Thierry."],
     explain: "HEN (bird) + RY (railway) = HENRY. “Arsenal great” is the definition." },
@@ -34,7 +35,7 @@ function clueFor(day) {
   return CLUES[((n % CLUES.length) + CLUES.length) % CLUES.length];
 }
 const issue = (day, c) => (c.date === day ? c.no : Math.max(1, dayNumber(day) + 1));
-const publicView = day => { const c = clueFor(day); return { day, no: issue(day, c), title: c.title, clue: c.clue, len: c.answer.length, enumeration: `(${c.answer.length})`, hints: c.hints.length }; };
+const publicView = day => { const c = clueFor(day); return { day, no: issue(day, c), title: c.title, by: c.by || '', clue: c.clue, len: c.answer.length, enumeration: `(${c.answer.length})`, hints: c.hints.length }; };
 const guess = (day, text) => { const c = clueFor(day); const ok = String(text || '').toUpperCase().replace(/[^A-Z]/g, '') === c.answer; return ok ? { correct: true, answer: c.answer, explain: c.explain } : { correct: false }; };
 const hint = (day, n) => { const c = clueFor(day); return n >= 1 && n <= c.hints.length ? { hint: c.hints[n - 1] } : null; };
 const reveal = day => { const c = clueFor(day); return { answer: c.answer, explain: c.explain }; };
@@ -46,6 +47,6 @@ function listDays(today) {
   return out;
 }
 
-const TITLES = {"2026-12-08": "Kick-off Teaser", "2026-12-09": "Half-time Head Scratcher", "2026-12-10": "Dugout Debate", "2026-12-11": "Tunnel Vision", "2026-12-12": "Stoppage Time", "2026-12-13": "Penalty Spot Puzzle", "2026-12-14": "Golden Boot Brain Bender"};
+const TITLES = {"2026-12-08": "Kick-off Teaser", "2026-12-09": "Half-time Head Scratcher", "2026-12-10": "Dugout Debate", "2026-12-11": "For the Trees", "2026-12-12": "Stoppage Time", "2026-12-13": "Penalty Spot Puzzle", "2026-12-14": "Golden Boot Brain Bender"};
 CLUES.forEach(p => { p.title = TITLES[p.date]; });
 module.exports = { listDays, CLUES, clueFor, publicView, guess, hint, reveal };

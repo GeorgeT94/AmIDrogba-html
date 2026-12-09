@@ -79,6 +79,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,8vw,38px);lin
 .archive .ttl{display:block;font-weight:800}.archive .dt{display:block;font-size:13px;color:var(--muted);margin-top:1px}
 .fun{font-family:var(--display);font-style:italic;font-weight:700;margin:2px 0 0;font-size:20px}
 .intro .pill{flex-wrap:wrap;row-gap:4px;padding-top:8px;padding-bottom:8px}.intro .pill>span{white-space:nowrap}.intro .tag{white-space:nowrap}
+.byline{margin:14px 0 0;font-size:12.5px;color:#6b6b66;text-align:center}
 </style>
 <style>.lblink{margin-top:14px;font:700 15px "Libre Franklin",system-ui,sans-serif;color:#121212;text-decoration:underline;text-underline-offset:3px;text-align:center}.lblink[hidden]{display:none!important}.lblink:focus-visible{outline:3px solid #121212;outline-offset:3px;border-radius:4px}</style></head>
 <body><noscript><main style="max-width:640px;margin:24px auto;padding:0 16px;font-family:sans-serif"><h1>Cryptic Corner — The Daily Rondo</h1><p>Cryptic Corner: one football cryptic crossword clue every day. Solve the wordplay, use hints, and share your result. Free daily football puzzle.</p><p>JavaScript is needed to play. The Daily Rondo has a new set of free football games every day:</p><ul><li><a href="/">Am I … Drogba?</a> — Daily football guessing game: ask questions to narrow down the mystery footballer, then go for goal.</li><li><a href="crossbar.html">Crossbar Challenge</a> — Free daily football mini crossword with a new 5x5 puzzle every day.</li><li><a href="corner.html">Cryptic Corner</a> — One football cryptic clue every day.</li><li><a href="trail.html">Football Heritage</a> — Guess the footballer from their career path, club by club. New player every day.</li><li><a href="anorak.html">Are You an Anorak?</a> — Three hard football trivia questions every day.</li></ul></main></noscript>
@@ -103,6 +104,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,8vw,38px);lin
 </svg></div>
     <button class="pill solid" id="beginBtn" type="button" disabled><span id="beginLabel">Loading…</span><b class="tag" id="beginTag"></b></button>
     <button class="pill" id="introArch" type="button">Play the archive</button><a class="lblink" id="lbLink" href="/stats.html?game=corner" hidden>View leaderboard</a>
+    <p class="byline" id="byline" hidden></p>
   </section>
   <div id="game" hidden>
   <div class="clue"><p id="clue"></p><span class="len" id="len"></span></div>
@@ -183,7 +185,7 @@ function showIntro(state,after){
   if(DAY){startGame();return}
   document.body.classList.add('intro-mode');$('intro').hidden=false;
   
-  const b=$('beginBtn');b.disabled=false;$('beginLabel').textContent=state==='done'?'See result':state==='prog'?'Continue today’s puzzle':'Play today’s game';$('beginTag').textContent=state==='new'?(P.title||''):'';$('intro').appendChild($('archive'));
+  const b=$('beginBtn');b.disabled=false;$('beginLabel').textContent=state==='done'?'See result':state==='prog'?'Continue today’s puzzle':'Play today’s game';$('beginTag').textContent=state==='new'?(P.title||''):'';$('intro').appendChild($('archive'));{const by=$('byline');by.textContent=P.by?'Written by '+P.by:'';by.hidden=!P.by}
   b.onclick=()=>startGame(state==='done'?after:null)}
 $('introArch').onclick=()=>{const a=$('archive');a.hidden=!a.hidden;if(!a.hidden){buildArchive();a.scrollIntoView({behavior:'smooth',block:'nearest'})}};
 if(DAY)startGame();else{document.body.classList.add('intro-mode');$('intro').hidden=false}
