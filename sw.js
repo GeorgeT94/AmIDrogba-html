@@ -3,7 +3,7 @@
 // - Today's puzzles (public GET /api/... without a day): cached so they can be opened offline.
 //   Answers are still checked on the server, so checking/hints need a connection.
 // - Never cached: anything with ?day= (archive, may be paywalled), POSTs, /api/runway, /api/config for other origins.
-const VERSION = 'fiq-v3';
+const VERSION = 'fiq-v4';
 const SHELL = ['/', '/drogba.html', '/crossbar.html', '/corner.html', '/trail.html', '/anorak.html', '/stats.html',
   '/nav.js', '/auth.js', '/fiq-early.js', '/favicon.svg', '/manifest.webmanifest', '/icon-192.png'];
 const TODAY = ['/api/puzzle', '/api/crossword', '/api/cryptic', '/api/trail', '/api/anorak', '/api/trail?names=1'];
@@ -19,6 +19,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('message', e => { if (e.data === 'refresh') e.waitUntil(warm()); });
 
 const cacheable = url => {
+  if (url.pathname.startsWith('/_vercel/')) return false;
   if (url.origin === location.origin) {
     if (/^\/api\//.test(url.pathname)) return /^\/api\/(puzzle|crossword|cryptic|trail|anorak)$/.test(url.pathname) && !url.searchParams.has('day') && !url.searchParams.has('list');
     return true;
