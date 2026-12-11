@@ -40,6 +40,10 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,9vw,60px);lin
 .note{text-align:center;color:var(--muted);font-size:14px;margin:26px 0 0}
 @media(max-width:520px){.go{display:none}}
 @media(min-width:900px){.grid{grid-template-columns:1fr 1fr}.card:first-child{grid-column:1/-1}}
+/* today's progress: a finished game's picture becomes a green tick, or a gold trophy for full marks */
+.card{position:relative}
+.card.done .ico{background:#fbeab8}
+.card.perfect .go{background:var(--gold,#f6c667);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 <script>window.va=window.va||function(){(window.va.q=window.va.q||[]).push(arguments)};</script>
@@ -53,5 +57,50 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,9vw,60px);lin
 <p class="note"><a href="/stats.html" style="color:inherit;font-weight:700">Leaderboards &amp; streaks</a> &nbsp;&middot;&nbsp; <a href="/contact.html" style="color:inherit;font-weight:700">Contact us</a></p>
 </main>
 <script src="/nav.js"></script><script src="/auth.js"></script>
+<script>
+// Marks today's finished games: the card's picture becomes a green tick, or a gold trophy for full marks (no hints, no wrong answers).
+(() => {
+  const KEYS = { '/drogba.html': 'Result', '/crossbar.html': 'CW', '/corner.html': 'Cryptic', '/trail.html': 'Trail', '/anorak.html': 'Anorak' };
+  const J = s => { try { return JSON.parse(s); } catch (e) { return null; } };
+  const cnt = v => Array.isArray(v) ? v.length : (+v || 0);
+  const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+  const TICK = '<svg viewBox="0 0 140 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><circle cx="70" cy="50" r="33" fill="#1f4d33" stroke="#121212" stroke-width="3"/><path d="M52 51l12 12 24-26" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const TROPHY = '<svg viewBox="0 0 140 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><g stroke="#121212" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M44 42c9 4 14 10 15 18 1 8-2 14-8 20h38c-6-6-9-12-8-20 1-8 6-14 15-18-6-7-15-9-26-9s-20 2-26 9z" fill="#f6c667"/><circle cx="70" cy="21" r="17" fill="#f6c667"/><path d="M53 21h34M70 4c-8 6-8 28 0 34M70 4c8 6 8 28 0 34" fill="none" stroke-width="2.2"/><rect x="49" y="80" width="42" height="8" rx="2" fill="#1f4d33"/><rect x="42" y="88" width="56" height="8" rx="2" fill="#f6c667"/></g></svg>';
+  // -> null (not finished), 'done', or 'perfect'
+  function status(kind, day) {
+    const raw = get('amiDrogba' + kind + ':' + day), played = kind === 'Result' && get('amiDrogbaPlayed:' + day) === '1';
+    if (raw == null) return played ? 'done' : null;
+    const d = J(raw); if (!d) return played ? 'done' : null;
+    if (kind === 'Result') { const pts = Math.max(20, Math.min(100, Math.round((+d.score || 100) - 30))); return d.won && pts >= 100 ? 'perfect' : 'done'; }
+    if (kind === 'Anorak') return !Array.isArray(d.res) || d.res.length < 3 ? null : (d.res.filter(r => r && r.correct).length === 3 ? 'perfect' : 'done');
+    if (!d.done) return null;
+    if (kind === 'CW') return !d.wasRevealed && !cnt(d.checks) ? 'perfect' : 'done';
+    if (kind === 'Cryptic') return !d.revealed && !cnt(d.hints) && cnt(d.tries) <= 1 ? 'perfect' : 'done';
+    if (kind === 'Trail') return d.result === 'solved' && !cnt(d.hints) && !cnt(d.wrong) ? 'perfect' : 'done';
+    return 'done';
+  }
+  function paint() {
+    const day = today();
+    document.querySelectorAll('a.card').forEach(a => {
+      const kind = KEYS[a.getAttribute('href')]; if (!kind) return;
+      const st = status(kind, day), ico = a.querySelector('.ico'), go = a.querySelector('.go');
+      if (!ico) return;
+      if (ico.dataset.art === undefined) ico.dataset.art = ico.innerHTML;
+      if (go && go.dataset.play === undefined) go.dataset.play = go.textContent;
+      a.classList.toggle('perfect', st === 'perfect'); a.classList.toggle('done', !!st);
+      ico.innerHTML = st === 'perfect' ? TROPHY : st ? TICK : ico.dataset.art;
+      if (go) go.textContent = st === 'perfect' ? 'Full marks' : st ? 'Done' : go.dataset.play;
+      a.setAttribute('aria-label', st ? (a.querySelector('b') ? a.querySelector('b').textContent : '') + (st === 'perfect' ? ', full marks today' : ', finished today') : '');
+      if (!st) a.removeAttribute('aria-label');
+    });
+  }
+  paint();
+  window.addEventListener('pageshow', paint); window.addEventListener('storage', paint);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) paint(); });
+  let hooked = false; const hook = () => { if (!hooked && window.FIQ && FIQ.listeners) { hooked = true; FIQ.listeners.push(paint); } };
+  hook(); window.addEventListener('load', () => { hook(); paint(); });
+})();
+</script>
 </body>
 </html>
