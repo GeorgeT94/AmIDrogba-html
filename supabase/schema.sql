@@ -272,3 +272,57 @@ alter table public.contact_messages enable row level security;
 drop policy if exists "anyone can send a message" on public.contact_messages;
 create policy "anyone can send a message" on public.contact_messages for insert to anon, authenticated with check (true);
 grant insert on public.contact_messages to anon, authenticated;
+
+
+-- ============================================================
+-- Activity log: counts visitors and players, signed in or not.
+-- Written by /api/ping. Visitors can only add rows; you read them in the Supabase dashboard
+-- (Table Editor, or SQL Editor: select * from activity_daily;). No IP address is stored.
+-- ============================================================
+create table if not exists public.activity (
+  id         bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  visitor    text not null check (visitor ~ '^[A-Za-z0-9]{8,40}$'),            -- random id kept in the browser
+  user_id    uuid default auth.uid(),                                           -- set only when the player is signed in
+  game       text not null check (game in ('home','drogba','crossbar','corner','trail','anorak','stats','contact')),
+  event      text not null check (event in ('view','start','finish')),
+  puzzle_day date,
+  won        boolean
+);
+create index if not exists activity_created_idx on public.activity (created_at);
+alter table public.activity enable row level security;
+drop policy if exists "anyone can log activity" on public.activity;
+create policy "anyone can log activity" on public.activity for insert to anon, authenticated with check (user_id is null or user_id = auth.uid());
+grant insert on public.activity to anon, authenticated;
+
+-- One row per UK day: people who visited, and people who actually played, split signed in / not signed in.
+create or replace view public.activity_daily as
+with p as (
+  select (created_at at time zone 'Europe/London')::date as day, visitor,
+         bool_or(user_id is not null) as signed_in,
+         bool_or(event in ('start','finish')) as played
+  from public.activity group by 1, 2)
+select day,
+       count(*)                                          as visitors,
+       count(*) filter (where played)                    as players,
+       count(*) filter (where not signed_in)             as anonymous_visitors,
+       count(*) filter (where signed_in)                 as signed_in_visitors,
+       count(*) filter (where played and not signed_in)  as anonymous_players,
+       count(*) filter (where played and signed_in)      as signed_in_players
+from p group by day order by day desc;
+
+-- One row per UK day and game: who started, who finished, who won.
+create or replace view public.activity_by_game as
+with p as (
+  select (created_at at time zone 'Europe/London')::date as day, game, visitor,
+         bool_or(user_id is not null) as signed_in,
+         bool_or(event = 'start') as started, bool_or(event = 'finish') as finished, bool_or(won is true) as won
+  from public.activity where game in ('drogba','crossbar','corner','trail','anorak') group by 1, 2, 3)
+select day, game,
+       count(*) filter (where started or finished)                       as players,
+       count(*) filter (where (started or finished) and not signed_in)   as anonymous_players,
+       count(*) filter (where finished)                                  as finished,
+       count(*) filter (where won)                                       as won
+from p group by day, game order by day desc, game;
+
+revoke all on public.activity_daily, public.activity_by_game from anon, authenticated;

@@ -55,3 +55,15 @@ The emails link to `https://thedailyrondo.com/?token_hash=…` instead of a long
 3. Request a fresh link to test; old emails keep their old links.
 
 Google sign-in still passes through supabase.co for a moment, and Google's consent screen shows that address. Only Supabase's paid *Custom Domain* add-on (e.g. `auth.thedailyrondo.com`) changes that.
+
+## Activity log (visitors and players)
+
+`track.js` records three things per browser per day, signed in or not: **view** (opened a page), **start** (first move in a puzzle) and **finish** (completed it, with won/lost). It sends them to `/api/ping`, which saves them to the `activity` table. Each browser gets a random id, there are no cookies, and no IP address is stored. A signed-in player's account id is attached automatically.
+
+1. Re-run `supabase/schema.sql` (it creates `activity` and two views).
+2. Read it in Supabase → SQL Editor:
+   - `select * from activity_daily;` gives visitors, players, and the anonymous / signed-in split for each day.
+   - `select * from activity_by_game;` gives players, finishers and winners per game per day.
+3. The public can add rows but can't read any, and the views are hidden from the site's own keys.
+
+One browser counts as one person, so someone playing on both a phone and a laptop counts twice, and clearing site data starts a new count. Vercel Web Analytics (Vercel → Analytics) still gives page views and countries.
