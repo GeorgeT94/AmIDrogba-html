@@ -23,6 +23,8 @@
   .fiq-burger:focus-visible,.fiq-close:focus-visible,.fiq-tab:focus-visible{outline:3px solid #121212;outline-offset:2px}
   .fiq-brand{font-family:'Fraunces',Georgia,'Times New Roman',serif;font-weight:800;font-size:21px;letter-spacing:-.01em;color:#121212;text-decoration:none;line-height:1}
   .fiq-brand{display:inline-flex;align-items:center;gap:8px}.fiq-brand .fiq-mark{flex:none;display:block}
+  .fiq-brand{white-space:nowrap;flex:none}.fiq-brand span{white-space:nowrap}
+  @media(max-width:520px){.fiq-here{display:none}}
   .fiq-brand em{font-style:normal;background:#b7e4a0;padding:1px 7px;border-radius:6px;margin:0 1px}
   .fiq-here{margin-left:auto;font-size:12px;font-weight:700;color:#4a4a45;max-width:38%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .fiq-scrim{position:fixed;inset:0;z-index:58;background:rgba(18,18,18,.5);opacity:0;pointer-events:none;transition:opacity .2s}
