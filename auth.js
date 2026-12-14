@@ -108,6 +108,7 @@
   .fiq-acct{display:flex;flex-direction:column;gap:8px;padding:12px;border:1.5px solid #121212;border-radius:14px;background:#e9f5c9;font-family:'Libre Franklin',system-ui,sans-serif}
   .fiq-acct b{font-size:14px;font-weight:800;line-height:1.2;word-break:break-word}.fiq-acct small{font-size:12px;color:#4a4a45;line-height:1.35}
   .fiq-acct .row{display:flex;gap:8px;flex-wrap:wrap}
+  .fiq-alb{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border:1.5px solid #121212;border-radius:14px;background:#fff;color:#121212;text-decoration:none;font-family:'Libre Franklin',system-ui,sans-serif;font-weight:800;font-size:14px}.fiq-alb:hover{background:#f4f4f1}.fiq-alb small{display:block;font-weight:600;font-size:12px;color:#4a4a45}.fiq-alb .e{font-size:22px}.fiq-alb:focus-visible{outline:3px solid #121212;outline-offset:2px}
   .fiq-btn{font:700 14px 'Libre Franklin',system-ui,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #121212;background:#fff;color:#121212;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
   .fiq-btn.solid{background:#121212;color:#fff}
   .fiq-btn:focus-visible,.fiq-in:focus-visible{outline:3px solid #121212;outline-offset:2px}
@@ -208,8 +209,18 @@
   }
   function mountAcct() {
     const foot = document.querySelector('#fiqSide .fiq-foot'); if (!foot || acct) return;
-    acct = document.createElement('div'); acct.className = 'fiq-acct'; foot.parentNode.insertBefore(acct, foot); renderAcct();
+    acct = document.createElement('div'); acct.className = 'fiq-acct'; foot.parentNode.insertBefore(acct, document.querySelector('#fiqSide .fiq-alb') || foot); renderAcct();
+
   }
+  // the sticker album link sits under the player info and does not depend on accounts being switched on
+  function mountAlb() {
+    const foot = document.querySelector('#fiqSide .fiq-foot'); if (!foot || document.querySelector('#fiqSide .fiq-alb')) return;
+    const alb = document.createElement('a'); alb.className = 'fiq-alb'; alb.href = '/album.html'; alb.innerHTML = '<span class="e" aria-hidden="true">🎴</span><span>Sticker album<small></small></span>';
+    foot.parentNode.insertBefore(alb, foot);
+    const upd = () => { try { alb.querySelector('small').textContent = FIQ.stickers.count() + ' of ' + FIQ.stickers.catalog.length + ' collected'; } catch (e) {} };
+    setTimeout(upd, 0); window.addEventListener('pageshow', upd); window.addEventListener('storage', upd);
+  }
+  mountAlb();
   FIQ.openSignIn = openModal;
 
   // ---- start ----

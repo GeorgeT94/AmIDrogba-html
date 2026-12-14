@@ -21,6 +21,7 @@
     return { s: 'done' };
   }
 
+  const FROM = '2026-12-14';   // stickers are earned from this day onwards; earlier saved games don't count
   const dayNum = d => Math.round(Date.parse(d + 'T00:00:00Z') / 86400000);
   const md = d => d.slice(5);
   // Each sticker: id, name, icon, tier (bronze|silver|gold|special), group, hint (how to earn it), test(stats) on the running totals
@@ -64,7 +65,7 @@
   // Walk the saved days in order, keeping running totals, and note the first day each sticker's test passes.
   function compute() {
     const byDay = {};
-    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i), m = KEY_RE.exec(k); if (!m) continue; const j = judge(m[1], localStorage.getItem(k)); if (j) (byDay[m[2]] = byDay[m[2]] || []).push({ kind: m[1], ...j }); } } catch (e) {}
+    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i), m = KEY_RE.exec(k); if (!m || m[2] < FROM) continue; const j = judge(m[1], localStorage.getItem(k)); if (j) (byDay[m[2]] = byDay[m[2]] || []).push({ kind: m[1], ...j }); } } catch (e) {}
     const days = Object.keys(byDay).sort();
     const t = { total: 0, kinds: {}, perf: {}, perfTotal: 0, best: 0, fullHouse: 0, fast: 0, first: 0, weekend: 0, comeback: 0, days: [] };
     GAMES.forEach(k => { t.kinds[k] = 0; t.perf[k] = 0; });
