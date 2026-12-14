@@ -5,8 +5,8 @@
 // Tables: profiles, saves, results (see supabase/schema.sql).
 (() => {
   const SB_SRC = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
-  const GAME = { Result: 'drogba', CW: 'crossbar', Cryptic: 'corner', Trail: 'trail', Anorak: 'anorak' };
-  const GAME_NAMES = { drogba: 'Am I … Drogba?', crossbar: 'Crossbar Challenge', corner: 'Cryptic Corner', trail: 'Football Heritage', anorak: 'Are You an Anorak?' };
+  const GAME = { Result: 'drogba', CW: 'crossbar', Cryptic: 'corner', Trail: 'trail', Anorak: 'anorak', Higher: 'higher' };
+  const GAME_NAMES = { drogba: 'Am I … Drogba?', crossbar: 'Crossbar Challenge', corner: 'Cryptic Corner', trail: 'Football Heritage', anorak: 'Are You an Anorak?', higher: 'Higher or Lower' };
   const AUTO_NAME = /^fan[0-9a-f]{6}$/;   // placeholder given by the database trigger until the player chooses
   const KEY_RE = /^amiDrogba([A-Za-z]+):(\d{4}-\d{2}-\d{2})$/;
   const J = s => { try { return JSON.parse(s); } catch (e) { return null; } };
@@ -26,6 +26,7 @@
     if (kind === 'Progress') return false;
     const d = J(val); if (!d) return false;
     if (kind === 'Anorak') return Array.isArray(d.res) && d.res.length >= 3;
+    if (kind === 'Higher') return Array.isArray(d.res) && d.res.length >= 5;
     return !!d.done;
   }
   function toResult(kind, val) {
@@ -36,6 +37,7 @@
     if (kind === 'Cryptic') { const won = !d.revealed; return { game, won, points: won ? clamp(100 - 10 * cnt(d.hints) - 5 * Math.max(0, cnt(d.tries) - 1), 40, 100) : 0, detail: { hints: cnt(d.hints), tries: cnt(d.tries) } }; }
     if (kind === 'Trail') { const won = d.result === 'solved'; return { game, won, points: won ? clamp(100 - 10 * cnt(d.hints) - 10 * cnt(d.wrong), 30, 100) : 0, detail: { hints: cnt(d.hints), wrong: cnt(d.wrong) } }; }
     if (kind === 'Anorak') { const c = d.res.filter(r => r && r.correct).length; return { game, won: c >= 2, points: Math.round(c * 100 / 3), detail: { correct: c } }; }
+    if (kind === 'Higher') { const c = d.res.filter(r => r && r.correct).length; return { game, won: c >= 3, points: c * 20, detail: { correct: c } }; }
     return null;
   }
 

@@ -8,6 +8,7 @@ const { PUZZLES: CW } = require('./_lib/crosswords');
 const { CLUES } = require('./_lib/cryptics');
 const { TRAILS } = require('./_lib/trails');
 const { DAYS } = require('./_lib/anoraks');
+const { DAYS: HIGHER_DAYS } = require('./_lib/highers');
 
 const MIN_DAYS = 3;   // alert when fewer than this many days of new puzzles remain after today
 const GAMES = [
@@ -16,6 +17,7 @@ const GAMES = [
   { game: 'Cryptic Corner', list: CLUES },
   { game: 'Football Heritage', list: TRAILS },
   { game: 'Are You an Anorak?', list: DAYS },
+  { game: 'Higher or Lower', list: HIGHER_DAYS },
 ];
 const dayMs = d => Date.parse(d + 'T00:00:00Z');
 

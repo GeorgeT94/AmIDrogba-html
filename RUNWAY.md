@@ -16,4 +16,4 @@ Check it any time: `https://<your-domain>/api/runway`
 Redeploy afterwards. Until the email variables are set, a low-runway warning is written to the function logs instead.
 
 ## Adding puzzles
-Add days to the lists in `api/_lib` (`puzzles.js`, `crosswords.js`, `cryptics.js`, `trails.js`, `anoraks.js`), keeping dates in order.
+Add days to the lists in `api/_lib` (`puzzles.js`, `crosswords.js`, `cryptics.js`, `trails.js`, `anoraks.js`, `highers.js`), keeping dates in order.

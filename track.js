@@ -5,8 +5,8 @@
 (() => {
   if (navigator.webdriver || /bot|crawl|spider|headless/i.test(navigator.userAgent)) return;
   const KEY_RE = /^amiDrogba([A-Za-z]+):(\d{4}-\d{2}-\d{2})$/;
-  const GAME = { Result: 'drogba', Progress: 'drogba', Played: 'drogba', CW: 'crossbar', Cryptic: 'corner', Trail: 'trail', Anorak: 'anorak' };
-  const PAGE = { '': 'home', index: 'home', drogba: 'drogba', crossbar: 'crossbar', corner: 'corner', trail: 'trail', anorak: 'anorak', stats: 'stats', contact: 'contact' };
+  const GAME = { Result: 'drogba', Progress: 'drogba', Played: 'drogba', CW: 'crossbar', Cryptic: 'corner', Trail: 'trail', Anorak: 'anorak', Higher: 'higher' };
+  const PAGE = { '': 'home', index: 'home', drogba: 'drogba', crossbar: 'crossbar', corner: 'corner', trail: 'trail', anorak: 'anorak', higher: 'higher', stats: 'stats', contact: 'contact' };
   const J = s => { try { return JSON.parse(s); } catch (e) { return null; } };
   const rawSet = Storage.prototype.setItem;
   const ss = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: k => { try { sessionStorage.setItem(k, '1'); } catch (e) {} } };
@@ -37,6 +37,7 @@
     if (kind === 'Played' || kind === 'Result') { const d = J(val); return { done: true, won: kind === 'Result' ? !!(d && d.won) : null }; }
     const d = J(val); if (!d) return { done: false };
     if (kind === 'Progress') return { done: false };
+    if (kind === 'Higher') { const ok = Array.isArray(d.res) && d.res.length >= 5; return { done: ok, won: ok ? d.res.filter(r => r && r.correct).length >= 3 : null }; }
     if (kind === 'Anorak') { const ok = Array.isArray(d.res) && d.res.length >= 3; return { done: ok, won: ok ? d.res.filter(r => r && r.correct).length >= 2 : null }; }
     if (!d.done) return { done: false };
     if (kind === 'CW') return { done: true, won: !d.wasRevealed };

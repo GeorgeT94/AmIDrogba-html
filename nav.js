@@ -7,7 +7,8 @@
     { href: '/crossbar.html', name: 'Crossbar Challenge', tag: 'Mini crossword', on: p => p.startsWith('/crossbar') },
     { href: '/corner.html', name: 'Cryptic Corner', tag: 'Cryptic clue', on: p => p.startsWith('/corner') },
     { href: '/trail.html', name: 'Football Heritage', tag: 'Career path', on: p => p.startsWith('/trail') },
-    { href: '/anorak.html', name: 'Are You an Anorak?', tag: 'Hard trivia', on: p => p.startsWith('/anorak') }
+    { href: '/anorak.html', name: 'Are You an Anorak?', tag: 'Hard trivia', on: p => p.startsWith('/anorak') },
+    { href: '/higher.html', name: 'Higher or Lower', tag: 'Football stats', on: p => p.startsWith('/higher') }
   ];
   if (!document.querySelector('link[href*="Fraunces"]') && !document.getElementById('fiqFonts')) {
     const l = document.createElement('link'); l.id = 'fiqFonts'; l.rel = 'stylesheet';

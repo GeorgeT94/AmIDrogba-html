@@ -21,7 +21,7 @@ create table if not exists public.saves (
 -- One row per player, game and day once the game is finished (feeds streaks, stats, leaderboards).
 create table if not exists public.results (
   user_id    uuid not null references auth.users(id) on delete cascade,
-  game       text not null check (game in ('drogba','crossbar','corner','trail','anorak')),
+  game       text not null check (game in ('drogba','crossbar','corner','trail','anorak','higher')),
   day        date not null,
   won        boolean not null,
   points     integer not null check (points between 0 and 100),
@@ -284,7 +284,7 @@ create table if not exists public.activity (
   created_at timestamptz not null default now(),
   visitor    text not null check (visitor ~ '^[A-Za-z0-9]{8,40}$'),            -- random id kept in the browser
   user_id    uuid default auth.uid(),                                           -- set only when the player is signed in
-  game       text not null check (game in ('home','drogba','crossbar','corner','trail','anorak','stats','contact')),
+  game       text not null check (game in ('home','drogba','crossbar','corner','trail','anorak','higher','stats','contact')),
   event      text not null check (event in ('view','start','finish')),
   puzzle_day date,
   won        boolean
@@ -317,7 +317,7 @@ with p as (
   select (created_at at time zone 'Europe/London')::date as day, game, visitor,
          bool_or(user_id is not null) as signed_in,
          bool_or(event = 'start') as started, bool_or(event = 'finish') as finished, bool_or(won is true) as won
-  from public.activity where game in ('drogba','crossbar','corner','trail','anorak') group by 1, 2, 3)
+  from public.activity where game in ('drogba','crossbar','corner','trail','anorak','higher') group by 1, 2, 3)
 select day, game,
        count(*) filter (where started or finished)                       as players,
        count(*) filter (where (started or finished) and not signed_in)   as anonymous_players,
@@ -326,3 +326,9 @@ select day, game,
 from p group by day, game order by day desc, game;
 
 revoke all on public.activity_daily, public.activity_by_game from anon, authenticated;
+
+-- Adding Higher or Lower to a database created before it existed: widen the game checks (safe to re-run).
+alter table public.results  drop constraint if exists results_game_check;
+alter table public.results  add  constraint results_game_check  check (game in ('drogba','crossbar','corner','trail','anorak','higher'));
+alter table public.activity drop constraint if exists activity_game_check;
+alter table public.activity add  constraint activity_game_check check (game in ('home','drogba','crossbar','corner','trail','anorak','higher','stats','contact'));
