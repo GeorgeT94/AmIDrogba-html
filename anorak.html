@@ -111,7 +111,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,8vw,38px);lin
 <script src="/track.js"></script>
 </head>
 <body><noscript><main style="max-width:640px;margin:24px auto;padding:0 16px;font-family:sans-serif"><h1>Are You an Anorak? — The Daily Rondo</h1><p>Are You an Anorak? Three hard football trivia questions every day. Test your football knowledge, get your score and share it. Free daily football quiz.</p><p>JavaScript is needed to play. The Daily Rondo has a new set of free football games every day:</p><ul><li><a href="/">Am I … Drogba?</a> — Daily football guessing game: ask questions to narrow down the mystery footballer, then go for goal.</li><li><a href="crossbar.html">Crossbar Challenge</a> — Free daily football mini crossword with a new 5x5 puzzle every day.</li><li><a href="corner.html">Cryptic Corner</a> — One football cryptic clue every day.</li><li><a href="trail.html">Football Heritage</a> — Guess the footballer from their career path, club by club. New player every day.</li><li><a href="anorak.html">Are You an Anorak?</a> — Three hard football trivia questions every day.</li><li><a href="higher.html">Highs and Lows</a> — Five football stats every day: is the next number higher or lower?</li></ul></main></noscript>
-<script src="/nav.js"></script><script src="/archive-ui.js"></script><script src="/auth.js"></script>
+<script src="/nav.js"></script><script src="/archive-ui.js"></script><script src="/auth.js"></script><script src="/result-ui.js"></script>
 <main>
   <div class="titlerow"><div><h1>Are You an Anorak?</h1><p class="sub" id="sub">Loading today’s questions…</p></div><button class="arch-btn" id="archBtn" type="button" aria-expanded="false">Archive</button></div>
   <div class="chip" id="dayChip" hidden><span></span><a href="/anorak.html">Back to today</a></div>
@@ -210,11 +210,12 @@ $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(resultTex
 
 // ---- start screen: Play / Continue / See result, plus the archive ----
 function startGame(){$('intro').before($('archive'));document.body.classList.remove('intro-mode');$('intro').hidden=true;$('game').hidden=false}
+const openResult=review=>FIQ.showResult({game:'anorak',name:'Are You an Anorak?',text:resultText(),onReview:review});
 function showIntro(state){
   if(DAY){startGame();return}
   document.body.classList.add('intro-mode');$('intro').hidden=false;
   const b=$('beginBtn');b.disabled=false;$('beginLabel').textContent=state==='done'?'See result':state==='prog'?'Continue today’s quiz':'Play today’s game';$('beginTag').textContent=state==='new'?(P.title||''):'';$('intro').appendChild($('archive'));
-  b.onclick=()=>startGame()}
+  b.onclick=()=>state==='done'?openResult(()=>startGame()):startGame()}
 $('introArch').onclick=()=>{const a=$('archive');a.hidden=!a.hidden;if(!a.hidden){buildArchive();a.scrollIntoView({behavior:'smooth',block:'nearest'})}};
 if(DAY)startGame();else{document.body.classList.add('intro-mode');$('intro').hidden=false}
 buildArchive();
