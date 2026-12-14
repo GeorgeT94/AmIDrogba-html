@@ -3,7 +3,7 @@
 // extra facts stay on the server until needed. To add a day: append { date, no, title, name, aliases, clubs:[[club, years]…],
 // hints:[nationality, position, fact], explain }. After the last date the trails repeat in order.
 const MAX_GUESSES = 6;
-const START_SHOWN = 2;
+const START_SHOWN = 1;   // one club to begin with, then one more for every wrong guess
 const TRAILS = [
   { date: '2026-12-08', no: 1, title: 'Packed Bags', name: 'Thierry Henry', aliases: ['henry', 'thierry'],
     clubs: [['Monaco', '1994–1999'], ['Juventus', '1999'], ['Arsenal', '1999–2007'], ['Barcelona', '2007–2010'], ['New York Red Bulls', '2010–2014']],
@@ -61,7 +61,7 @@ function trailFor(day) {
 }
 const issue = (day, t) => (t.date === day ? t.no : Math.max(1, dayNumber(day) + 1));
 // Clubs on show after `wrong` wrong guesses: START_SHOWN to begin with, everything by the last guess.
-const shown = (t, wrong) => Math.min(t.clubs.length, START_SHOWN + Math.max(0, wrong) * Math.ceil((t.clubs.length - START_SHOWN) / (MAX_GUESSES - 1)));
+const shown = (t, wrong) => Math.min(t.clubs.length, START_SHOWN + Math.max(0, wrong));
 const clubsOf = (t, k) => t.clubs.slice(0, k).map(([club, years]) => ({ club, years }));
 
 function publicView(day) {

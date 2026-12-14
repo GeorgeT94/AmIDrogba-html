@@ -284,7 +284,7 @@ create table if not exists public.activity (
   created_at timestamptz not null default now(),
   visitor    text not null check (visitor ~ '^[A-Za-z0-9]{8,40}$'),            -- random id kept in the browser
   user_id    uuid default auth.uid(),                                           -- set only when the player is signed in
-  game       text not null check (game in ('home','drogba','crossbar','corner','trail','anorak','higher','stats','contact')),
+  game       text not null check (game in ('home','drogba','crossbar','corner','trail','anorak','higher','album','stats','contact')),
   event      text not null check (event in ('view','start','finish')),
   puzzle_day date,
   won        boolean
@@ -331,4 +331,4 @@ revoke all on public.activity_daily, public.activity_by_game from anon, authenti
 alter table public.results  drop constraint if exists results_game_check;
 alter table public.results  add  constraint results_game_check  check (game in ('drogba','crossbar','corner','trail','anorak','higher'));
 alter table public.activity drop constraint if exists activity_game_check;
-alter table public.activity add  constraint activity_game_check check (game in ('home','drogba','crossbar','corner','trail','anorak','higher','stats','contact'));
+alter table public.activity add  constraint activity_game_check check (game in ('home','drogba','crossbar','corner','trail','anorak','higher','album','stats','contact'));

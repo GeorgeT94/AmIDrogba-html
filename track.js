@@ -6,7 +6,7 @@
   if (navigator.webdriver || /bot|crawl|spider|headless/i.test(navigator.userAgent)) return;
   const KEY_RE = /^amiDrogba([A-Za-z]+):(\d{4}-\d{2}-\d{2})$/;
   const GAME = { Result: 'drogba', Progress: 'drogba', Played: 'drogba', CW: 'crossbar', Cryptic: 'corner', Trail: 'trail', Anorak: 'anorak', Higher: 'higher' };
-  const PAGE = { '': 'home', index: 'home', drogba: 'drogba', crossbar: 'crossbar', corner: 'corner', trail: 'trail', anorak: 'anorak', higher: 'higher', stats: 'stats', contact: 'contact' };
+  const PAGE = { '': 'home', index: 'home', drogba: 'drogba', crossbar: 'crossbar', corner: 'corner', trail: 'trail', anorak: 'anorak', higher: 'higher', album: 'album', stats: 'stats', contact: 'contact' };
   const J = s => { try { return JSON.parse(s); } catch (e) { return null; } };
   const rawSet = Storage.prototype.setItem;
   const ss = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: k => { try { sessionStorage.setItem(k, '1'); } catch (e) {} } };

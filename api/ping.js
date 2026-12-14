@@ -1,7 +1,7 @@
 'use strict';
 // Activity log: one row per visit / start / finish, saved to the Supabase table `activity` (insert-only for the public).
 // No IP address or user agent is stored. A signed-in player's account id is attached by the database from their session token.
-const GAMES = new Set(['home', 'drogba', 'crossbar', 'corner', 'trail', 'anorak', 'higher', 'stats', 'contact']);
+const GAMES = new Set(['home', 'drogba', 'crossbar', 'corner', 'trail', 'anorak', 'higher', 'album', 'stats', 'contact']);
 const EVENTS = new Set(['view', 'start', 'finish']);
 const hits = new Map(); // ip -> [timestamps]; best-effort limit (resets on cold start)
 const LIMIT = 120, WINDOW = 60 * 60 * 1000;
