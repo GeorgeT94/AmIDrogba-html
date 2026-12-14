@@ -52,6 +52,10 @@ ol.lb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:
 .row2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0 4px}
 .mk{margin-top:22px;padding-top:18px;border-top:1.5px dashed #c9c9c2}.mk h3{font-size:15px;margin:0 0 10px}
 [hidden]{display:none!important}
+.stk-strip{display:flex;align-items:center;gap:12px;margin-top:12px;padding-top:12px;border-top:1.5px dashed #9a9a92;text-decoration:none;color:var(--ink)}
+.stk-strip .ic{display:flex;gap:4px;font-size:22px;min-width:0}.stk-strip .ic span{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:#fff;display:grid;place-items:center;flex:none}.stk-strip .ic .e{background:transparent;border:2px dashed #9a9a92;color:var(--muted);font:800 15px var(--ui)}
+.stk-strip .tx{flex:1;min-width:0;font-weight:700;font-size:14px;line-height:1.25}.stk-strip .tx b{display:block;font-size:15px;font-weight:800}.stk-strip .go{font-weight:800;font-size:14px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.stk-card .big{margin-bottom:0}
 </style>
 <script>window.va=window.va||function(){(window.va.q=window.va.q||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -172,13 +176,15 @@ $('frForm').onsubmit=async e=>{e.preventDefault();const m=$('frFormMsg');m.class
 $('frGame').onchange=$('frPeriod').onchange=()=>{frHtml='';loadFrBoard()};
 async function loadMe(){
   const out=$('meOut'),inn=$('meIn2');
-  if(!F||!F.sb){out.hidden=false;inn.hidden=true;out.firstElementChild.textContent='Accounts aren’t switched on yet.';$('meIn').hidden=true;return}
-  if(!F.user){out.hidden=false;inn.hidden=true;return}
+  if(!F||!F.sb){out.hidden=false;inn.hidden=true;out.firstElementChild.textContent='Accounts aren’t switched on yet.';$('meIn').hidden=true;showAlbumOnly();return}
+  if(!F.user){out.hidden=false;inn.hidden=true;showAlbumOnly();return}
   out.hidden=true;inn.hidden=false;$('nameIn').value=F.profile?F.profile.username:'';
   const {data}=await F.sb.from('results').select('game,day,won,points');const rows=data||[];
   const by=g=>rows.filter(r=>r.game===g),card=(title,rs)=>{const s=streaks(rs.map(r=>r.day)),w=rs.filter(r=>r.won).length,avg=rs.length?Math.round(rs.reduce((a,r)=>a+r.points,0)/rs.length):0;return `<div class="card"><h2>${esc(title)}</h2><div class="big">${s.cur}<small>day streak</small></div><div class="kv"><span>Best streak</span><b>${s.best}</b></div><div class="kv"><span>Played</span><b>${rs.length}</b></div><div class="kv"><span>Won</span><b>${w}</b></div><div class="kv"><span>Avg points</span><b>${avg}</b></div></div>`};
   const all=streaks(rows.map(r=>r.day));
-  $('stats').innerHTML=`<div class="card wide"><h2>Every game</h2><div class="big">${all.cur}<small>day streak · best ${all.best} · ${rows.length} games played</small></div></div>`+Object.entries(F.GAME_NAMES).map(([g,n])=>card(n,by(g))).join('')}
+  $('stats').innerHTML=`<div class="card wide"><h2>Every game</h2><div class="big">${all.cur}<small>day streak · best ${all.best} · ${rows.length} games played</small></div>${albumStrip()}</div>`+Object.entries(F.GAME_NAMES).map(([g,n])=>card(n,by(g))).join('')}
+function showAlbumOnly(){let c=$('albumOnly');if(!c){c=document.createElement('div');c.id='albumOnly';c.className='card stk-card';c.style.margin='14px 0';$('meView').appendChild(c)}c.innerHTML=albumStrip().replace('border-top:1.5px dashed #9a9a92','')}
+function albumStrip(){try{const all=FIQ.stickers.compute(),have=all.filter(s=>s.day).sort((a,b)=>b.day.localeCompare(a.day)),icons=have.slice(0,4).map(s=>`<span title="${esc(s.name)}">${s.icon}</span>`).join('')+(have.length<4?'<span class="e">?</span>':'');return `<a class="stk-strip" href="/album.html" aria-label="Open your sticker album"><span class="ic" aria-hidden="true">${icons}</span><span class="tx"><b>Sticker album</b>${have.length} of ${all.length} collected</span><span class="go">Open</span></a>`}catch(e){return ''}}
 $('nameForm').onsubmit=async e=>{e.preventDefault();const m=$('nameMsg');m.className='msg';m.textContent='Saving…';const err=await F.setUsername($('nameIn').value.trim());m.className='msg'+(err?' bad':'');m.textContent=err||'Saved.'};
 window.FIQ&&FIQ.ready.then(f=>{F=f;Object.entries(f.GAME_NAMES).forEach(([g,n])=>{const o=document.createElement('option');o.value=g;o.textContent=n;$('game').appendChild(o);$('frGame').appendChild(o.cloneNode(true))});
   const qg=new URLSearchParams(location.search).get('game');if(qg&&f.GAME_NAMES[qg])$('game').value=qg;
