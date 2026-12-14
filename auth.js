@@ -117,7 +117,7 @@
   .fiq-btn{font:700 14px 'Libre Franklin',system-ui,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #121212;background:#fff;color:#121212;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
   .fiq-btn.solid{background:#121212;color:#fff}
   .fiq-btn:focus-visible,.fiq-in:focus-visible{outline:3px solid #121212;outline-offset:2px}
-  .fiq-modal{position:fixed;inset:0;z-index:90;background:rgba(18,18,18,.5);display:none;align-items:center;justify-content:center;padding:16px}
+  .fiq-modal{position:fixed;inset:0;z-index:400;background:rgba(18,18,18,.5);display:none;align-items:center;justify-content:center;padding:16px}
   .fiq-modal.open{display:flex}
   .fiq-card{background:#fff;border-radius:24px;padding:26px 22px 22px;width:100%;max-width:380px;font-family:'Libre Franklin',system-ui,sans-serif;position:relative}
   .fiq-card h2{font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:28px;line-height:1.1;margin:0 0 8px}
@@ -209,10 +209,28 @@
     acct.innerHTML = u
       ? `<b>${esc(FIQ.profile ? FIQ.profile.username : u.email)}</b><small>${plan}</small><div class="row"><a class="fiq-btn solid" href="/stats.html">Stats</a><button class="fiq-btn" type="button" id="fiqOut">Sign out</button></div>`
       : `<b>Save your progress</b><small>Create an account for a 7-day free trial of the archive, plus streaks and leaderboards.</small><div class="row"><button class="fiq-btn solid" type="button" id="fiqIn">Sign in</button><a class="fiq-btn" href="/stats.html">Leaderboards</a></div>`;
+    syncLb();
     const i = $('fiqIn'), o = $('fiqOut');
     if (i) i.onclick = openModal;
     if (o) o.onclick = () => FIQ.signOut();
   }
+  // Leaderboard links are for signed-in players. Signed-out players get "Sign in to view the leaderboard", and
+  // signing in uploads the scores saved on this device (including today's), so they appear straight away.
+  function syncLb() {
+    document.querySelectorAll('.lblink, #lbBtn, #rsLb').forEach(el => {
+      if (!el.dataset.lb) { const h = el.getAttribute('href'); if (h && h !== '#') el.dataset.lb = h; }
+      if (!el.dataset.lbText) el.dataset.lbText = el.textContent;
+      const modalLink = el.id === 'lbBtn' || el.id === 'rsLb';
+      if (!authKnown && maybeSignedIn()) { el.style.visibility = 'hidden'; return; }
+      el.style.visibility = '';
+      if (authKnown && !FIQ.sb) { if (modalLink) el.hidden = true; return; }   // accounts not switched on
+      if (modalLink && FIQ.sb) el.hidden = false;
+      if (FIQ.user) { el.textContent = el.dataset.lbText; el.setAttribute('href', el.dataset.lb || '/stats.html'); el.removeAttribute('data-signin'); }
+      else { el.textContent = 'Sign in to view the leaderboard'; el.setAttribute('href', '#'); el.setAttribute('data-signin', '1'); }
+    });
+  }
+  FIQ.syncLb = syncLb;
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('[data-signin]'); if (a) { e.preventDefault(); openModal(); } });
   function mountAcct() {
     const foot = document.querySelector('#fiqSide .fiq-foot'); if (!foot || acct) return;
     acct = document.createElement('div'); acct.className = 'fiq-acct'; foot.parentNode.insertBefore(acct, document.querySelector('#fiqSide .fiq-alb') || foot); renderAcct();

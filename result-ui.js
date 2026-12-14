@@ -57,7 +57,8 @@
     copy.onclick = async () => { try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied ✓'; } catch (e) { copy.textContent = 'Copy not available'; } };
     share.hidden = !navigator.share;
     share.onclick = () => { try { navigator.share({ text }); } catch (e) {} };
-    lb.href = '/stats.html?game=' + encodeURIComponent(o.game || '');
+    lb.dataset.lb = '/stats.html?game=' + encodeURIComponent(o.game || ''); lb.setAttribute('href', lb.dataset.lb); lb.textContent = lb.dataset.lbText || lb.textContent; lb.removeAttribute('data-signin'); lb.hidden = false;
+    if (FIQ.syncLb) FIQ.syncLb();
     rev.textContent = o.reviewLabel || 'Review the game';
     rev.hidden = !o.onReview;
     rev.onclick = () => { close(); o.onReview && o.onReview(); };
