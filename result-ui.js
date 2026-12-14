@@ -52,11 +52,12 @@
     lastFocus = document.activeElement;
     root.querySelector('#rsH').textContent = o.name;
     root.querySelector('#rsCard').textContent = o.text;
+    const track = m => { try { window.FIQ.trackShare && window.FIQ.trackShare(o.game, m); } catch (e) {} };
     const copy = root.querySelector('#rsCopy'), share = root.querySelector('#rsShare'), lb = root.querySelector('#rsLb'), rev = root.querySelector('#rsReview');
     copy.textContent = 'Copy result';
-    copy.onclick = async () => { try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied ✓'; } catch (e) { copy.textContent = 'Copy not available'; } };
+    copy.onclick = async () => { try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied ✓'; track('copy'); } catch (e) { copy.textContent = 'Copy not available'; } };
     share.hidden = !navigator.share;
-    share.onclick = () => { try { navigator.share({ text }); } catch (e) {} };
+    share.onclick = () => { try { navigator.share({ text }).then(() => track('share'), () => {}); } catch (e) {} };
     lb.dataset.lb = '/stats.html?game=' + encodeURIComponent(o.game || ''); lb.setAttribute('href', lb.dataset.lb); lb.textContent = lb.dataset.lbText || lb.textContent; lb.removeAttribute('data-signin'); lb.hidden = false;
     if (FIQ.syncLb) FIQ.syncLb();
     rev.textContent = o.reviewLabel || 'Review the game';

@@ -285,7 +285,8 @@ create table if not exists public.activity (
   visitor    text not null check (visitor ~ '^[A-Za-z0-9]{8,40}$'),            -- random id kept in the browser
   user_id    uuid default auth.uid(),                                           -- set only when the player is signed in
   game       text not null check (game in ('home','drogba','crossbar','corner','trail','anorak','higher','album','stats','contact')),
-  event      text not null check (event in ('view','start','finish')),
+  event      text not null check (event in ('view','start','finish','share')),
+  method     text check (method in ('copy','share','whatsapp')),                -- how a result was shared (share events only)
   puzzle_day date,
   won        boolean
 );
@@ -332,3 +333,32 @@ alter table public.results  drop constraint if exists results_game_check;
 alter table public.results  add  constraint results_game_check  check (game in ('drogba','crossbar','corner','trail','anorak','higher'));
 alter table public.activity drop constraint if exists activity_game_check;
 alter table public.activity add  constraint activity_game_check check (game in ('home','drogba','crossbar','corner','trail','anorak','higher','album','stats','contact'));
+
+
+-- ============================================================
+-- Shares: who shared which result, and how. Re-runnable.
+-- ============================================================
+alter table public.activity add column if not exists method text;
+alter table public.activity drop constraint if exists activity_method_check;
+alter table public.activity add  constraint activity_method_check check (method is null or method in ('copy','share','whatsapp'));
+alter table public.activity drop constraint if exists activity_event_check;
+alter table public.activity add  constraint activity_event_check  check (event in ('view','start','finish','share'));
+
+-- One row per share, newest first. username is filled in when the sharer was signed in; otherwise only the browser id is known.
+create or replace view public.shares_log as
+select a.created_at, a.game, a.puzzle_day, a.method, p.username, a.user_id, a.visitor
+from public.activity a left join public.profiles p on p.user_id = a.user_id
+where a.event = 'share' order by a.created_at desc;
+
+-- Per UK day and game: how many shares, by how many different people, and how.
+create or replace view public.shares_daily as
+select (created_at at time zone 'Europe/London')::date as day, game,
+       count(*)                          as shares,
+       count(distinct visitor)           as people,
+       count(*) filter (where method = 'copy')     as copies,
+       count(*) filter (where method = 'share')    as shares_sheet,
+       count(*) filter (where method = 'whatsapp') as whatsapp,
+       count(*) filter (where user_id is not null) as signed_in_shares
+from public.activity where event = 'share' group by 1, 2 order by 1 desc, 2;
+
+revoke all on public.shares_log, public.shares_daily from anon, authenticated;

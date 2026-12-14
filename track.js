@@ -16,7 +16,7 @@
   if (!vid) vid = 'tmp' + Math.random().toString(36).slice(2, 12);
 
   function send(game, event, extra) {
-    const once = 'fiqT:' + game + ':' + event + ':' + ((extra && extra.d) || '');
+    const once = 'fiqT:' + game + ':' + event + ':' + ((extra && extra.d) || '') + ((extra && extra.m) ? ':' + extra.m : '');
     if (ss.get(once)) return; ss.set(once);
     const body = JSON.stringify({ v: vid, g: game, e: event, ...(extra || {}) });
     const headers = { 'Content-Type': 'application/json' };
@@ -24,7 +24,16 @@
     try { fetch('/api/ping', { method: 'POST', headers, body, keepalive: true }).catch(() => {}); } catch (e) {}
   }
 
+  // Someone shared (or copied) their result: who is known when they are signed in (the server attaches the account id), otherwise just the browser id.
+  const ukToday = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+  window.FIQ = window.FIQ || {};
+  window.FIQ.trackShare = (game, method) => { try {
+    const d = new URLSearchParams(location.search).get('day'); send(game, 'share', { d: /^\d{4}-\d{2}-\d{2}$/.test(d || '') ? d : ukToday(), m: method });
+  } catch (e) {} };
+
   const page = PAGE[(location.pathname.replace(/^\/|\.html$/g, '').split('/')[0]) || ''];
+  // the Copy / WhatsApp buttons that sit on the game pages themselves (the shared popup reports its own)
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#copyBtn, #whatsappBtn'); if (b && page && page !== 'home') window.FIQ.trackShare(page, b.id === 'whatsappBtn' ? 'whatsapp' : 'copy'); }, true);
   if (page) {
     // wait briefly so a signed-in player's session token is ready and the visit is tied to their account
     const go = () => send(page, 'view');
