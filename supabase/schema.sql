@@ -327,7 +327,7 @@ from p group by day, game order by day desc, game;
 
 revoke all on public.activity_daily, public.activity_by_game from anon, authenticated;
 
--- Adding Higher or Lower to a database created before it existed: widen the game checks (safe to re-run).
+-- Adding Highs and Lows to a database created before it existed: widen the game checks (safe to re-run).
 alter table public.results  drop constraint if exists results_game_check;
 alter table public.results  add  constraint results_game_check  check (game in ('drogba','crossbar','corner','trail','anorak','higher'));
 alter table public.activity drop constraint if exists activity_game_check;

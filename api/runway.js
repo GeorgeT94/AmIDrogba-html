@@ -17,7 +17,7 @@ const GAMES = [
   { game: 'Cryptic Corner', list: CLUES },
   { game: 'Football Heritage', list: TRAILS },
   { game: 'Are You an Anorak?', list: DAYS },
-  { game: 'Higher or Lower', list: HIGHER_DAYS },
+  { game: 'Highs and Lows', list: HIGHER_DAYS },
 ];
 const dayMs = d => Date.parse(d + 'T00:00:00Z');
 
