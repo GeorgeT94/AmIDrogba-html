@@ -15,7 +15,11 @@
   const rawSet = Storage.prototype.setItem, rawRemove = Storage.prototype.removeItem;
 
   const FIQ = window.FIQ = Object.assign(window.FIQ || {}, { sb: null, user: null, profile: null, token: null, access: null, entitled() { if (!this.sb || !this.access) return true; return this.access.status === 'trial' || this.access.status === 'subscribed'; }, GAME_NAMES, listeners: [], onChange(fn) { this.listeners.push(fn); } });
-  const settleAuth = window.__fiqSettle || (() => {});
+  const settleAuth0 = window.__fiqSettle || (() => {});
+  // Until the saved session has been checked we don't know whether the player is signed in, so the account box shows a quiet placeholder instead of guessing "signed out".
+  let authKnown = false;
+  const settleAuth = () => { authKnown = true; try { renderAcct(); } catch (e) {} settleAuth0(); };
+  const maybeSignedIn = () => { try { return !!localStorage.getItem('fiq-auth') || /[?&]token_hash=/.test(location.search); } catch (e) { return false; } };
   let resolveReady; FIQ.ready = new Promise(r => { resolveReady = r; });
 
   const emit = () => FIQ.listeners.forEach(fn => { try { fn(FIQ); } catch (e) {} });
@@ -108,6 +112,7 @@
   .fiq-acct{display:flex;flex-direction:column;gap:8px;padding:12px;border:1.5px solid #121212;border-radius:14px;background:#e9f5c9;font-family:'Libre Franklin',system-ui,sans-serif}
   .fiq-acct b{font-size:14px;font-weight:800;line-height:1.2;word-break:break-word}.fiq-acct small{font-size:12px;color:#4a4a45;line-height:1.35}
   .fiq-acct .row{display:flex;gap:8px;flex-wrap:wrap}
+  .fiq-acct .sk{display:block;border-radius:8px;background:rgba(18,18,18,.1)}.fiq-acct .sk.w1{height:15px;width:55%}.fiq-acct .sk.w2{height:11px;width:90%;margin-top:2px}.fiq-acct .sk.btn{height:34px;width:84px;border-radius:999px}
   .fiq-alb{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border:1.5px solid #121212;border-radius:14px;background:#fff;color:#121212;text-decoration:none;font-family:'Libre Franklin',system-ui,sans-serif;font-weight:800;font-size:14px}.fiq-alb:hover{background:#f4f4f1}.fiq-alb small{display:block;font-weight:600;font-size:12px;color:#4a4a45}.fiq-alb .e{font-size:22px}.fiq-alb:focus-visible{outline:3px solid #121212;outline-offset:2px}
   .fiq-btn{font:700 14px 'Libre Franklin',system-ui,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #121212;background:#fff;color:#121212;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
   .fiq-btn.solid{background:#121212;color:#fff}
@@ -197,6 +202,7 @@
   let acct = null;
   function renderAcct() {
     if (!acct) return;
+    if (!authKnown && maybeSignedIn()) { acct.innerHTML = '<span class="sk w1"></span><span class="sk w2"></span><div class="row"><span class="sk btn"></span><span class="sk btn"></span></div>'; return; }
     const u = FIQ.user, a = FIQ.access;
     const left = a && a.trial_ends ? Math.max(0, Math.ceil((Date.parse(a.trial_ends) - Date.now()) / 86400000)) : 0;
     const plan = !a ? 'Signed in · progress syncs across devices' : a.status === 'subscribed' ? 'Daily Rondo Plus · archive unlocked' : a.status === 'trial' ? `Free trial: ${left} day${left === 1 ? '' : 's'} left · archive unlocked` : 'Free trial ended · archive locked';
@@ -215,19 +221,20 @@
   // the sticker album link sits under the player info and does not depend on accounts being switched on
   function mountAlb() {
     const foot = document.querySelector('#fiqSide .fiq-foot'); if (!foot || document.querySelector('#fiqSide .fiq-alb')) return;
-    const alb = document.createElement('a'); alb.className = 'fiq-alb'; alb.href = '/album.html'; alb.innerHTML = '<span class="e" aria-hidden="true">🎴</span><span>Sticker album<small></small></span>';
+    const alb = document.createElement('a'); alb.className = 'fiq-alb'; alb.href = '/album.html'; alb.innerHTML = '<span>Sticker album<small></small></span>';
     foot.parentNode.insertBefore(alb, foot);
     const upd = () => { try { alb.querySelector('small').textContent = FIQ.stickers.count() + ' of ' + FIQ.stickers.catalog.length + ' collected'; } catch (e) {} };
     setTimeout(upd, 0); window.addEventListener('pageshow', upd); window.addEventListener('storage', upd);
   }
   mountAlb();
+  mountAcct();
   FIQ.openSignIn = openModal;
 
   // ---- start ----
   (async () => {
     try {
       const cfg = await (await fetch('/api/config', { cache: 'no-store' })).json();
-      if (!cfg.url || !cfg.anonKey) { settleAuth(); return resolveReady(FIQ); }          // not configured: stay silent
+      if (!cfg.url || !cfg.anonKey) { if (acct) { acct.remove(); acct = null; } settleAuth(); return resolveReady(FIQ); }          // not configured: stay silent
       await loadScript(SB_SRC);
       FIQ.sb = window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { storageKey: 'fiq-auth', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
       mountAcct();

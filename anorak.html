@@ -203,14 +203,14 @@ function reveal(i,r){ // colour the options and show the fact for an answered qu
 }
 $('opts').addEventListener('click',async e=>{const b=e.target.closest('.opt');if(!b||busy||b.disabled)return;const pick=+b.dataset.i,i=res.length;
   busy=true;try{const r=await api({day:P.day,action:'answer',i,pick});res.push({pick,correct:r.correct,answer:r.answer,fact:r.fact});save();reveal(i,res[i]);
-    clearTimeout(advT);advT=setTimeout(()=>{render();window.scrollTo({top:0,behavior:'smooth'})},1300)}catch{status('Couldn’t reach the server. Try again.','bad')}finally{busy=false}});
+    clearTimeout(advT);advT=setTimeout(()=>{render();window.scrollTo({top:0,behavior:'smooth'});if(res.length>=3)openResult(null,score()>=2)},1300)}catch{status('Couldn’t reach the server. Try again.','bad')}finally{busy=false}});
 $('nextBtn').onclick=()=>{render();window.scrollTo({top:0,behavior:'smooth'})};
 const resultText=()=>`⚽ The Daily Rondo · Are You an Anorak? No. ${P.no}${P.title?' · “'+P.title+'”':''}\n${res.map(r=>r.correct?'🟩':'🟥').join('')} ${score()}/3 · ${RATE[score()]}`;
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(resultText()+(location.protocol.startsWith('http')?`\n${location.origin}/anorak.html`:''));$('copyBtn').textContent='Copied ✓'}catch{$('copyBtn').textContent='Copy not available'}};
 
 // ---- start screen: Play / Continue / See result, plus the archive ----
 function startGame(){$('intro').before($('archive'));document.body.classList.remove('intro-mode');$('intro').hidden=true;$('game').hidden=false}
-const openResult=review=>FIQ.showResult({game:'anorak',name:'Are You an Anorak?',text:resultText(),onReview:review});
+const openResult=(review,win)=>FIQ.showResult({game:'anorak',name:'Are You an Anorak?',text:resultText(),onReview:review,win});
 function showIntro(state){
   if(DAY){startGame();return}
   document.body.classList.add('intro-mode');$('intro').hidden=false;

@@ -4,10 +4,9 @@
   const FIQ = window.FIQ = window.FIQ || {};
   let root = null, lastFocus = null;
   const css = `
-.rs-back{position:fixed;inset:0;z-index:300;background:rgba(18,18,18,.55);display:flex;align-items:flex-end;justify-content:center;padding:0;font-family:'Libre Franklin',system-ui,sans-serif}
+.rs-back{position:fixed;inset:0;z-index:300;background:rgba(18,18,18,.55);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Libre Franklin',system-ui,sans-serif}
 .rs-back[hidden]{display:none}
-.rs-box{position:relative;background:#fff;color:#121212;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:22px 18px calc(20px + env(safe-area-inset-bottom));max-height:92dvh;overflow:auto}
-@media(min-width:560px){.rs-back{align-items:center;padding:16px}.rs-box{border-radius:22px}}
+.rs-box{position:relative;background:#fff;color:#121212;width:100%;max-width:480px;border-radius:22px;padding:22px 18px 20px;max-height:calc(100dvh - 32px);overflow:auto}
 .rs-x{position:absolute;top:10px;right:12px;width:40px;height:40px;border:0;background:transparent;font-size:28px;line-height:1;cursor:pointer;color:#121212;border-radius:50%}
 .rs-x:hover{background:#f4f4f1}
 .rs-k{margin:0 0 2px;font-weight:700;font-size:13px;color:#6b6b66}
@@ -26,6 +25,25 @@
     root.addEventListener('click', e => { if (e.target === root || e.target.closest('.rs-x')) close(); });
     document.addEventListener('keydown', e => { if (!root.hidden && e.key === 'Escape') close(); });
   }
+  // A short burst of confetti for a win. Skipped for people who prefer reduced motion.
+  FIQ.confetti = () => {
+    try {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!document.getElementById('fiqConfCss')) {
+        const s = document.createElement('style'); s.id = 'fiqConfCss';
+        s.textContent = '.fiq-conf{position:fixed;inset:0;z-index:500;pointer-events:none;overflow:hidden}.fiq-conf i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;opacity:.95;animation:fiqConf var(--d) cubic-bezier(.2,.6,.4,1) forwards}@keyframes fiqConf{to{transform:translate3d(var(--x),105vh,0) rotate(var(--r));opacity:.9}}';
+        document.head.appendChild(s);
+      }
+      const box = document.createElement('div'); box.className = 'fiq-conf'; box.setAttribute('aria-hidden', 'true');
+      const cols = ['#f6c667', '#3f9b5a', '#b7e4a0', '#d4513f', '#fffefa', '#1f4d33'];
+      for (let n = 0; n < 90; n++) {
+        const e = document.createElement('i');
+        e.style.cssText = 'left:' + (Math.random() * 100) + '%;background:' + cols[n % cols.length] + ';--x:' + ((Math.random() - .5) * 240) + 'px;--r:' + (360 + Math.random() * 720) + 'deg;--d:' + (1.8 + Math.random() * 1.6) + 's;animation-delay:' + (Math.random() * .5) + 's';
+        box.appendChild(e);
+      }
+      document.body.appendChild(box); setTimeout(() => box.remove(), 4200);
+    } catch (e) {}
+  };
   function close() { if (!root) return; root.hidden = true; document.body.style.overflow = ''; try { lastFocus && lastFocus.focus(); } catch (e) {} }
   FIQ.showResult = o => {
     if (!root) build();
@@ -44,6 +62,7 @@
     rev.hidden = !o.onReview;
     rev.onclick = () => { close(); o.onReview && o.onReview(); };
     root.hidden = false; document.body.style.overflow = 'hidden';
+    if (o.win) FIQ.confetti();
     root.querySelector('.rs-x').focus();
   };
 })();

@@ -227,7 +227,7 @@ $('guess').addEventListener('keydown',e=>{const u=$('sugg'),items=[...u.querySel
   items.forEach((li,i)=>li.classList.toggle('on',i===sel))});
 document.addEventListener('click',e=>{if(!e.target.closest('.guessbox'))$('sugg').classList.add('hidden')});
 
-function finish(res,r){done=true;result=r;answer=res.name;explain=res.explain;if(res.clubs){fresh=Math.max(0,res.clubs.length-clubs.length);clubs=res.clubs}save();status('');render()}
+function finish(res,r){done=true;result=r;answer=res.name;explain=res.explain;if(res.clubs){fresh=Math.max(0,res.clubs.length-clubs.length);clubs=res.clubs}save();status('');render();setTimeout(()=>openResult(null,r==='solved'),r==='solved'?700:900)}
 async function submit(){if(done||busy)return;const v=$('guess').value.trim();if(!v){status('Type a player’s name first.','bad');return}
   busy=true;try{const res=await api({day:P.day,action:'guess',name:v,wrong:wrong.length});
     if(res.unknown){status('Pick a player from the list.','bad');return}
@@ -248,7 +248,7 @@ $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(resultTex
 
 // ---- start screen: Play / Continue / See result, plus the archive ----
 function startGame(after){$('intro').before($('archive'));document.body.classList.remove('intro-mode');$('intro').hidden=true;$('game').hidden=false;if(after)after()}
-const openResult=review=>FIQ.showResult({game:'trail',name:'Football Heritage',text:resultText(),onReview:review});
+const openResult=(review,win)=>FIQ.showResult({game:'trail',name:'Football Heritage',text:resultText(),onReview:review,win});
 function showIntro(state){
   if(DAY){startGame();return}
   document.body.classList.add('intro-mode');$('intro').hidden=false;

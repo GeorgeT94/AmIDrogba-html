@@ -173,20 +173,20 @@ document.addEventListener('keydown',e=>{if(!P||e.metaKey||e.ctrlKey||e.altKey)re
 
 async function submit(){if(done||busy)return;if(letters.some(x=>!x)){status(`Fill all ${P.len} letters first.`,'bad');return}
   busy=true;try{const res=await api({day:P.day,action:'guess',answer:letters.join('')});tries++;
-    if(res.correct){done=true;answer=res.answer;explain=res.explain;save();render();status('');}
+    if(res.correct){done=true;answer=res.answer;explain=res.explain;save();render();status('');setTimeout(()=>openResult(null,true),700);}
     else{save();status('Not quite. Have another look at the clue.','bad');const b=$('boxes');b.classList.add('bad');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');setTimeout(()=>b.classList.remove('bad'),900)}
   }catch{status('Couldn’t reach the server. Try again.','bad')}finally{busy=false}}
 $('submit').onclick=submit;
 $('hintBtn').onclick=async()=>{if(done||busy||hints.length>=P.hints)return;busy=true;try{const r=await api({day:P.day,action:'hint',n:hints.length+1});hints.push(r.hint);save();render()}catch{status('Couldn’t reach the server. Try again.','bad')}finally{busy=false}};
 let armed=0;$('revealBtn').onclick=async()=>{if(done||busy)return;
   if(!armed){armed=1;$('revealBtn').textContent='Tap again to reveal';status('Revealing ends the puzzle without a clean solve.');setTimeout(()=>{armed=0;if(!done)$('revealBtn').textContent='Reveal'},3500);return}
-  armed=0;busy=true;try{const r=await api({day:P.day,action:'reveal'});answer=r.answer;explain=r.explain;letters=[...r.answer];done=true;revealed=true;save();status('');render()}catch{status('Couldn’t reach the server. Try again.','bad')}finally{busy=false}};
+  armed=0;busy=true;try{const r=await api({day:P.day,action:'reveal'});answer=r.answer;explain=r.explain;letters=[...r.answer];done=true;revealed=true;save();status('');render();setTimeout(()=>openResult(null,false),700)}catch{status('Couldn’t reach the server. Try again.','bad')}finally{busy=false}};
 const resultText=()=>revealed?`⚽ The Daily Rondo · Cryptic Corner No. ${P.no}${P.title?' · “'+P.title+'”':''}\n🏳️ Revealed after ${tries} ${tries===1?'try':'tries'}`:`⚽ The Daily Rondo · Cryptic Corner No. ${P.no}${P.title?' · “'+P.title+'”':''}\n✅ Solved in ${tries} ${tries===1?'try':'tries'} · ${hints.length?hints.length+' hint'+(hints.length===1?'':'s'):'no hints'}`;
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(resultText()+(location.protocol.startsWith('http')?`\n${location.origin}/corner.html`:''));$('copyBtn').textContent='Copied ✓'}catch{$('copyBtn').textContent='Copy not available'}};
 
 // ---- start screen: Play / Continue / See result, plus the archive ----
 function startGame(after){$('intro').before($('archive'));document.body.classList.remove('intro-mode');$('intro').hidden=true;$('game').hidden=false;if(after)after()}
-const openResult=review=>FIQ.showResult({game:'corner',name:'Cryptic Corner',text:resultText(),onReview:review});
+const openResult=(review,win)=>FIQ.showResult({game:'corner',name:'Cryptic Corner',text:resultText(),onReview:review,win});
 function showIntro(state,after){
   if(DAY){startGame();return}
   document.body.classList.add('intro-mode');$('intro').hidden=false;
