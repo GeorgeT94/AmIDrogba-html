@@ -30,7 +30,7 @@
   .fiq-side{position:fixed;top:0;left:0;bottom:0;z-index:60;width:min(300px,84vw);background:#fff;border-right:1px solid #dcdcdc;display:flex;flex-direction:column;gap:18px;padding:18px 16px;transform:translateX(-102%);transition:transform .22s ease;visibility:hidden;overflow-y:auto}
   .fiq-open .fiq-side{transform:none;visibility:visible;box-shadow:0 0 40px rgba(0,0,0,.25)}
   .fiq-sidehead{display:flex;align-items:center;justify-content:space-between}
-  .fiq-close{width:36px;height:36px;border:0;background:transparent;font-size:26px;line-height:1;cursor:pointer;color:#121212;border-radius:8px}
+  .fiq-close{display:none!important;width:36px;height:36px;border:0;background:transparent;font-size:26px;line-height:1;cursor:pointer;color:#121212;border-radius:8px}
   .fiq-tabs{display:flex;flex-direction:column;gap:8px}
   .fiq-tab{display:flex;flex-direction:column;gap:2px;padding:11px 14px;border:1.5px solid #121212;border-radius:12px;color:#121212;text-decoration:none;background:#fff}
   .fiq-tab b{font-weight:800;font-size:15px;line-height:1.15}
