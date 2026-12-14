@@ -190,7 +190,7 @@ function showIntro(state,after){
   if(DAY){startGame();return}
   document.body.classList.add('intro-mode');$('intro').hidden=false;
   
-  const b=$('beginBtn');b.disabled=false;$('beginLabel').textContent=state==='done'?'See result':state==='prog'?'Continue today’s puzzle':'Play today’s game';$('beginTag').textContent=state==='new'?(P.title||''):'';$('intro').appendChild($('archive'));{const by=$('byline');by.textContent=P.by?'Written by '+P.by:'';by.hidden=!P.by}
+  const b=$('beginBtn');b.disabled=false;$('beginLabel').textContent=state==='done'?'See result':state==='prog'?'Continue today’s puzzle':'Play today’s game';$('beginTag').textContent=state==='new'?(P.title||''):'';$('intro').appendChild($('archive'));{const by=$('byline');by.textContent=P.by?'Clue by '+P.by:'';by.hidden=!P.by}
   b.onclick=()=>startGame(state==='done'?after:null)}
 $('introArch').onclick=()=>{const a=$('archive');a.hidden=!a.hidden;if(!a.hidden){buildArchive();a.scrollIntoView({behavior:'smooth',block:'nearest'})}};
 if(DAY)startGame();else{document.body.classList.add('intro-mode');$('intro').hidden=false}
