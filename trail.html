@@ -87,6 +87,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,8vw,38px);lin
 .trail li:last-child::before{display:none}
 .trail .node{flex:none;width:36px;height:36px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;z-index:1}
 .trail .card{flex:1;min-width:0;background:var(--chalk);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;justify-content:center}
+.trail .card{flex-direction:row;justify-content:flex-start;align-items:center;gap:12px;text-align:left}.trail .card .cn{display:flex;flex-direction:column;gap:2px;min-width:0}.trail .badge{flex:none;display:block}
 .trail .card b{font-family:var(--display);font-weight:800;font-size:19px;line-height:1.15}
 .trail .card span{font-size:13px;color:var(--muted);font-weight:600;margin-top:1px}
 .trail li.new .card{animation:pop .45s ease-out}
@@ -172,6 +173,12 @@ const $=id=>document.getElementById(id);
 const MAX=6;
 let P=null,clubs=[],wrong=[],hints=[],done=false,result='',answer='',explain='',busy=false,names=[],sel=-1,fresh=0;
 const key=()=>`amiDrogbaTrail:${P.day}`;
+const BADGES={"Monaco":["#d4213d","#ffffff","MON"],"Juventus":["#111111","#ffffff","JUV"],"Arsenal":["#d4213d","#ffffff","ARS"],"Barcelona":["#a50044","#004d98","BAR"],"New York Red Bulls":["#d4213d","#1b2a49","NYR"],"Malmö":["#5bb4e5","#ffffff","MFF"],"Ajax":["#d4213d","#ffffff","AJA"],"Inter":["#0b3d91","#111111","INT"],"AC Milan":["#d4213d","#111111","MIL"],"Paris Saint-Germain":["#13265c","#d4213d","PSG"],"Manchester United":["#d4213d","#111111","MUN"],"LA Galaxy":["#13265c","#f2c230","LAG"],"Le Mans":["#f2c230","#d4213d","LEM"],"Guingamp":["#d4213d","#111111","GUI"],"Marseille":["#6cc4ee","#ffffff","OM"],"Chelsea":["#0b3d91","#ffffff","CHE"],"Shanghai Shenhua":["#1d5fb8","#ffffff","SHA"],"Galatasaray":["#d4213d","#f2c230","GAL"],"Montreal Impact":["#1d5fb8","#111111","MTL"],"Phoenix Rising":["#d4213d","#111111","PHX"],"Sporting CP":["#1f8a4c","#ffffff","SCP"],"Real Madrid":["#ffffff","#d9b24c","RMA"],"Al Nassr":["#f2c230","#13265c","NAS"],"Southampton":["#d4213d","#ffffff","SOU"],"Tottenham":["#13265c","#ffffff","TOT"],"Los Angeles FC":["#111111","#c8a34a","LAF"],"Brescia":["#1d5fb8","#ffffff","BRE"],"New York City FC":["#6cc4ee","#f08a24","NYC"],"Nacional":["#ffffff","#1d5fb8","NAC"],"Groningen":["#1f8a4c","#ffffff","GRO"],"Liverpool":["#d4213d","#f2c230","LIV"],"Atlético Madrid":["#d4213d","#ffffff","ATM"],"Grêmio":["#6cc4ee","#111111","GRE"],"Inter Miami":["#f4a6c1","#111111","MIA"]};
+// A simple shield in the club's colours with its initials. These are not the clubs' official crests.
+const badge=n=>{const b=BADGES[n]||(()=>{let h=0;for(const ch of n)h=(h*31+ch.charCodeAt(0))>>>0;return['hsl('+(h%360)+',55%,38%)','#ffffff',n.replace(/[^A-Za-zÀ-ÿ ]/g,'').split(/\s+/).map(w=>w[0]).join('').slice(0,3).toUpperCase()]})();
+  const lum=c=>{const m=/^#(..)(..)(..)$/.exec(c);if(!m)return 0;const[r,g,bl]=[1,2,3].map(i=>parseInt(m[i],16));return(r*299+g*587+bl*114)/1000};
+  const ink=lum(b[0])>150?'#121212':'#ffffff';
+  return `<svg class="badge" viewBox="0 0 40 46" width="34" height="40" aria-hidden="true" focusable="false"><path d="M20 2l16 5v14c0 11-7 19-16 23C11 40 4 32 4 21V7z" fill="${b[0]}" stroke="#121212" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 12h32v5H4z" fill="${b[1]}" opacity=".95"/><text x="20" y="32" text-anchor="middle" font-family="Libre Franklin,Arial,sans-serif" font-weight="800" font-size="${b[2].length>2?10:12}" fill="${ink}">${esc(b[2])}</text></svg>`};
 const save=()=>{try{localStorage.setItem(key(),JSON.stringify({clubs,wrong,hints,done,result,answer,explain}))}catch{}};
 const load=()=>{try{const d=JSON.parse(localStorage.getItem(key())||'null');if(!d)return false;if(Array.isArray(d.clubs)&&d.clubs.length>=clubs.length)clubs=d.clubs;wrong=Array.isArray(d.wrong)?d.wrong.slice(0,MAX):[];hints=Array.isArray(d.hints)?d.hints.slice(0,3):[];done=!!d.done;result=d.result||'';answer=d.answer||'';explain=d.explain||'';return true}catch{return false}};
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
@@ -197,7 +204,7 @@ function status(m,k){const s=$('status');s.textContent=m||'';s.className='status
 function render(){
   const T=$('trail');T.innerHTML='';
   const startNew=clubs.length-fresh;
-  clubs.forEach((c,i)=>{const li=document.createElement('li');li.className=(fresh&&i>=startNew?'new':'')+(done&&result==='solved'?' win':'');li.innerHTML=`<span class="node">${i+1}</span><div class="card"><b>${esc(c.club)}</b><span>${esc(c.years)}</span></div>`;T.appendChild(li)});
+  clubs.forEach((c,i)=>{const li=document.createElement('li');li.className=(fresh&&i>=startNew?'new':'')+(done&&result==='solved'?' win':'');li.innerHTML=`<span class="node">${i+1}</span><div class="card">${badge(c.club)}<div class="cn"><b>${esc(c.club)}</b><span>${esc(c.years)}</span></div></div>`;T.appendChild(li)});
   const left=P.total-clubs.length;
   if(left>0&&!done){const li=document.createElement('li');li.className='locked';li.innerHTML=`<span class="node">?</span><div class="card">${left} more club${left===1?'':'s'} to come</div>`;T.appendChild(li)}
   fresh=0;
