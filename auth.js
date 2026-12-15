@@ -209,7 +209,7 @@
     const left = a && a.trial_ends ? Math.max(0, Math.ceil((Date.parse(a.trial_ends) - Date.now()) / 86400000)) : 0;
     const plan = !a ? 'Signed in · progress syncs across devices' : a.status === 'subscribed' ? 'Daily Rondo Plus · archive unlocked' : a.status === 'trial' ? `Free trial: ${left} day${left === 1 ? '' : 's'} left · archive unlocked` : 'Free trial ended · archive locked';
     acct.innerHTML = u
-      ? `<b>${esc(FIQ.profile ? FIQ.profile.username : u.email)}</b><small>${plan}</small><div class="row"><a class="fiq-btn solid" href="/stats.html">Stats</a><button class="fiq-btn" type="button" id="fiqOut">Sign out</button></div>`
+      ? `<b>${esc(FIQ.profile ? FIQ.profile.username : u.email)}</b><small>${plan}</small><div class="row"><a class="fiq-btn solid" href="/stats.html">Leaderboard</a><button class="fiq-btn" type="button" id="fiqOut">Sign out</button></div>`
       : `<b>Save your progress</b><small>Create an account for a 7-day free trial of the archive, plus streaks and leaderboards.</small><div class="row"><button class="fiq-btn solid" type="button" id="fiqIn">Sign in</button><a class="fiq-btn" href="/stats.html">Leaderboards</a></div>`;
     syncLb();
     const i = $('fiqIn'), o = $('fiqOut');
