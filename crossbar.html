@@ -361,7 +361,7 @@ $('revealBtn').onclick=async()=>{if(done||busy)return;
 function finish(byReveal){stopClock();done=true;busy=false;wasRevealed=byReveal||wasRevealed;save();render();status('');
   document.querySelectorAll('#grid .cell:not(.block)').forEach(el=>el.classList.add('win'));
   setTimeout(showResult,900);if(!wasRevealed&&window.FIQ&&FIQ.confetti)setTimeout(FIQ.confetti,900)}
-function resultText(){return wasRevealed?`⚽ The Daily Rondo · Crossbar Challenge No. ${P.no}${P.title?' · “'+P.title+'”':''}\n🏳️ Revealed after ${fmt(elapsed)}`:`⚽ The Daily Rondo · Crossbar Challenge No. ${P.no}${P.title?' · “'+P.title+'”':''}\n✅ Solved in ${fmt(elapsed)}${checks?` · ${checks} check${checks===1?'':'s'}`:' · no checks'}`}
+function resultText(){return wasRevealed?`⚽ The Daily Rondo · Crossbar Challenge No. ${P.no}${P.title?' · “'+P.title+'”':''}\n🏳️ Revealed after ${fmt(elapsed)}`:`⚽ The Daily Rondo · Crossbar Challenge No. ${P.no}${P.title?' · “'+P.title+'”':''}\n✅ Solved in ${fmt(elapsed)}${checks?` · 💡 ${checks} check${checks===1?'':'s'} used`:' · 🏅 no checks'}`}
 function showResult(){$('mTitle').textContent=wasRevealed?'Puzzle revealed':'Full time!';$('mTime').textContent=fmt(elapsed);
   $('mText').textContent=wasRevealed?'Come back tomorrow for a new one.':(checks?`Solved with ${checks} check${checks===1?'':'s'}. A new puzzle arrives tomorrow.`:'Solved without a single check. A new puzzle arrives tomorrow.');
   $('modal').classList.add('open');$('modal').setAttribute('aria-hidden','false');$('mClose').focus()}

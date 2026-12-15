@@ -77,7 +77,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,9vw,60px);lin
     if (kind === 'Anorak') return !Array.isArray(d.res) || d.res.length < 3 ? null : (d.res.filter(r => r && r.correct).length === 3 ? 'perfect' : 'done');
     if (!d.done) return null;
     if (kind === 'CW') return !d.wasRevealed && !cnt(d.checks) ? 'perfect' : 'done';
-    if (kind === 'Cryptic') return !d.revealed && !cnt(d.hints) && cnt(d.tries) <= 1 ? 'perfect' : 'done';
+    if (kind === 'Cryptic') return !d.revealed && !cnt(d.hints) && !cnt(d.parts) && cnt(d.tries) <= 1 ? 'perfect' : 'done';
     if (kind === 'Trail') return d.result === 'solved' && !cnt(d.hints) && !cnt(d.wrong) ? 'perfect' : 'done';
     return 'done';
   }

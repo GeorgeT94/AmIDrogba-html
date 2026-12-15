@@ -249,8 +249,8 @@ $('hintBtn').onclick=async()=>{if(done||busy||hints.length>=P.hints)return;busy=
 let armed=0;$('revealBtn').onclick=async()=>{if(done||busy)return;
   if(!armed){armed=1;$('revealBtn').textContent='Tap again to give up';status('Giving up shows the answer and ends today’s trail.');setTimeout(()=>{armed=0;if(!done)$('revealBtn').textContent='Give up'},3500);return}
   armed=0;busy=true;try{const r=await api({day:P.day,action:'reveal'});finish(r,'missed')}catch{status('Couldn’t reach the server. Try again.','bad')}finally{busy=false}};
-const resultText=()=>{const h=hints.length?hints.length+' hint'+(hints.length===1?'':'s'):'no hints',t=`⚽ The Daily Rondo · Football Heritage No. ${P.no}${P.title?' · “'+P.title+'”':''}\n`;
-  return result==='solved'?t+`✅ Solved on guess ${wrong.length+1}/${MAX} · ${h}`:t+`❌ Missed after ${wrong.length} wrong guess${wrong.length===1?'':'es'}`};
+const resultText=()=>{const h=hints.length?'💡 '+hints.length+' hint'+(hints.length===1?'':'s')+' used':'🏅 no hints',t=`⚽ The Daily Rondo · Football Heritage No. ${P.no}${P.title?' · “'+P.title+'”':''}\n`;
+  return result==='solved'?t+`✅ Solved on guess ${wrong.length+1}/${MAX} · ${h}`:t+`❌ Missed after ${wrong.length} wrong guess${wrong.length===1?'':'es'}${hints.length?' · '+h:''}`};
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(resultText()+(location.protocol.startsWith('http')?`\n${location.origin}/trail.html`:''));$('copyBtn').textContent='Copied ✓'}catch{$('copyBtn').textContent='Copy not available'}};
 
 // ---- start screen: Play / Continue / See result, plus the archive ----

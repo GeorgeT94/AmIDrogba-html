@@ -38,7 +38,7 @@
     const d = J(val); if (!d || !isDone(kind, val)) return null;
     if (kind === 'Result') { const won = !!d.won; return { game, won, points: won ? clamp((+d.score || 100) - 30, 20, 100) : 0, detail: { score: d.score, questions: d.questions, guesses: d.acc } }; }
     if (kind === 'CW') { const won = !d.wasRevealed; return { game, won, points: won ? clamp(100 - 5 * (d.checks || 0) - Math.floor((d.elapsed || 0) / 30), 40, 100) : 0, detail: { seconds: d.elapsed, checks: d.checks } }; }
-    if (kind === 'Cryptic') { const won = !d.revealed; return { game, won, points: won ? clamp(100 - 10 * cnt(d.hints) - 5 * Math.max(0, cnt(d.tries) - 1), 40, 100) : 0, detail: { hints: cnt(d.hints), tries: cnt(d.tries) } }; }
+    if (kind === 'Cryptic') { const won = !d.revealed; return { game, won, points: won ? clamp(100 - 10 * (cnt(d.hints) + cnt(d.parts)) - 5 * Math.max(0, cnt(d.tries) - 1), 40, 100) : 0, detail: { hints: cnt(d.hints) + cnt(d.parts), tries: cnt(d.tries) } }; }
     if (kind === 'Trail') { const won = d.result === 'solved'; return { game, won, points: won ? clamp(100 - 10 * cnt(d.hints) - 10 * cnt(d.wrong), 30, 100) : 0, detail: { hints: cnt(d.hints), wrong: cnt(d.wrong) } }; }
     if (kind === 'Anorak') { const c = d.res.filter(r => r && r.correct).length; return { game, won: c >= 2, points: Math.round(c * 100 / 3), detail: { correct: c } }; }
     if (kind === 'Higher') { const c = d.res.filter(r => r && r.correct).length; return { game, won: c >= 3, points: c * 20, detail: { correct: c } }; }

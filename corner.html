@@ -46,6 +46,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,8vw,38px);lin
 .status{min-height:24px;text-align:center;font-weight:600;font-size:15px;margin:0 0 14px}.status.good{color:var(--hit)}.status.bad{color:var(--miss)}
 .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
 .pill{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:10px 20px;font-weight:800;font-size:15px}.pill:hover{background:var(--soft)}.pill.solid{background:var(--ink);color:#fff}.pill.solid:hover{background:#333}.pill:disabled{opacity:.4;cursor:default}
+.parts{margin:0 0 12px}.parts .pill{font-size:13px}
 .hints{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-direction:column;gap:8px}
 .hints li{background:var(--chalk);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.35}.hints li b{font-weight:800}
 .explain{background:var(--mint);border-radius:12px;padding:16px 18px;margin-bottom:18px;font-size:16px;line-height:1.4}.explain h2{font-family:var(--display);font-size:22px;margin:0 0 4px}
@@ -120,6 +121,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,8vw,38px);lin
     <button class="pill" id="hintBtn" type="button">Hint</button>
     <button class="pill" id="revealBtn" type="button">Reveal</button>
   </div>
+  <div class="actions parts" id="partsRow" role="group" aria-label="Show part of the wordplay"><button class="pill" data-k="def" type="button">Show definition</button><button class="pill" data-k="fod" type="button">Show fodder</button><button class="pill" data-k="ind" type="button">Show indicator</button></div>
   <ul class="hints" id="hints"></ul>
   <div class="explain hidden" id="explain"><h2 id="exTitle"></h2><span id="exText"></span><div class="actions" style="margin:14px 0 0"><button class="pill solid" id="copyBtn" type="button">Copy result</button></div></div>
   <div class="kb" id="kb" aria-label="On-screen keyboard"></div>
@@ -128,10 +130,10 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,8vw,38px);lin
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
-let P=null,letters=[],pos=0,hints=[],tries=0,done=false,revealed=false,answer='',explain='',busy=false;
+let P=null,letters=[],pos=0,hints=[],parts=[],tries=0,done=false,revealed=false,answer='',explain='',busy=false;
 const key=()=>`amiDrogbaCryptic:${P.day}`;
-const save=()=>{try{localStorage.setItem(key(),JSON.stringify({letters,hints,tries,done,revealed,answer,explain}))}catch{}};
-const load=()=>{try{const d=JSON.parse(localStorage.getItem(key())||'null');if(!d)return false;letters=(d.letters||[]).slice(0,P.len).map(x=>/^[A-Z]$/.test(x)?x:'');while(letters.length<P.len)letters.push('');hints=Array.isArray(d.hints)?d.hints.slice(0,3):[];tries=d.tries|0;done=!!d.done;revealed=!!d.revealed;answer=d.answer||'';explain=d.explain||'';return true}catch{return false}};
+const save=()=>{try{localStorage.setItem(key(),JSON.stringify({letters,hints,parts,tries,done,revealed,answer,explain}))}catch{}};
+const load=()=>{try{const d=JSON.parse(localStorage.getItem(key())||'null');if(!d)return false;letters=(d.letters||[]).slice(0,P.len).map(x=>/^[A-Z]$/.test(x)?x:'');while(letters.length<P.len)letters.push('');hints=Array.isArray(d.hints)?d.hints.slice(0,3):[];parts=Array.isArray(d.parts)?d.parts.filter(x=>x&&['def','fod','ind'].includes(x.k)):[];tries=d.tries|0;done=!!d.done;revealed=!!d.revealed;answer=d.answer||'';explain=d.explain||'';return true}catch{return false}};
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 async function api(body){const r=await fetch('/api/cryptic'+(body?'':dayParam),body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
 
@@ -155,7 +157,8 @@ function render(){
   $('boxes').style.setProperty('--n',P.len);
   const bx=$('boxes');bx.innerHTML='';
   for(let i=0;i<P.len;i++){const d=document.createElement('div');d.className='box'+(!done&&i===pos?' cur':'')+(done&&!revealed?' ok':'');d.textContent=letters[i]||'';d.addEventListener('click',()=>{if(!done){pos=i;render()}});bx.appendChild(d)}
-  $('hints').innerHTML=hints.map((h,i)=>`<li><b>Hint ${i+1}.</b> ${esc(h)}</li>`).join('');
+  $('hints').innerHTML=hints.map((h,i)=>`<li><b>Hint ${i+1}.</b> ${esc(h)}</li>`).join('')+parts.map(p=>`<li><b>${PN[p.k]}.</b> ${esc(p.t)}</li>`).join('');
+  $('partsRow').classList.toggle('hidden',!P.parts||done);document.querySelectorAll('#partsRow button').forEach(b=>{b.disabled=done||parts.some(p=>p.k===b.dataset.k)});
   $('hintBtn').disabled=done||hints.length>=P.hints;$('hintBtn').textContent=hints.length>=P.hints?'No more hints':'Hint';
   $('submit').disabled=done;$('revealBtn').disabled=done;
   const ex=$('explain');ex.classList.toggle('hidden',!done);
@@ -177,11 +180,15 @@ async function submit(){if(done||busy)return;if(letters.some(x=>!x)){status(`Fil
     else{save();status('Not quite. Have another look at the clue.','bad');const b=$('boxes');b.classList.add('bad');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');setTimeout(()=>b.classList.remove('bad'),900)}
   }catch{status('Couldn’t reach the server. Try again.','bad')}finally{busy=false}}
 $('submit').onclick=submit;
+const PN={def:'Definition',fod:'Fodder',ind:'Indicator'};
+document.querySelectorAll('#partsRow button').forEach(b=>b.onclick=async()=>{if(done||busy||parts.some(p=>p.k===b.dataset.k))return;busy=true;try{const r=await api({day:P.day,action:'part',k:b.dataset.k});parts.push({k:r.k,t:r.text});save();render()}catch{status('Couldn’t reach the server. Try again.','bad')}busy=false});
 $('hintBtn').onclick=async()=>{if(done||busy||hints.length>=P.hints)return;busy=true;try{const r=await api({day:P.day,action:'hint',n:hints.length+1});hints.push(r.hint);save();render()}catch{status('Couldn’t reach the server. Try again.','bad')}finally{busy=false}};
 let armed=0;$('revealBtn').onclick=async()=>{if(done||busy)return;
   if(!armed){armed=1;$('revealBtn').textContent='Tap again to reveal';status('Revealing ends the puzzle without a clean solve.');setTimeout(()=>{armed=0;if(!done)$('revealBtn').textContent='Reveal'},3500);return}
   armed=0;busy=true;try{const r=await api({day:P.day,action:'reveal'});answer=r.answer;explain=r.explain;letters=[...r.answer];done=true;revealed=true;save();status('');render();setTimeout(()=>openResult(null,false),700)}catch{status('Couldn’t reach the server. Try again.','bad')}finally{busy=false}};
-const resultText=()=>revealed?`⚽ The Daily Rondo · Cryptic Corner No. ${P.no}${P.title?' · “'+P.title+'”':''}\n🏳️ Revealed after ${tries} ${tries===1?'try':'tries'}`:`⚽ The Daily Rondo · Cryptic Corner No. ${P.no}${P.title?' · “'+P.title+'”':''}\n✅ Solved in ${tries} ${tries===1?'try':'tries'} · ${hints.length?hints.length+' hint'+(hints.length===1?'':'s'):'no hints'}`;
+const helpUsed=()=>hints.length+parts.length;
+const helpText=()=>helpUsed()?`💡 ${helpUsed()} hint${helpUsed()===1?'':'s'} used`:'🏅 no hints';
+const resultText=()=>revealed?`⚽ The Daily Rondo · Cryptic Corner No. ${P.no}${P.title?' · “'+P.title+'”':''}\n🏳️ Revealed after ${tries} ${tries===1?'try':'tries'}${helpUsed()?' · '+helpText():''}`:`⚽ The Daily Rondo · Cryptic Corner No. ${P.no}${P.title?' · “'+P.title+'”':''}\n✅ Solved in ${tries} ${tries===1?'try':'tries'} · ${helpText()}`;
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(resultText()+(location.protocol.startsWith('http')?`\n${location.origin}/corner.html`:''));$('copyBtn').textContent='Copied ✓'}catch{$('copyBtn').textContent='Copy not available'}};
 
 // ---- start screen: Play / Continue / See result, plus the archive ----

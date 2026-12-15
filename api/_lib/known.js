@@ -11,7 +11,7 @@ function cleanKnown(raw) {
   const k = raw && typeof raw === 'object' ? raw : {};
   const routes = {};
   if (k.routes && typeof k.routes === 'object') for (const id of Object.keys(k.routes)) if (ROUTE_IDS.has(id)) routes[id] = uniqInts(k.routes[id], 6);
-  const guesses = Array.isArray(k.guesses) ? k.guesses.filter(n => typeof n === 'string' && KNOWN_NAMES.has(n)).slice(0, 6) : [];
+  const guesses = Array.isArray(k.guesses) ? k.guesses.filter(n => typeof n === 'string' && KNOWN_NAMES.has(n)).slice(0, 8) : [];
   return { routes, wild: uniqInts(k.wild, 8), guesses };
 }
 module.exports = { cleanKnown };

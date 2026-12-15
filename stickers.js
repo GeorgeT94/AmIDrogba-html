@@ -16,7 +16,7 @@
     if (kind === 'Higher') return !Array.isArray(d.res) || d.res.length < 5 ? null : { s: d.res.filter(r => r && r.correct).length === 5 ? 'perfect' : 'done' };
     if (!d.done) return null;
     if (kind === 'CW') { const clean = !d.wasRevealed && !cnt(d.checks); return { s: clean ? 'perfect' : 'done', fast: clean && (+d.elapsed || 9999) <= 120 }; }
-    if (kind === 'Cryptic') return { s: !d.revealed && !cnt(d.hints) && cnt(d.tries) <= 1 ? 'perfect' : 'done' };
+    if (kind === 'Cryptic') return { s: !d.revealed && !cnt(d.hints) && !cnt(d.parts) && cnt(d.tries) <= 1 ? 'perfect' : 'done' };
     if (kind === 'Trail') return { s: d.result === 'solved' && !cnt(d.hints) && !cnt(d.wrong) ? 'perfect' : 'done', first: d.result === 'solved' && !cnt(d.wrong) };
     return { s: 'done' };
   }

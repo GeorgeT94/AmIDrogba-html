@@ -878,7 +878,142 @@ const DAILY=[
   ['Have I played for three or more senior clubs?','clubs>=3',true],
   ['Have I played for four or more senior clubs?','clubs>=4',true],
   ['Do I have a good shot?','sho>=80',true],
-  ['Have I played in three or more different leagues?','leagues>=3',false]])}
+  ['Have I played in three or more different leagues?','leagues>=3',false]])},
+{date:'2026-12-18',no:20,target:'Bukayo Saka',routes:routes({
+ club:[
+  ['Do I play my football in England right now?','curLeague:Premier League',true],
+  ['Do I play in the north of England?','curAny:Newcastle Utd|Sunderland|Leeds United|Hull City|Liverpool|Manchester City|Man Utd|Everton',false],
+  ['Do I play in London?','curAny:Arsenal|Chelsea|Spurs|Crystal Palace|Brentford|Fulham',true],
+  ['Do I play in south or west London?','curAny:Chelsea|Fulham|Brentford|Crystal Palace',false],
+  ['Do I play in north London?','curAny:Arsenal|Spurs',true],
+  ['Am I at Arsenal right now?','cur:Arsenal',true]],
+ position:[
+  ['Do I wear gloves for a living?','positionCategory','GK',false],
+  ['Am I a midfielder?','positionCategory','MID',false],
+  ['Do I spend my time up front?','posAny:ST|CF|LW|RW|LF|RF',true],
+  ['Do I play on the wing?','posAny:LW|RW|LM|RM',true],
+  ['Am I left-footed?','leftFoot',true],
+  ['Do I have a perfect 5-star weaker foot?','weak>=5',false]],
+ nationality:[
+  ['Am I from Europe?','continent:Europe',true],
+  ['Am I from an EU country?','euNationality',false],
+  ['Am I from the British Isles?','nationAny:England|Scotland|Wales|Northern Ireland|Republic of Ireland',true],
+  ['Am I Scottish?','nation:Scotland',false],
+  ['Am I English?','nation:England',true],
+  ['Have I won an international trophy with my country?','trophyInternational',false]],
+ achievements:[
+  ['Have I lifted a major trophy?','trophyAny',true],
+  ['Have I won La Liga?','trophy:La Liga',false],
+  ['Have I won the FA Cup?','trophy:FA Cup',true],
+  ['Have I won the Champions League?','trophy:UEFA Champions League',false],
+  ['Have I won the League Cup?','trophy:League Cup',false],
+  ['Have I won the Community Shield?','trophy:Community Shield',true]],
+ personal:[
+  ['Am I over 26?','age>=27',false],
+  ['Am I quick?','pac>=73',true],
+  ['Am I a good passer?','pas>=67',true],
+  ['Am I a good dribbler?','dri>=72',true],
+  ['Do I have a good shot?','sho>=64',true],
+  ['Am I a top tackler?','def>=63',false]]
+}),wild:wild([
+  ['Have I played in the Premier League?','league:Premier League',true],
+  ['Have I played for three or more senior clubs?','clubs>=3',false],
+  ['Have I played in La Liga?','league:La Liga',false],
+  ['Does my name contain a K?','nameHas:K',true],
+  ['Is my surname seven letters or longer?','surnameLen>=7',false],
+  ['Am I among the very best players around?','rating>=76',true],
+  ['Have I played in Serie A?','league:Serie A',false],
+  ['Do I have real flair on the ball?','skill>=3',true]])},
+{date:'2026-12-19',no:21,target:'Alisson',routes:routes({
+ club:[
+  ['Do I play my football in England right now?','curLeague:Premier League',true],
+  ['Do I play in London?','curAny:Arsenal|Chelsea|Spurs|Crystal Palace|Brentford|Fulham',false],
+  ['Do I play in the north of England?','curAny:Newcastle Utd|Sunderland|Leeds United|Hull City|Liverpool|Manchester City|Man Utd|Everton',true],
+  ['Do I play in Manchester?','curAny:Manchester City|Man Utd',false],
+  ['Do I play on Merseyside?','curAny:Liverpool|Everton',true],
+  ['Am I at Liverpool right now?','cur:Liverpool',true]],
+ position:[
+  ['Do I spend my time up front?','positionCategory','FWD',false],
+  ['Am I a midfielder?','positionCategory','MID',false],
+  ['Do I wear gloves for a living?','positionCategory','GK',true],
+  ['Am I right-footed?','rightFoot',true],
+  ['Do I have a weaker foot rated 3 stars or better?','weak>=3',true],
+  ['Do I have a weaker foot rated 4 stars or better?','weak>=4',false]],
+ nationality:[
+  ['Am I from Europe?','continent:Europe',false],
+  ['Am I from Africa?','continent:Africa',false],
+  ['Am I from South America?','continent:South America',true],
+  ['Am I Argentine?','nation:Argentina',false],
+  ['Am I Brazilian?','nation:Brazil',true],
+  ['Have I won an international trophy with my country?','trophyInternational',true]],
+ achievements:[
+  ['Have I lifted a major trophy?','trophyAny',true],
+  ['Have I won La Liga?','trophy:La Liga',false],
+  ['Have I won the Premier League?','trophy:Premier League',true],
+  ['Have I won the Europa League?','trophy:Europa League',false],
+  ['Have I won the Champions League?','trophy:UEFA Champions League',true],
+  ['Have I won the World Cup?','trophyWorldCup',false]],
+ personal:[
+  ['Am I over 29?','age>=30',true],
+  ['Am I very quick?','pac>=90',false],
+  ['Am I a good passer?','pas>=67',true],
+  ['Am I a good dribbler?','dri>=72',true],
+  ['Do I have a good shot?','sho>=64',true],
+  ['Am I a top tackler?','def>=63',false]]
+}),wild:wild([
+  ['Have I played in Serie A?','league:Serie A',true],
+  ['Have I played in La Liga?','league:La Liga',false],
+  ['Have I played for three or more senior clubs?','clubs>=3',true],
+  ['Have I played in Ligue 1?','league:Ligue 1',false],
+  ['Have I played in two or more different leagues?','leagues>=2',true],
+  ['Is my surname eight letters or longer?','surnameLen>=8',false],
+  ['Do I play in Italy right now?','curLeague:Serie A Enilive',false],
+  ['Am I among the very best players around?','rating>=76',true]])},
+{date:'2026-12-20',no:22,target:'Jamal Musiala',routes:routes({
+ club:[
+  ['Do I play my football in Germany right now?','curLeague:Bundesliga',true],
+  ['Do I play in the north of Germany?','curAny:Hamburger SV|SV Werder Bremen|Union Berlin',false],
+  ['Do I play in the west of Germany?','curAny:Borussia Dortmund|FC Schalke 04|M\'gladbach|1. FC Köln|Leverkusen',false],
+  ['Do I play in Bavaria?','curAny:FC Bayern München|FC Augsburg',true],
+  ['Do I play for one of Germany’s big clubs?','curAny:FC Bayern München|Borussia Dortmund|Leverkusen|RB Leipzig',true],
+  ['Am I at Bayern Munich right now?','cur:FC Bayern München',true]],
+ position:[
+  ['Do I wear gloves for a living?','positionCategory','GK',false],
+  ['Do I spend my time up front?','positionCategory','FWD',false],
+  ['Am I a midfielder?','positionCategory','MID',true],
+  ['Am I an attacking midfielder?','pos:CAM',true],
+  ['Am I a skill-move specialist?','skill>=4',true],
+  ['Am I left-footed?','leftFoot',false]],
+ nationality:[
+  ['Am I from Europe?','continent:Europe',true],
+  ['Am I from the British Isles?','nationAny:England|Scotland|Wales|Northern Ireland|Republic of Ireland',false],
+  ['Am I from the Iberian Peninsula?','nationAny:Spain|Portugal',false],
+  ['Am I from France or Italy?','nationAny:France|Italy',false],
+  ['Am I from Germany or the Low Countries?','nationAny:Germany|Holland|Belgium|Luxembourg',true],
+  ['Am I German?','nation:Germany',true]],
+ achievements:[
+  ['Have I lifted a major trophy?','trophyAny',true],
+  ['Have I won the Premier League?','trophy:Premier League',false],
+  ['Have I won La Liga?','trophy:La Liga',false],
+  ['Have I won the Bundesliga?','trophy:Bundesliga',true],
+  ['Have I won the Champions League?','trophy:UEFA Champions League',true],
+  ['Have I won the World Cup?','trophyWorldCup',false]],
+ personal:[
+  ['Am I over 25?','age>=26',false],
+  ['Am I quick?','pac>=73',true],
+  ['Am I a good passer?','pas>=67',true],
+  ['Am I a good dribbler?','dri>=72',true],
+  ['Do I have a good shot?','sho>=64',true],
+  ['Am I a top tackler?','def>=63',false]]
+}),wild:wild([
+  ['Have I played in the Bundesliga?','league:Bundesliga',true],
+  ['Have I played in the Premier League?','league:Premier League',false],
+  ['Have I played in La Liga?','league:La Liga',false],
+  ['Does my name contain a J?','nameHas:J',true],
+  ['Have I played for three or more senior clubs?','clubs>=3',false],
+  ['Am I among the very best players around?','rating>=76',true],
+  ['Is my surname eight letters or longer?','surnameLen>=8',false],
+  ['Do I have a weaker foot rated 4 stars or better?','weak>=4',true]])}
 ];
 
 module.exports={DAILY,ROUTE_META};

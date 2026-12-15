@@ -362,3 +362,65 @@ select (created_at at time zone 'Europe/London')::date as day, game,
 from public.activity where event = 'share' group by 1, 2 order by 1 desc, 2;
 
 revoke all on public.shares_log, public.shares_daily from anon, authenticated;
+
+-- ============================================================
+-- Leaderboards show how many scored days used hints (or crossword checks). Re-runnable.
+-- ============================================================
+drop function if exists public.leaderboard(text, text);
+create or replace function public.leaderboard(p_game text default null, p_period text default 'week')
+returns table (rank bigint, username text, points bigint, played bigint, wins bigint, hinted bigint)
+language sql stable security definer set search_path = public
+as $$
+  select row_number() over (order by sum(r.points) desc, count(*) filter (where r.won) desc, p.username),
+         p.username,
+         sum(r.points)::bigint,
+         count(*)::bigint,
+         (count(*) filter (where r.won))::bigint,
+         (count(*) filter (where coalesce((r.detail->>'hints')::int, 0) + coalesce((r.detail->>'checks')::int, 0) > 0))::bigint
+  from public.results r
+  join public.profiles p on p.user_id = r.user_id
+  where (p_game is null or r.game = p_game)
+    and r.day >= case p_period
+          when 'today' then (now() at time zone 'Europe/London')::date
+          when 'week'  then (now() at time zone 'Europe/London')::date - 6
+          when 'month' then (now() at time zone 'Europe/London')::date - 29
+          else date '2000-01-01' end
+  group by p.user_id, p.username
+  order by 1
+  limit 50
+$$;
+revoke all on function public.leaderboard(text, text) from public;
+grant execute on function public.leaderboard(text, text) to anon, authenticated;
+
+drop function if exists public.group_leaderboard(text, text, text);
+create or replace function public.group_leaderboard(p_code text, p_game text default null, p_period text default 'week')
+returns table (rank bigint, username text, points bigint, played bigint, wins bigint, hinted bigint)
+language plpgsql stable security definer set search_path = public
+as $$
+declare gid uuid;
+begin
+  select g.id into gid from public.groups g join public.group_members m on m.group_id = g.id
+  where g.code = lower(trim(p_code)) and m.user_id = auth.uid();
+  if gid is null then raise exception 'not a member'; end if;
+  return query
+    select (row_number() over (order by coalesce(sum(r.points),0) desc, count(r.*) filter (where r.won) desc, p.username))::bigint,
+           p.username,
+           coalesce(sum(r.points),0)::bigint,
+           count(r.*)::bigint,
+           (count(r.*) filter (where r.won))::bigint,
+           (count(r.*) filter (where coalesce((r.detail->>'hints')::int, 0) + coalesce((r.detail->>'checks')::int, 0) > 0))::bigint
+    from public.group_members gm
+    join public.profiles p on p.user_id = gm.user_id
+    left join public.results r on r.user_id = gm.user_id
+      and (p_game is null or r.game = p_game)
+      and r.day >= case p_period
+            when 'today' then (now() at time zone 'Europe/London')::date
+            when 'week'  then (now() at time zone 'Europe/London')::date - 6
+            when 'month' then (now() at time zone 'Europe/London')::date - 29
+            else date '2000-01-01' end
+    where gm.group_id = gid
+    group by p.user_id, p.username
+    order by 1;
+end $$;
+revoke all on function public.leaderboard(text, text), public.group_leaderboard(text, text, text) from public;
+grant execute on function public.leaderboard(text, text), public.group_leaderboard(text, text, text) to anon, authenticated;
