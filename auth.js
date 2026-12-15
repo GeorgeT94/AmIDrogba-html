@@ -6,7 +6,7 @@
 (() => {
   const SB_SRC = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
   const GAME = { Result: 'drogba', CW: 'crossbar', Cryptic: 'corner', Trail: 'trail', Anorak: 'anorak', Higher: 'higher', Deep: 'deep' };
-  const GAME_NAMES = { drogba: 'Am I … Drogba?', crossbar: 'Crossbar Challenge', corner: 'Cryptic Corner', trail: 'Football Heritage', anorak: 'Are You an Anorak?', higher: 'Highs and Lows', deep: 'Krillion' };
+  const GAME_NAMES = { drogba: 'Am I … Drogba?', crossbar: 'Crossbar Challenge', corner: 'Cryptic Corner', trail: 'Football Heritage', anorak: 'Are You an Anorak?', higher: 'Highs and Lows', deep: 'Longshots' };
   const AUTO_NAME = /^fan[0-9a-f]{6}$/;   // placeholder given by the database trigger until the player chooses
   const KEY_RE = /^amiDrogba([A-Za-z]+):(\d{4}-\d{2}-\d{2})$/;
   const J = s => { try { return JSON.parse(s); } catch (e) { return null; } };

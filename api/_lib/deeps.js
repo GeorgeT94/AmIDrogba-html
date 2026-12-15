@@ -1,5 +1,5 @@
 'use strict';
-// Krillion: three categories a day. Name a player who fits each one; the less well known your pick, the more points it scores.
+// Longshots: three categories a day. Name a player who fits each one; the less well known your pick, the more points it scores.
 // SERVER ONLY. Eligible players are every roster player (api/_lib/roster.json via the engine) matching the category spec.
 // A category is { label, sub?, club?, nat?, league?, pos? }: club/league/nat are roster strings (see roster.json), pos is Forward|Midfielder|Defender|Goalkeeper.
 // All given fields must match. Each category needs at least MIN_POOL eligible players. After the last date the days repeat in order.

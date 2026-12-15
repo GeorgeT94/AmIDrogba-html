@@ -34,7 +34,7 @@
   add('Debuts', 'd-cryptic', 'Code Breaker', '🗝️', 'bronze', 'Finish Cryptic Corner', t => t.kinds.Cryptic >= 1);
   add('Debuts', 'd-trail', 'Globetrotter', '🌍', 'bronze', 'Finish Football Heritage', t => t.kinds.Trail >= 1);
   add('Debuts', 'd-anorak', 'Notebook Out', '📓', 'bronze', 'Finish Are You an Anorak?', t => t.kinds.Anorak >= 1);
-  add('Debuts', 'd-deep', 'Deep Cut', '🔎', 'bronze', 'Finish Krillion', t => t.kinds.Deep >= 1);
+  add('Debuts', 'd-deep', 'Deep Cut', '🔎', 'bronze', 'Finish Longshots', t => t.kinds.Deep >= 1);
   add('Debuts', 'd-higher', 'Gut Feeling', '🎲', 'bronze', 'Finish Highs and Lows', t => t.kinds.Higher >= 1);
   add('Debuts', 'all-kinds', 'Completionist', '🌟', 'silver', 'Finish every kind of game at least once', t => GAMES.every(k => t.kinds[k] >= 1));
   add('Full marks', 'p-drogba', 'Golden Boot', '🥾', 'gold', 'Full marks in Am I … Drogba?', t => t.perf.Result >= 1);
@@ -42,7 +42,7 @@
   add('Full marks', 'p-cryptic', 'Cryptic Master', '🧠', 'gold', 'Solve a cryptic first try with no hints', t => t.perf.Cryptic >= 1);
   add('Full marks', 'p-trail', 'Heritage Hunter', '🧭', 'gold', 'Solve Football Heritage with no hints or wrong guesses', t => t.perf.Trail >= 1);
   add('Full marks', 'p-anorak', 'Certified Anorak', '🧥', 'gold', 'Get 3 out of 3 in Are You an Anorak?', t => t.perf.Anorak >= 1);
-  add('Full marks', 'p-deep', 'Obscurity Legend', '🕵️', 'gold', 'Score 240 or more in Krillion', t => t.perf.Deep >= 1);
+  add('Full marks', 'p-deep', 'Obscurity Legend', '🕵️', 'gold', 'Score 240 or more in Longshots', t => t.perf.Deep >= 1);
   add('Full marks', 'p-higher', 'Stats Genius', '📈', 'gold', 'Get 5 out of 5 in Highs and Lows', t => t.perf.Higher >= 1);
   add('Full marks', 'perf3', 'Trophy Shelf', '🏆', 'silver', 'Earn 3 full-marks trophies', t => t.perfTotal >= 3);
   add('Full marks', 'perf10', 'Trophy Cabinet', '🏆', 'gold', 'Earn 10 full-marks trophies', t => t.perfTotal >= 10);
