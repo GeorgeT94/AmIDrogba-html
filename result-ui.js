@@ -25,8 +25,26 @@
     root.addEventListener('click', e => { if (e.target === root || e.target.closest('.rs-x')) close(); });
     document.addEventListener('keydown', e => { if (!root.hidden && e.key === 'Escape') close(); });
   }
+  // A short stadium fanfare for a win, synthesised in the browser (no audio files). Stays silent if audio is blocked or the player set localStorage fiqMute=1.
+  FIQ.winSound = () => {
+    try {
+      try { if (localStorage.getItem('fiqMute') === '1') return; } catch (e) {}
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      const ctx = FIQ._ac || (FIQ._ac = new AC()); if (ctx.state === 'suspended') ctx.resume();
+      const t0 = ctx.currentTime + 0.02, out = ctx.createGain(), lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass'; lp.frequency.value = 3200; out.gain.value = 0.09; out.connect(lp); lp.connect(ctx.destination);
+      // Fanfare: three short blasts on G4, then a held C major chord.
+      [[392, 0, 0.12], [392, 0.14, 0.12], [392, 0.28, 0.12], [523.25, 0.42, 0.5], [659.25, 0.42, 0.5], [783.99, 0.42, 0.5]].forEach(([f, dt, d]) => {
+        const o = ctx.createOscillator(), g = ctx.createGain(), t = t0 + dt;
+        o.type = 'square'; o.frequency.value = f; o.connect(g); g.connect(out);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(1, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+        o.start(t); o.stop(t + d + 0.03);
+      });
+    } catch (e) {}
+  };
   // A short burst of confetti for a win. Skipped for people who prefer reduced motion.
   FIQ.confetti = () => {
+    FIQ.winSound();
     try {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       if (!document.getElementById('fiqConfCss')) {
