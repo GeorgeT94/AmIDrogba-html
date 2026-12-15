@@ -46,7 +46,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,8vw,38px);lin
 .status{min-height:24px;text-align:center;font-weight:600;font-size:15px;margin:0 0 14px}.status.good{color:var(--hit)}.status.bad{color:var(--miss)}
 .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
 .pill{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:10px 20px;font-weight:800;font-size:15px}.pill:hover{background:var(--soft)}.pill.solid{background:var(--ink);color:#fff}.pill.solid:hover{background:#333}.pill:disabled{opacity:.4;cursor:default}
-.parts{margin:0 0 12px}.parts .pill{font-size:13px}
+.parts{margin:0 0 12px}.clue mark{color:var(--ink);border-radius:5px;padding:1px 4px;margin:0 -1px}.m-def{background:var(--gold)}.m-fod{background:var(--mint)}.m-ind{background:#fff}.parts .pill[data-k]::before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px;border:1px solid #0003}.parts [data-k=def]::before{background:var(--gold)}.parts [data-k=fod]::before{background:var(--mint)}.parts [data-k=ind]::before{background:#fff}.parts .pill{font-size:13px}
 .hints{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-direction:column;gap:8px}
 .hints li{background:var(--chalk);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.35}.hints li b{font-weight:800}
 .explain{background:var(--mint);border-radius:12px;padding:16px 18px;margin-bottom:18px;font-size:16px;line-height:1.4}.explain h2{font-family:var(--display);font-size:22px;margin:0 0 4px}
@@ -153,11 +153,13 @@ async function buildArchive(){
 $('archBtn').onclick=()=>{const a=$('archive');a.hidden=!a.hidden;if(!a.hidden)buildArchive();$('archBtn').setAttribute('aria-expanded',String(!a.hidden))};
 
 function status(m,k){const s=$('status');s.textContent=m||'';s.className='status'+(k?' '+k:'')}
+function paintClue(){const t=P.clue,hit=[];parts.forEach(p=>(p.marks||[]).forEach(m=>{const re=new RegExp('(^|[^A-Za-z0-9])('+m.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![A-Za-z0-9])','i'),x=re.exec(t);if(x){const a=x.index+x[1].length;hit.push([a,a+m.length,p.k])}}));hit.sort((a,b)=>a[0]-b[0]);let o='',i=0;hit.forEach(([a,b,k])=>{if(a<i)return;o+=esc(t.slice(i,a))+`<mark class="m-${k}">${esc(t.slice(a,b))}</mark>`;i=b});$('clue').innerHTML=o+esc(t.slice(i))}
 function render(){
+  paintClue();
   $('boxes').style.setProperty('--n',P.len);
   const bx=$('boxes');bx.innerHTML='';
   for(let i=0;i<P.len;i++){const d=document.createElement('div');d.className='box'+(!done&&i===pos?' cur':'')+(done&&!revealed?' ok':'');d.textContent=letters[i]||'';d.addEventListener('click',()=>{if(!done){pos=i;render()}});bx.appendChild(d)}
-  $('hints').innerHTML=hints.map((h,i)=>`<li><b>Hint ${i+1}.</b> ${esc(h)}</li>`).join('')+parts.map(p=>`<li><b>${PN[p.k]}.</b> ${esc(p.t)}</li>`).join('');
+  $('hints').innerHTML=hints.map((h,i)=>`<li><b>Hint ${i+1}.</b> ${esc(h)}</li>`).join('');
   $('partsRow').classList.toggle('hidden',!P.parts||done);document.querySelectorAll('#partsRow button').forEach(b=>{b.disabled=done||parts.some(p=>p.k===b.dataset.k)});
   $('hintBtn').disabled=done||hints.length>=P.hints;$('hintBtn').textContent=hints.length>=P.hints?'No more hints':'Hint';
   $('submit').disabled=done;$('revealBtn').disabled=done;
@@ -181,7 +183,7 @@ async function submit(){if(done||busy)return;if(letters.some(x=>!x)){status(`Fil
   }catch{status('Couldn’t reach the server. Try again.','bad')}finally{busy=false}}
 $('submit').onclick=submit;
 const PN={def:'Definition',fod:'Fodder',ind:'Indicator'};
-document.querySelectorAll('#partsRow button').forEach(b=>b.onclick=async()=>{if(done||busy||parts.some(p=>p.k===b.dataset.k))return;busy=true;try{const r=await api({day:P.day,action:'part',k:b.dataset.k});parts.push({k:r.k,t:r.text});save();render()}catch{status('Couldn’t reach the server. Try again.','bad')}busy=false});
+document.querySelectorAll('#partsRow button').forEach(b=>b.onclick=async()=>{if(done||busy||parts.some(p=>p.k===b.dataset.k))return;busy=true;try{const r=await api({day:P.day,action:'part',k:b.dataset.k});parts.push({k:r.k,marks:r.marks||[],note:r.note||''});save();render();if(r.note)status(r.note)}catch{status('Couldn’t reach the server. Try again.','bad')}busy=false});
 $('hintBtn').onclick=async()=>{if(done||busy||hints.length>=P.hints)return;busy=true;try{const r=await api({day:P.day,action:'hint',n:hints.length+1});hints.push(r.hint);save();render()}catch{status('Couldn’t reach the server. Try again.','bad')}finally{busy=false}};
 let armed=0;$('revealBtn').onclick=async()=>{if(done||busy)return;
   if(!armed){armed=1;$('revealBtn').textContent='Tap again to reveal';status('Revealing ends the puzzle without a clean solve.');setTimeout(()=>{armed=0;if(!done)$('revealBtn').textContent='Reveal'},3500);return}
@@ -204,7 +206,7 @@ $('introArch').onclick=()=>{const a=$('archive');a.hidden=!a.hidden;if(!a.hidden
 if(DAY)startGame();else{document.body.classList.add('intro-mode');$('intro').hidden=false}
 buildArchive();
 (async()=>{try{P=await api()}catch{$('sub').textContent='Couldn’t load the clue. Refresh to try again.';return}
-  letters=Array(P.len).fill('');load();$('clue').textContent=P.clue;$('len').textContent=P.enumeration;$('sub').textContent=`Cryptic clue · No. ${P.no}${P.title?' · '+P.title:''} · as many tries as you like`;
+  letters=Array(P.len).fill('');load();$('len').textContent=P.enumeration;$('sub').textContent=`Cryptic clue · No. ${P.no}${P.title?' · '+P.title:''} · as many tries as you like`;
   {const i=letters.findIndex(x=>!x);pos=i<0?P.len-1:i}render();
   if(done)status(revealed?'Revealed. A new clue arrives tomorrow.':'Solved. A new clue arrives tomorrow.','good');
   showIntro(done?'done':(tries||hints.length||letters.some(Boolean))?'prog':'new');

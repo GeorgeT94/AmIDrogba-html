@@ -83,31 +83,32 @@ const CLUES = [
     by: "Paul" },
 ];
 
+// Wordplay parts: exact pieces of the clue text, which the page highlights in place. A string instead of a list is a short note shown when there is nothing to highlight.
 const PARTS = {
-  MESSI: { def: "Argentine genius", fod: "“Muddle” and “setter”", ind: "“by” (joins the two parts together)" },
-  CAPTAIN: { def: "the skipper", fod: "A TIN CAP", ind: "“Strangely” (anagram indicator)" },
-  KANE: { def: "Spurs striker", fod: "a walking stick", ind: "“we hear” (homophone indicator)" },
-  GREEN: { def: "“Goalkeeper” and “where Woods often found himself”", fod: "There is none: it is a double definition", ind: "“is” (links the two definitions)" },
-  HENRY: { def: "Arsenal great", fod: "bird, railway", ind: "“followed by” (joins the parts in order)" },
-  WENGER: { def: "Arsenal boss for decades", fod: "cyst, Germany", ind: "“followed by” (joins the parts in order) and “briefly” (shortens Germany)" },
-  GOALIE: { def: "Soccer player", fod: "“Try a position”", ind: "None: the pieces are simply run together, with the colon marking where the definition ends" },
-  ARSENAL: { def: "team", fod: "stadium, second, lake", ind: "“accommodates” (container: one part goes inside another) and “beside” (puts lake next to it)" },
-  RONALDO: { def: "Footballer", fod: "right, loan, party", ind: "“arranged” (anagram indicator)" },
-  SIGNING: { def: "Player newly engaged by club", fod: "Leo for one, is not good", ind: "“initially” (take the first letters)" },
-  EVERTON: { def: "Eleven", fod: "always, a hundred", ind: "“comes before” (joins the parts in order)" },
-  MBAPPE: { def: "French striker", fod: "doctor, appeared", ind: "“half-cut” (take half of the word)" },
-  TRANSFER: { def: "football move", fod: "run faster, United", ind: "“floundering” (anagram indicator) and “to leave” (removes a letter)" },
-  PAISLEY: { def: "One who managed", fod: "a lisp, Yes", ind: "“to treat” (anagram indicator) and “mostly” (drops the last letter of Yes)" },
-  SPURS: { def: "incentives", fod: "special, amount of money", ind: "“docked” (removes the last letter)" },
-  NUTMEG: { def: "Footballer’s trick", fod: "head, stone", ind: "“turned-over” (reversal indicator)" },
-  RAMSEY: { def: "1966 winner", fod: "sheep, indeed", ind: "“upended” (reversal indicator)" },
-  POGBA: { def: "French footballer", fod: "Post Office, bag", ind: "“misplaced” (anagram indicator)" },
-  HURST: { def: "He made sure it was all over", fod: "son, pain", ind: "“in” (container: one part goes inside another)" },
-  LIBERO: { def: "Member of team", fod: "boiler", ind: "“reconditioning” (anagram indicator)" },
-  CANTONA: { def: "Scorer", fod: "French division, a", ind: "“needing” (adds the parts together)" }
+  MESSI: { def: ["Argentine genius"], fod: ["Muddle", "setter"], ind: ["by"] },
+  CAPTAIN: { def: ["the skipper"], fod: ["a tin cap"], ind: ["Strangely"] },
+  KANE: { def: ["Spurs striker"], fod: ["a walking stick"], ind: ["we hear"] },
+  GREEN: { def: ["Goalkeeper", "where Woods often found himself"], fod: "No fodder: this is a double definition.", ind: ["is"] },
+  HENRY: { def: ["Arsenal great"], fod: ["bird", "railway"], ind: ["followed by"] },
+  WENGER: { def: ["Arsenal boss for decades"], fod: ["cyst", "Germany"], ind: ["followed by", "briefly"] },
+  GOALIE: { def: ["Soccer player"], fod: ["Try a position"], ind: "No indicator: the pieces are simply run together." },
+  ARSENAL: { def: ["team"], fod: ["Stadium", "second", "lake"], ind: ["accommodates", "beside"] },
+  RONALDO: { def: ["Footballer"], fod: ["party", "right", "loan"], ind: ["arranged"] },
+  SIGNING: { def: ["Player newly engaged by club"], fod: ["Leo for one is not good"], ind: ["initially"] },
+  EVERTON: { def: ["Eleven"], fod: ["always", "a hundred"], ind: ["comes before"] },
+  MBAPPE: { def: ["French striker"], fod: ["doctor", "appeared"], ind: ["half-cut"] },
+  TRANSFER: { def: ["football move"], fod: ["run faster", "United"], ind: ["floundering", "to leave"] },
+  PAISLEY: { def: ["One who managed"], fod: ["a lisp", "Yes"], ind: ["to treat", "mostly"] },
+  SPURS: { def: ["incentives"], fod: ["Special", "amount of money"], ind: ["docked"] },
+  NUTMEG: { def: ["Footballer’s trick"], fod: ["head", "stone"], ind: ["turned-over"] },
+  RAMSEY: { def: ["1966 winner"], fod: ["Sheep", "indeed"], ind: ["upended"] },
+  POGBA: { def: ["French footballer"], fod: ["Post Office", "bag"], ind: ["misplaced"] },
+  HURST: { def: ["He made sure it was all over"], fod: ["Son", "pain"], ind: ["in"] },
+  LIBERO: { def: ["Member of team"], fod: ["boiler"], ind: ["reconditioning"] },
+  CANTONA: { def: ["scorer"], fod: ["French division", "a"], ind: ["needing"] }
 };
 CLUES.forEach(c => { if (PARTS[c.answer] && !c.parts) c.parts = PARTS[c.answer]; });
-// New clues can carry their own `parts: { def, fod, ind }` (definition, fodder, indicator) and the three "show" buttons appear for them.
+// New clues carry their own `parts: { def, fod, ind }`: each is a list of exact pieces of the clue text (or a short string note when there is nothing to highlight), and the three "show" buttons appear for them.
 const START = Date.UTC(2026, 11, 8);
 const dayNumber = day => Math.round((Date.parse(day + 'T00:00:00Z') - START) / 86400000);
 function clueFor(day) {
@@ -120,7 +121,7 @@ const issue = (day, c) => (c.date === day ? c.no : Math.max(1, dayNumber(day) + 
 const publicView = day => { const c = clueFor(day); return { day, no: issue(day, c), title: c.title, by: c.by || '', clue: c.clue, len: c.answer.length, enumeration: `(${c.answer.length})`, hints: c.hints.length, parts: !!c.parts }; };
 const guess = (day, text) => { const c = clueFor(day); const ok = String(text || '').toUpperCase().replace(/[^A-Z]/g, '') === c.answer; return ok ? { correct: true, answer: c.answer, explain: c.explain } : { correct: false }; };
 const hint = (day, n) => { const c = clueFor(day); return n >= 1 && n <= c.hints.length ? { hint: c.hints[n - 1] } : null; };
-const part = (day, k) => { const c = clueFor(day); return c.parts && ['def', 'fod', 'ind'].includes(k) ? { k, text: c.parts[k] } : null; };
+const part = (day, k) => { const c = clueFor(day); if (!c.parts || !['def', 'fod', 'ind'].includes(k)) return null; const v = c.parts[k]; return Array.isArray(v) ? { k, marks: v } : { k, marks: [], note: String(v) }; };
 const reveal = day => { const c = clueFor(day); return { answer: c.answer, explain: c.explain }; };
 // Every playable day from the first puzzle up to `today`, newest first, for the archive list.
 function listDays(today) {
