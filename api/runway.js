@@ -4,7 +4,7 @@
 //                                 Only honoured for the daily Vercel cron call (Authorization: Bearer CRON_SECRET).
 // Env vars for the email: CRON_SECRET, RESEND_API_KEY, ALERT_EMAIL, optional ALERT_FROM.
 const { todayInTZ, DAILY } = require('./_lib/engine');
-const { PUZZLES: CW } = require('./_lib/crosswords');
+const { DAYS: DEEP_DAYS } = require('./_lib/deeps');
 const { CLUES } = require('./_lib/cryptics');
 const { TRAILS } = require('./_lib/trails');
 const { DAYS } = require('./_lib/anoraks');
@@ -13,7 +13,7 @@ const { DAYS: HIGHER_DAYS } = require('./_lib/highers');
 const MIN_DAYS = 3;   // alert when fewer than this many days of new puzzles remain after today
 const GAMES = [
   { game: 'Am I … Drogba?', list: DAILY },
-  { game: 'Crossbar Challenge', list: CW },
+  { game: 'Krillion', list: DEEP_DAYS },
   { game: 'Cryptic Corner', list: CLUES },
   { game: 'Football Heritage', list: TRAILS },
   { game: 'Are You an Anorak?', list: DAYS },

@@ -4,7 +4,7 @@
   const GAMES = [
     { href: '/', name: 'All games', tag: 'Home', on: p => p === '/' || p === '/index.html' },
     { href: '/drogba.html', name: 'Am I … Drogba?', tag: 'Guess the player', on: p => p.startsWith('/drogba') },
-    { href: '/crossbar.html', name: 'Crossbar Challenge', tag: 'Mini crossword', on: p => p.startsWith('/crossbar') },
+    { href: '/krillion.html', name: 'Krillion', tag: 'Obscure players', on: p => p.startsWith('/krillion') },
     { href: '/corner.html', name: 'Cryptic Corner', tag: 'Cryptic clue', on: p => p.startsWith('/corner') },
     { href: '/trail.html', name: 'Football Heritage', tag: 'Career path', on: p => p.startsWith('/trail') },
     { href: '/anorak.html', name: 'Are You an Anorak?', tag: 'Hard trivia', on: p => p.startsWith('/anorak') },

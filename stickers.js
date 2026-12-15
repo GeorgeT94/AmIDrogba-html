@@ -4,8 +4,8 @@
   const FIQ = window.FIQ = window.FIQ || {};
   const J = s => { try { return JSON.parse(s); } catch (e) { return null; } };
   const cnt = v => Array.isArray(v) ? v.length : (+v || 0);
-  const KEY_RE = /^amiDrogba(Result|Played|CW|Cryptic|Trail|Anorak|Higher):(\d{4}-\d{2}-\d{2})$/;
-  const GAMES = ['Result', 'CW', 'Cryptic', 'Trail', 'Anorak', 'Higher'];
+  const KEY_RE = /^amiDrogba(Result|Played|CW|Cryptic|Trail|Anorak|Higher|Deep):(\d{4}-\d{2}-\d{2})$/;
+  const GAMES = ['Result', 'CW', 'Cryptic', 'Trail', 'Anorak', 'Higher', 'Deep'];
 
   // -> null (not finished), 'done' or 'perfect', plus a few details used by special stickers
   function judge(kind, raw) {
@@ -13,6 +13,7 @@
     const d = J(raw); if (!d) return null;
     if (kind === 'Result') { const pts = Math.max(20, Math.min(100, Math.round((+d.score || 100) - 30))); return { s: d.won && pts >= 100 ? 'perfect' : 'done' }; }
     if (kind === 'Anorak') return !Array.isArray(d.res) || d.res.length < 3 ? null : { s: d.res.filter(r => r && r.correct).length === 3 ? 'perfect' : 'done' };
+    if (kind === 'Deep') return !Array.isArray(d.res) || d.res.length < 3 ? null : { s: d.res.reduce((a, r) => a + (+r.pts || 0), 0) >= 240 ? 'perfect' : 'done' };
     if (kind === 'Higher') return !Array.isArray(d.res) || d.res.length < 5 ? null : { s: d.res.filter(r => r && r.correct).length === 5 ? 'perfect' : 'done' };
     if (!d.done) return null;
     if (kind === 'CW') { const clean = !d.wasRevealed && !cnt(d.checks); return { s: clean ? 'perfect' : 'done', fast: clean && (+d.elapsed || 9999) <= 120 }; }
@@ -33,6 +34,7 @@
   add('Debuts', 'd-cryptic', 'Code Breaker', '🗝️', 'bronze', 'Finish Cryptic Corner', t => t.kinds.Cryptic >= 1);
   add('Debuts', 'd-trail', 'Globetrotter', '🌍', 'bronze', 'Finish Football Heritage', t => t.kinds.Trail >= 1);
   add('Debuts', 'd-anorak', 'Notebook Out', '📓', 'bronze', 'Finish Are You an Anorak?', t => t.kinds.Anorak >= 1);
+  add('Debuts', 'd-deep', 'Deep Cut', '🔎', 'bronze', 'Finish Krillion', t => t.kinds.Deep >= 1);
   add('Debuts', 'd-higher', 'Gut Feeling', '🎲', 'bronze', 'Finish Highs and Lows', t => t.kinds.Higher >= 1);
   add('Debuts', 'all-kinds', 'Completionist', '🌟', 'silver', 'Finish every kind of game at least once', t => GAMES.every(k => t.kinds[k] >= 1));
   add('Full marks', 'p-drogba', 'Golden Boot', '🥾', 'gold', 'Full marks in Am I … Drogba?', t => t.perf.Result >= 1);
@@ -40,6 +42,7 @@
   add('Full marks', 'p-cryptic', 'Cryptic Master', '🧠', 'gold', 'Solve a cryptic first try with no hints', t => t.perf.Cryptic >= 1);
   add('Full marks', 'p-trail', 'Heritage Hunter', '🧭', 'gold', 'Solve Football Heritage with no hints or wrong guesses', t => t.perf.Trail >= 1);
   add('Full marks', 'p-anorak', 'Certified Anorak', '🧥', 'gold', 'Get 3 out of 3 in Are You an Anorak?', t => t.perf.Anorak >= 1);
+  add('Full marks', 'p-deep', 'Obscurity Legend', '🕵️', 'gold', 'Score 240 or more in Krillion', t => t.perf.Deep >= 1);
   add('Full marks', 'p-higher', 'Stats Genius', '📈', 'gold', 'Get 5 out of 5 in Highs and Lows', t => t.perf.Higher >= 1);
   add('Full marks', 'perf3', 'Trophy Shelf', '🏆', 'silver', 'Earn 3 full-marks trophies', t => t.perfTotal >= 3);
   add('Full marks', 'perf10', 'Trophy Cabinet', '🏆', 'gold', 'Earn 10 full-marks trophies', t => t.perfTotal >= 10);

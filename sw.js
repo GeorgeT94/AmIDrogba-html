@@ -4,9 +4,9 @@
 //   Answers are still checked on the server, so checking/hints need a connection.
 // - Never cached: anything with ?day= (archive, may be paywalled), POSTs, /api/runway, /api/config for other origins.
 const VERSION = 'fiq-v7';
-const SHELL = ['/', '/drogba.html', '/crossbar.html', '/corner.html', '/trail.html', '/anorak.html', '/higher.html', '/result-ui.js', '/stickers.js', '/album.html', '/stats.html',
+const SHELL = ['/', '/drogba.html', '/krillion.html', '/corner.html', '/trail.html', '/anorak.html', '/higher.html', '/result-ui.js', '/stickers.js', '/album.html', '/stats.html',
   '/nav.js', '/auth.js', '/fiq-early.js', '/track.js', '/favicon.svg', '/manifest.webmanifest', '/icon-192.png'];
-const TODAY = ['/api/puzzle', '/api/crossword', '/api/cryptic', '/api/trail', '/api/anorak', '/api/higher', '/api/trail?names=1'];
+const TODAY = ['/api/puzzle', '/api/deep', '/api/cryptic', '/api/trail', '/api/anorak', '/api/higher', '/api/trail?names=1', '/api/deep?names=1'];
 
 const warm = async () => {
   const c = await caches.open(VERSION);
@@ -21,7 +21,7 @@ self.addEventListener('message', e => { if (e.data === 'refresh') e.waitUntil(wa
 const cacheable = url => {
   if (url.pathname.startsWith('/_vercel/')) return false;
   if (url.origin === location.origin) {
-    if (/^\/api\//.test(url.pathname)) return /^\/api\/(puzzle|crossword|cryptic|trail|anorak|higher)$/.test(url.pathname) && !url.searchParams.has('day') && !url.searchParams.has('list');
+    if (/^\/api\//.test(url.pathname)) return /^\/api\/(puzzle|deep|cryptic|trail|anorak|higher)$/.test(url.pathname) && !url.searchParams.has('day') && !url.searchParams.has('list');
     return true;
   }
   return /(^|\.)fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
