@@ -58,6 +58,70 @@ const DAYS = [
       fact: 'Denmark were called up around ten days before the tournament and beat Germany 2–0 in the final.' },
     { q: 'Who scored a hat-trick in England’s 5–1 win away to Germany in September 2001?', o: ['Emile Heskey', 'Steven Gerrard', 'David Beckham', 'Michael Owen'], a: 3,
       fact: 'Michael Owen scored all three of his goals in Munich, with Gerrard and Heskey adding the others.' }
+  ] },
+  { date: '2026-12-15', no: 8, title: 'Extra Time', qs: [
+    { q: "Which club did Brian Clough lead to two European Cups?", o: ["Derby County", "Nottingham Forest", "Leeds United", "Aston Villa"], a: 1,
+      fact: "Forest won back-to-back European Cups in 1979 and 1980, a few years after being promoted from the second tier." },
+    { q: "Who scored the winning goal in the 2010 World Cup final?", o: ["David Villa", "Xavi", "Andrés Iniesta", "Fernando Torres"], a: 2,
+      fact: "Iniesta scored in the 116th minute against the Netherlands to give Spain their first World Cup." },
+    { q: "How many times have Brazil won the men’s World Cup?", o: ["4", "5", "6", "7"], a: 1,
+      fact: "Brazil won in 1958, 1962, 1970, 1994 and 2002, and are the only nation to have played at every finals." }
+  ] },
+  { date: '2026-12-16', no: 9, title: 'Top Corner', qs: [
+    { q: "Which goalkeeper won the Golden Glove at the 2018 World Cup?", o: ["Hugo Lloris", "Thibaut Courtois", "Jordan Pickford", "Danijel Subašić"], a: 1,
+      fact: "Courtois helped Belgium to third place, their best finish at a World Cup." },
+    { q: "Which was the first English club to win the European Cup?", o: ["Liverpool", "Manchester United", "Nottingham Forest", "Aston Villa"], a: 1,
+      fact: "United beat Benfica 4–1 after extra time at Wembley in 1968, ten years after the Munich air disaster." },
+    { q: "Who is the all-time leading scorer at men’s World Cup finals?", o: ["Ronaldo (Brazil)", "Gerd Müller", "Just Fontaine", "Miroslav Klose"], a: 3,
+      fact: "Klose scored 16 World Cup goals for Germany, overtaking Ronaldo’s 15 in 2014." }
+  ] },
+  { date: '2026-12-17', no: 10, title: 'Stoppage Time', qs: [
+    { q: "Which nation won the 2023 Women’s World Cup?", o: ["England", "Spain", "Sweden", "Australia"], a: 1,
+      fact: "Spain beat England 1–0 in the final in Sydney, with Olga Carmona scoring the only goal." },
+    { q: "Who scored a hat-trick in the 1966 World Cup final?", o: ["Bobby Charlton", "Geoff Hurst", "Martin Peters", "Roger Hunt"], a: 1,
+      fact: "Hurst scored three in England’s 4–2 win over West Germany; Kylian Mbappé matched it in the 2022 final." },
+    { q: "Which goalkeeper conceded only two goals as Italy won the 2006 World Cup?", o: ["Gianluigi Buffon", "Dino Zoff", "Walter Zenga", "Gianluigi Donnarumma"], a: 0,
+      fact: "Buffon was beaten only by an own goal and a Zinedine Zidane penalty across the whole tournament." }
+  ] },
+  { date: '2026-12-18', no: 11, title: 'Dugout Debate', qs: [
+    { q: "Which club did Arsène Wenger manage immediately before joining Arsenal?", o: ["Monaco", "Nancy", "Strasbourg", "Nagoya Grampus Eight"], a: 3,
+      fact: "Wenger joined Arsenal from the Japanese side in 1996, having managed Monaco earlier in his career." },
+    { q: "Who was England’s manager at Euro 96?", o: ["Glenn Hoddle", "Terry Venables", "Bobby Robson", "Graham Taylor"], a: 1,
+      fact: "Venables took England to the semi-finals, where they lost on penalties to Germany." },
+    { q: "Who won the 2024 Ballon d’Or?", o: ["Vinícius Júnior", "Jude Bellingham", "Rodri", "Lamine Yamal"], a: 2,
+      fact: "The Manchester City midfielder won it after a season in which Spain also lifted Euro 2024." }
+  ] },
+  { date: '2026-12-19', no: 12, title: 'Back Four', qs: [
+    { q: "Which defender won the Ballon d’Or in 2006?", o: ["Fabio Cannavaro", "Alessandro Nesta", "John Terry", "Lilian Thuram"], a: 0,
+      fact: "Cannavaro captained Italy to the World Cup that summer and remains the most recent defender to win the award." },
+    { q: "How many league games did Arsenal win in their unbeaten 2003–04 Premier League season?", o: ["24", "26", "28", "30"], a: 1,
+      fact: "The Invincibles won 26 and drew 12 of their 38 games, finishing on 90 points." },
+    { q: "Who is Real Madrid’s all-time leading goalscorer?", o: ["Raúl", "Karim Benzema", "Cristiano Ronaldo", "Alfredo Di Stéfano"], a: 2,
+      fact: "Ronaldo scored 450 goals in 438 games for the club between 2009 and 2018." }
+  ] },
+  { date: '2026-12-20', no: 13, title: 'Cup Magic', qs: [
+    { q: "Which team won the first FA Cup final, in 1872?", o: ["Royal Engineers", "Wanderers", "Old Etonians", "Blackburn Rovers"], a: 1,
+      fact: "Wanderers beat the Royal Engineers 1–0 at the Kennington Oval." },
+    { q: "Which club won the 2004 Champions League under José Mourinho?", o: ["Monaco", "Porto", "Chelsea", "Deportivo La Coruña"], a: 1,
+      fact: "Porto beat Monaco 3–0 in Gelsenkirchen, and Mourinho moved to Chelsea that summer." },
+    { q: "Liverpool came back from 3–0 down at half-time to beat which team in the 2005 Champions League final?", o: ["Juventus", "Bayern Munich", "AC Milan", "Barcelona"], a: 2,
+      fact: "The Istanbul final finished 3–3 after extra time, and Liverpool won the shootout 3–2." }
+  ] },
+  { date: '2026-12-21', no: 14, title: 'Golden Boot', qs: [
+    { q: "Who won the Golden Boot at the 2022 World Cup?", o: ["Lionel Messi", "Kylian Mbappé", "Olivier Giroud", "Julián Álvarez"], a: 1,
+      fact: "Mbappé scored eight goals, one more than Messi, including a hat-trick in the final." },
+    { q: "Who is the Premier League’s all-time leading goalscorer?", o: ["Wayne Rooney", "Harry Kane", "Alan Shearer", "Andy Cole"], a: 2,
+      fact: "Shearer scored 260 Premier League goals, a record that has stood since he retired in 2006." },
+    { q: "Who won the 2017–18 Premier League Golden Boot with 32 goals?", o: ["Harry Kane", "Mohamed Salah", "Sergio Agüero", "Romelu Lukaku"], a: 1,
+      fact: "Salah’s 32 goals were a record for a 38-game season at the time, later passed by Erling Haaland." }
+  ] },
+  { date: '2026-12-22', no: 15, title: 'Final Whistle', qs: [
+    { q: "Which country won the first men’s World Cup, in 1930?", o: ["Argentina", "Brazil", "Uruguay", "Italy"], a: 2,
+      fact: "Hosts Uruguay beat Argentina 4–2 in the final in Montevideo." },
+    { q: "Which club has won the most Premier League titles?", o: ["Chelsea", "Manchester United", "Manchester City", "Arsenal"], a: 1,
+      fact: "Manchester United won 13 of the first 21 Premier League titles, most of them under Sir Alex Ferguson." },
+    { q: "Which London club is nicknamed “The Eagles”?", o: ["Crystal Palace", "Brentford", "Millwall", "Fulham"], a: 0,
+      fact: "Crystal Palace play at Selhurst Park and won their first FA Cup in 2025." }
   ] }
 ];
 
