@@ -129,11 +129,11 @@ const DAYS = [
     { q: "Who shared the 1994 World Cup Golden Boot with Hristo Stoichkov?", o: ["Romário", "Oleg Salenko", "Kennet Andersson", "Roberto Baggio"], a: 1,
       fact: "Salenko of Russia and Stoichkov of Bulgaria each scored six." },
     { q: "Which defensive player won the 1996 Ballon d’Or after Germany’s Euro 96 triumph?", o: ["Andreas Möller", "Matthias Sammer", "Jürgen Klinsmann", "Jürgen Kohler"], a: 1,
-      fact: "Sammer pipped Ronaldo to the award." }
+      fact: "Sammer’s award came between George Weah’s in 1995 and Ronaldo’s first in 1997." }
   ] },
   { date: '2026-12-24', no: 17, title: "Anorak Zipped", qs: [
     { q: "Who set a Premier League record by scoring in 11 consecutive matches in 2015?", o: ["Jamie Vardy", "Ruud van Nistelrooy", "Daniel Sturridge", "Harry Kane"], a: 0,
-      fact: "Vardy’s streak came as Leicester headed for their first league title." },
+      fact: "Vardy’s run of 11 matches came in 2015." },
     { q: "Which French side did Real Madrid beat in the first European Cup final, in 1956?", o: ["Nice", "Marseille", "Saint-Étienne", "Reims"], a: 3,
       fact: "Real Madrid beat Reims 4–3." },
     { q: "Who scored 10 goals to top the charts at the 1970 World Cup?", o: ["Pelé", "Teófilo Cubillas", "Gerd Müller", "Jairzinho"], a: 2,
@@ -145,13 +145,13 @@ const DAYS = [
     { q: "Which club did Atlético Madrid beat in the 2010 Europa League final?", o: ["Fulham", "Werder Bremen", "Hamburg", "Liverpool"], a: 0,
       fact: "Atlético won 2–1 after extra time in Hamburg." },
     { q: "Who won the 1975 Ballon d’Or?", o: ["Johan Cruyff", "Oleg Blokhin", "Franz Beckenbauer", "Berti Vogts"], a: 1,
-      fact: "Blokhin of Dynamo Kyiv won it, breaking a run of Cruyff and Beckenbauer awards." }
+      fact: "Blokhin won it, breaking a run of Cruyff and Beckenbauer awards." }
   ] },
   { date: '2026-12-26', no: 19, title: "Old Scoreboard", qs: [
     { q: "Which side did the Netherlands beat 2–0 in the Euro 88 final?", o: ["West Germany", "Denmark", "Soviet Union", "Italy"], a: 2,
       fact: "The final was played in West Germany." },
     { q: "Which club did Celtic beat to win the 1967 European Cup?", o: ["Inter", "Benfica", "Real Madrid", "AC Milan"], a: 0,
-      fact: "Celtic won 2–1 to become the first British club to lift the trophy." },
+      fact: "Celtic won 2–1 to lift the trophy." },
     { q: "Who is the only goalkeeper to have won the men’s Ballon d’Or?", o: ["Gordon Banks", "Lev Yashin", "Gianluigi Buffon", "Dino Zoff"], a: 1,
       fact: "The Soviet keeper Yashin won it in 1963." }
   ] },
@@ -159,7 +159,7 @@ const DAYS = [
     { q: "Who won the Golden Boot at the 1998 World Cup?", o: ["Ronaldo", "Davor Šuker", "Gabriel Batistuta", "Christian Vieri"], a: 1,
       fact: "Šuker’s six goals helped Croatia finish third at their first World Cup." },
     { q: "How many goals did Chelsea concede in their record-setting 2004–05 Premier League season?", o: ["17", "12", "22", "15"], a: 3,
-      fact: "José Mourinho’s first Chelsea side conceded only 15 times in 38 games." },
+      fact: "Chelsea conceded only 15 times that season, the Premier League record." },
     { q: "Which club did Red Star Belgrade beat to win the 1991 European Cup?", o: ["Sampdoria", "AC Milan", "Marseille", "Bayern Munich"], a: 2,
       fact: "It was 0–0 after extra time, with Red Star winning the shootout 5–3." }
   ] },
@@ -167,7 +167,7 @@ const DAYS = [
     { q: "Who was the top scorer at the 1954 World Cup with 11 goals?", o: ["Sándor Kocsis", "Helmut Rahn", "Max Morlock", "Ferenc Puskás"], a: 0,
       fact: "Kocsis of Hungary scored 11 at the tournament in Switzerland, but still finished on the losing side in the final." },
     { q: "Which Scotland forward won the 1964 Ballon d’Or?", o: ["Jimmy Johnstone", "Jim Baxter", "Denis Law", "Kenny Dalglish"], a: 2,
-      fact: "Law won it as a Manchester United player." },
+      fact: "Law took the award in 1964, between Lev Yashin and Eusébio." },
     { q: "Which nation beat West Germany on penalties to win Euro 1976?", o: ["Yugoslavia", "Belgium", "Netherlands", "Czechoslovakia"], a: 3,
       fact: "The final finished 2–2 and Czechoslovakia won the shootout 5–3." }
   ] },
@@ -175,15 +175,15 @@ const DAYS = [
     { q: "Who won the Golden Boot at the 2014 World Cup?", o: ["James Rodríguez", "Neymar", "Thomas Müller", "Lionel Messi"], a: 0,
       fact: "James scored six goals for Colombia, who went out in the quarter-finals." },
     { q: "Which player won the Ballon d’Or in 2004?", o: ["Thierry Henry", "Ronaldinho", "Andriy Shevchenko", "Deco"], a: 2,
-      fact: "Shevchenko won it after firing AC Milan to the Serie A title." },
+      fact: "Shevchenko’s award came between Pavel Nedvěd’s and Ronaldinho’s." },
     { q: "Which English club won the 1981 UEFA Cup by beating AZ over two legs?", o: ["Aston Villa", "Ipswich Town", "Southampton", "Nottingham Forest"], a: 1,
-      fact: "Bobby Robson’s Ipswich won the first leg 3–0 and lost the second 4–2." }
+      fact: "Ipswich won the first leg 3–0 and lost the second 4–2." }
   ] },
   { date: '2026-12-30', no: 23, title: "Half-Time Oranges", qs: [
     { q: "Which Argentine won the Golden Boot at the 1978 World Cup?", o: ["Daniel Passarella", "Daniel Bertoni", "Mario Kempes", "Leopoldo Luque"], a: 2,
       fact: "Kempes scored six goals as hosts Argentina won the tournament." },
     { q: "Who won the 1986 Ballon d’Or, the year of Maradona’s World Cup?", o: ["Gary Lineker", "Igor Belanov", "Emilio Butragueño", "Michel Platini"], a: 1,
-      fact: "Belanov won it; at that time only European players were eligible, so Maradona could not." },
+      fact: "Belanov’s award came between Michel Platini’s third in 1985 and Ruud Gullit’s in 1987." },
     { q: "Which Spanish side did Liverpool beat 5–4 in the 2001 UEFA Cup final?", o: ["Valencia", "Celta Vigo", "Alavés", "Espanyol"], a: 2,
       fact: "The final in Dortmund was settled by a golden goal." }
   ] },
@@ -193,7 +193,7 @@ const DAYS = [
     { q: "Which Italian was the top scorer at the 1990 World Cup?", o: ["Gianluca Vialli", "Aldo Serena", "Roberto Baggio", "Salvatore Schillaci"], a: 3,
       fact: "Schillaci scored six goals on home soil." },
     { q: "Who won the 2003 Ballon d’Or?", o: ["Paolo Maldini", "Pavel Nedvěd", "Ruud van Nistelrooy", "Thierry Henry"], a: 1,
-      fact: "Nedvěd won it as a Juventus player." }
+      fact: "Nedvěd’s award came between Ronaldo’s second in 2002 and Andriy Shevchenko’s in 2004." }
   ] },
   { date: '2027-01-01', no: 25, title: "Obscure Corner", qs: [
     { q: "Which team finished a Premier League season with just 11 points?", o: ["Sheffield United", "Derby County", "Huddersfield Town", "Sunderland"], a: 1,
@@ -209,7 +209,7 @@ const DAYS = [
     { q: "Which club has won the UEFA Cup and Europa League a record seven times?", o: ["Sevilla", "Inter", "Atlético Madrid", "Liverpool"], a: 0,
       fact: "Sevilla won it in 2006, 2007, 2014, 2015, 2016, 2020 and 2023." },
     { q: "Who won the 1991 Ballon d’Or?", o: ["Darko Pančev", "Dejan Savićević", "Lothar Matthäus", "Jean-Pierre Papin"], a: 3,
-      fact: "Papin was Marseille’s prolific striker at the time." }
+      fact: "Papin’s award came between Lothar Matthäus’s in 1990 and Marco van Basten’s third in 1992." }
   ] },
   { date: '2027-01-03', no: 27, title: "Injury Time", qs: [
     { q: "Which nation won the first European Championship, in 1960?", o: ["Yugoslavia", "Czechoslovakia", "Spain", "Soviet Union"], a: 3,
@@ -217,7 +217,7 @@ const DAYS = [
     { q: "Which side beat Barcelona on penalties in the 1986 European Cup final?", o: ["Dynamo Kyiv", "Steaua București", "Red Star Belgrade", "PSV Eindhoven"], a: 1,
       fact: "The final finished 0–0 and Steaua won the shootout 2–0." },
     { q: "Which Dane won the 1977 Ballon d’Or?", o: ["Michael Laudrup", "Morten Olsen", "Preben Elkjær", "Allan Simonsen"], a: 3,
-      fact: "Simonsen won it while playing for Borussia Mönchengladbach." }
+      fact: "Simonsen’s award came between Franz Beckenbauer’s in 1976 and Kevin Keegan’s first in 1978." }
   ] },
   { date: '2027-01-04', no: 28, title: "Away End", qs: [
     { q: "Who was the leading scorer at the 1974 World Cup?", o: ["Grzegorz Lato", "Johan Neeskens", "Andrzej Szarmach", "Gerd Müller"], a: 0,
@@ -231,7 +231,7 @@ const DAYS = [
     { q: "Which Brazilian was the top scorer at the 1950 World Cup?", o: ["Zizinho", "Chico", "Jair", "Ademir"], a: 3,
       fact: "Ademir scored nine goals at the tournament Brazil hosted." },
     { q: "Which Englishman won the Ballon d’Or in both 1978 and 1979?", o: ["Kevin Keegan", "Peter Shilton", "Tony Woodcock", "Trevor Francis"], a: 0,
-      fact: "Keegan won both awards while at Hamburg." },
+      fact: "Karl-Heinz Rummenigge followed him by winning the next two." },
     { q: "By what score did Leicester City win at Southampton in October 2019?", o: ["9–0", "8–0", "8–1", "7–0"], a: 0,
       fact: "It set a Premier League record for the biggest away win." }
   ] },
@@ -239,7 +239,7 @@ const DAYS = [
     { q: "Who was the top scorer at the 1966 World Cup?", o: ["Eusébio", "Bobby Charlton", "Geoff Hurst", "Helmut Haller"], a: 0,
       fact: "Eusébio scored nine for Portugal at the 1966 finals." },
     { q: "Which Hungarian won the 1967 Ballon d’Or?", o: ["Ferenc Puskás", "Flórián Albert", "Lajos Tichy", "Ferenc Bene"], a: 1,
-      fact: "Albert, a Ferencváros forward, took the award in 1967." },
+      fact: "Albert’s award came between Bobby Charlton’s in 1966 and George Best’s in 1968." },
     { q: "Which club did Porto beat in the 2003 UEFA Cup final?", o: ["Lazio", "Rangers", "Celtic", "Boavista"], a: 2,
       fact: "Porto won 3–2 after extra time in Seville." }
   ] }
