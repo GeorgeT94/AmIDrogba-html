@@ -5,7 +5,7 @@
 const rosterData=require('./roster.json');
 const {DAILY}=require('./puzzles');
 
-const MAX_GUESSES=8;   // a guess is due after every question (up to 8 rounds); wrong guesses only lower the score
+const MAX_GUESSES=6;   // 6 guesses in total; a guess is due after every question; wrong guesses only lower the score
 const TZ='Europe/London';   // the puzzle changes at midnight in this time zone for everyone
 
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,'').trim().replace(/\s+/g,' ')}

@@ -1,4 +1,5 @@
 'use strict';
+// POST /api/guess  { day, giveUp:true } -> { gaveUp, reveal }
 // POST /api/guess  { day, name, attempt, known }  -> { correct, hint, fact, routes, redundantWild, reveal? }
 // `reveal` (the player's name, nationality, club, position) is only sent when the guess is right or it was the last guess.
 const { getEngine, resolveDay, players, MAX_GUESSES } = require('./_lib/engine');
@@ -13,6 +14,17 @@ const handler = (req, res) => {
   if (!body) return send(res, 400, { error: 'invalid body' });
   const day = resolveDay(body.day);
   if (!day) return send(res, 400, { error: 'invalid day' });
+  if (body.giveUp === true) {
+    const t = getEngine(day).targetPlayer;
+    const trophies = String(t.majorTrophiesRecorded || '').split('|').map(x => x.trim()).filter(Boolean);
+    const last = trophies.length ? trophies[trophies.length - 1].match(/^(\d{4})\s+(.+)$/) : null;
+    const facts = [];
+    if (last) facts.push(`${last[2]} winner · ${last[1]}`);
+    if (t.rating) facts.push(`${t.rating} overall rating`);
+    if (t.preferredFoot) facts.push(`${t.preferredFoot}-footed`);
+    if (t.age) facts.push(`Age ${t.age}`);
+    return send(res, 200, { gaveUp: true, reveal: { name: t.name, nationality: t.nationality, club: t.club, positionCode: t.positionCode, facts } });
+  }
   const { name, attempt } = body;
   if (typeof name !== 'string' || name.length > 120 || !KNOWN_NAMES.has(name)) {
     return send(res, 400, { error: 'unknown player' });
