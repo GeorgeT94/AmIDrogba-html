@@ -1,7 +1,7 @@
 'use strict';
 // Longshots: three categories a day. Name a player who fits each one; the less well known your pick, the more points it scores.
 // SERVER ONLY. Eligible players are every roster player (api/_lib/roster.json via the engine) matching the category spec.
-// A category is { label, sub?, club?, nat?, league?, pos? }: club/league/nat are roster strings (see roster.json), pos is Forward|Midfielder|Defender|Goalkeeper.
+// A category is { label, sub?, club?, nat?, league?, pos?, posCode?, foot?, minAge?, maxAge?, trophy?, played?, style?, cont?, notCont?, notNat?, minSkill?, minClubs? }: club/league/nat are roster strings (see roster.json), pos is Forward|Midfielder|Defender|Goalkeeper.
 // All given fields must match. Each category needs at least MIN_POOL eligible players. After the last date the days repeat in order.
 // To add a day: append { date, no (previous + 1), title, cats: [3 categories] }.
 //
@@ -26,57 +26,77 @@ const DAYS = [
     { label: "A current Chelsea player", club: "Chelsea" },
     { label: "An Argentinian player", sub: 'in the top five leagues', nat: "Argentina" },
     { label: "A La Liga midfielder", league: "LALIGA EA SPORTS", pos: "Midfielder" }] },
-  { date: '2026-12-18', no: 4, title: "Fringe Benefits", cats: [
-    { label: "A current Arsenal player", club: "Arsenal" },
-    { label: "A Belgian player", sub: 'in the top five leagues', nat: "Belgium" },
-    { label: "A Bundesliga goalkeeper", league: "Bundesliga", pos: "Goalkeeper" }] },
-  { date: '2026-12-19', no: 5, title: "Unsung Heroes", cats: [
-    { label: "A current Manchester City player", club: "Manchester City" },
-    { label: "A Portuguese player", sub: 'in the top five leagues', nat: "Portugal" },
-    { label: "A Ligue 1 forward", league: "Ligue 1 McDonald's", pos: "Forward" }] },
-  { date: '2026-12-20', no: 6, title: "Dugout Dwellers", cats: [
-    { label: "A current Tottenham player", club: "Spurs" },
-    { label: "A Moroccan player", sub: 'in the top five leagues', nat: "Morocco" },
-    { label: "A Premier League defender", league: "Premier League", pos: "Defender" }] },
-  { date: '2026-12-21', no: 7, title: "Cult Heroes", cats: [
-    { label: "A current Barcelona player", club: "FC Barcelona" },
-    { label: "An Ivorian player", sub: 'in the top five leagues', nat: "C\u00f4te d'Ivoire" },
-    { label: "A Serie A midfielder", league: "Serie A Enilive", pos: "Midfielder" }] },
-  { date: '2026-12-22', no: 8, title: "Hidden Gems", cats: [
-    { label: "A current Real Madrid player", club: "Real Madrid" },
-    { label: "A Senegalese player", sub: 'in the top five leagues', nat: "Senegal" },
-    { label: "A La Liga defender", league: "LALIGA EA SPORTS", pos: "Defender" }] },
-  { date: '2026-12-23', no: 9, title: "Late Substitutes", cats: [
-    { label: "A current Atl\u00e9tico Madrid player", club: "Atl\u00e9tico de Madrid" },
-    { label: "A Danish player", sub: 'in the top five leagues', nat: "Denmark" },
-    { label: "A Bundesliga forward", league: "Bundesliga", pos: "Forward" }] },
-  { date: '2026-12-24', no: 10, title: "Squad Rotation", cats: [
-    { label: "A current Bayern Munich player", club: "FC Bayern M\u00fcnchen" },
-    { label: "A Swiss player", sub: 'in the top five leagues', nat: "Switzerland" },
-    { label: "A Ligue 1 midfielder", league: "Ligue 1 McDonald's", pos: "Midfielder" }] },
-  { date: '2026-12-25', no: 11, title: "Academy Graduates", cats: [
-    { label: "A current Borussia Dortmund player", club: "Borussia Dortmund" },
-    { label: "A Swedish player", sub: 'in the top five leagues', nat: "Sweden" },
-    { label: "A Premier League midfielder", league: "Premier League", pos: "Midfielder" }] },
-  { date: '2026-12-26', no: 12, title: "Unused Sub", cats: [
-    { label: "A current Paris Saint-Germain player", club: "Paris SG" },
-    { label: "An Austrian player", sub: 'in the top five leagues', nat: "Austria" },
-    { label: "A Serie A forward", league: "Serie A Enilive", pos: "Forward" }] },
-  { date: '2026-12-27', no: 13, title: "Loan Army", cats: [
-    { label: "A current Juventus player", club: "Juventus" },
-    { label: "A Croatian player", sub: 'in the top five leagues', nat: "Croatia" },
-    { label: "A La Liga goalkeeper", league: "LALIGA EA SPORTS", pos: "Goalkeeper" }] },
-  { date: '2026-12-28', no: 14, title: "Hat-trick of Obscurity", cats: [
-    { label: "A current Napoli player", club: "SSC Napoli" },
-    { label: "A Nigerian player", sub: 'in the top five leagues', nat: "Nigeria" },
-    { label: "A Bundesliga defender", league: "Bundesliga", pos: "Defender" }] }
+  { date: '2026-12-18', no: 4, title: "Southpaws and Silverware", cats: [
+    { label: "A left-footed centre-back", posCode: "CB", foot: "Left" },
+    { label: "A Premier League player who has won the Champions League", league: "Premier League", trophy: "UEFA Champions League" },
+    { label: "A Scottish player", nat: "Scotland" }] },
+  { date: '2026-12-19', no: 5, title: "Never Too Old", cats: [
+    { label: "A player aged 34 or older", minAge: 34 },
+    { label: "A winger with 4-star skill moves", posCode: ["LW", "RW"], minSkill: 4 },
+    { label: "An Austrian or Swiss player in the Bundesliga", nat: ["Austria", "Switzerland"], league: "Bundesliga" }] },
+  { date: '2026-12-20', no: 6, title: "Kids' Table", cats: [
+    { label: "A teenager (19 or under) in the Premier League", league: "Premier League", maxAge: 19 },
+    { label: "An African player in La Liga", cont: "Africa", league: "LALIGA EA SPORTS" },
+    { label: "A Serie A player known for winning headers", league: "Serie A Enilive", style: "Aerial Fortress" }] },
+  { date: '2026-12-21', no: 7, title: "Set-Piece Specialists", cats: [
+    { label: "A player with a set-piece specialist's delivery", style: "Dead Ball" },
+    { label: "A Ligue 1 player from outside Europe", league: "Ligue 1 McDonald's", notCont: "Europe" },
+    { label: "A goalkeeper aged 33 or older", pos: "Goalkeeper", minAge: 33 }] },
+  { date: '2026-12-22', no: 8, title: "Left Field", cats: [
+    { label: "A left-footed midfielder in Serie A", foot: "Left", pos: "Midfielder", league: "Serie A Enilive" },
+    { label: "A player who has won the Eredivisie", trophy: "Eredivisie" },
+    { label: "A South American player in the Premier League", cont: "South America", league: "Premier League" }] },
+  { date: '2026-12-23', no: 9, title: "Long Throw Club", cats: [
+    { label: "A player with a long throw-in", style: "Long Throw" },
+    { label: "A Danish, Swedish or Norwegian player", nat: ["Denmark", "Sweden", "Norway"] },
+    { label: "A goalkeeper aged 24 or under", pos: "Goalkeeper", maxAge: 24 }] },
+  { date: '2026-12-24', no: 10, title: "Silverware Hunt", cats: [
+    { label: "A player under 26 who has won the Club World Cup", trophy: "FIFA Club World Cup", maxAge: 25 },
+    { label: "A Premier League player who has won the EFL Championship", league: "Premier League", trophy: "EFL Championship" },
+    { label: "A Croatian player", nat: "Croatia" }] },
+  { date: '2026-12-25', no: 11, title: "Christmas Journeymen", cats: [
+    { label: "A non-English Premier League player who has played for Spurs", played: "Spurs", league: "Premier League", notNat: "England" },
+    { label: "A Japanese player", nat: "Japan" },
+    { label: "A Serie A right-back", league: "Serie A Enilive", posCode: "RB" }] },
+  { date: '2026-12-26', no: 12, title: "Wonderkid Watch", cats: [
+    { label: "A Ligue 1 defender aged 21 or under", league: "Ligue 1 McDonald's", pos: "Defender", maxAge: 21 },
+    { label: "A player who has played for Ajax", played: "Ajax" },
+    { label: "A Spanish goalkeeper", nat: "Spain", pos: "Goalkeeper" }] },
+  { date: '2026-12-27', no: 13, title: "Press Gang", cats: [
+    { label: "A forward who presses relentlessly", pos: "Forward", style: "Press Proven" },
+    { label: "An African player in the Bundesliga", cont: "Africa", league: "Bundesliga" },
+    { label: "A Premier League defender aged 33 or older", league: "Premier League", minAge: 33 }] },
+  { date: '2026-12-28', no: 14, title: "The Well-Travelled", cats: [
+    { label: "A player who has played for ten or more clubs", minClubs: 10 },
+    { label: "A Turkish player", nat: "Turkey" },
+    { label: "A pacy defender", pos: "Defender", style: "Rapid" }] },
+  { date: '2026-12-29', no: 15, title: "Conference Call", cats: [
+    { label: "A player who has won the Conference League", trophy: "UEFA Conference League" },
+    { label: "A Polish player", nat: "Poland" },
+    { label: "A Premier League playmaker (CAM)", posCode: "CAM", league: "Premier League" }] },
+  { date: '2026-12-30', no: 16, title: "Second Division Heroes", cats: [
+    { label: "A player who has won Serie B", trophy: "Serie B" },
+    { label: "A Serie A striker aged 25 or under", posCode: "ST", league: "Serie A Enilive", maxAge: 25 },
+    { label: "An Algerian player", nat: "Algeria" }] },
+  { date: '2026-12-31', no: 17, title: "Iberian Nights", cats: [
+    { label: "A player who has played for Benfica", played: "Benfica" },
+    { label: "A left-footed forward", foot: "Left", pos: "Forward" },
+    { label: "A La Liga defensive midfielder", posCode: "CDM", league: "LALIGA EA SPORTS" }] },
+  { date: '2027-01-01', no: 18, title: "New Year, New Names", cats: [
+    { label: "A La Liga player aged 21 or under", league: "LALIGA EA SPORTS", maxAge: 21 },
+    { label: "A player who has played for Celtic", played: "Celtic" },
+    { label: "An American player", nat: "United States" }] }
 ];
 
 const fame = p => (VIEWS && Number.isFinite(VIEWS[p.name])) ? VIEWS[p.name] : (+p.rating || 0);
-const fits = (c, p) => (!c.club || p.club === c.club) && (!c.nat || p.nationality === c.nat) && (!c.league || p.league === c.league) && (!c.pos || p.position === c.pos);
+const arr = x => Array.isArray(x) ? x : [x];
+const clubsOf = p => [p.club, ...(p.clubsPlayedFor || '').split(' | ').map(x => x.replace(/\s*\([^)]*\)\s*$/, '').trim())].filter(Boolean);
+const trophiesOf = p => (p.majorTrophiesRecorded || '').split(' | ').map(x => x.replace(/^\d{4}\s+/, '').replace(/\s*\([^)]*\)\s*$/, '').trim()).filter(Boolean);
+// Optional extra filters: posCode, foot (Left|Right), minAge/maxAge, trophy, played (a club name), style (play style), cont/notCont (continent), notNat, minSkill (skill moves), minClubs. nat/posCode/cont accept lists.
+const fits = (c, p) => (!c.club || p.club === c.club) && (!c.nat || arr(c.nat).includes(p.nationality)) && (!c.notNat || !arr(c.notNat).includes(p.nationality)) && (!c.league || p.league === c.league) && (!c.pos || p.position === c.pos) && (!c.posCode || arr(c.posCode).includes(p.positionCode)) && (!c.foot || p.preferredFoot === c.foot) && (!c.minAge || p.age >= c.minAge) && (!c.maxAge || p.age <= c.maxAge) && (!c.trophy || trophiesOf(p).includes(c.trophy)) && (!c.played || clubsOf(p).includes(c.played)) && (!c.style || (p.playStyles || []).concat(p.playStylePlus || []).some(x => x.replace(/\+$/, '') === c.style)) && (!c.cont || arr(c.cont).includes(p.continent)) && (!c.notCont || !arr(c.notCont).includes(p.continent)) && (!c.minSkill || p.skillMoves >= c.minSkill) && (!c.minClubs || new Set(clubsOf(p)).size >= c.minClubs);
 const poolCache = new Map();
 function pool(c) {
-  const k = JSON.stringify([c.club, c.nat, c.league, c.pos]);
+  const k = JSON.stringify(Object.assign({}, c, { label: undefined, sub: undefined }));
   if (!poolCache.has(k)) {
     const list = players.filter(p => fits(c, p));
     const f = list.map(fame);
