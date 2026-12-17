@@ -156,7 +156,8 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,8vw,38px);lin
 .pitch .goal{position:absolute;right:0;top:14px;bottom:0;width:16px;border:3px solid #fff;border-right:0;border-radius:6px 0 0 0;background:repeating-linear-gradient(0deg,#fff4 0 4px,transparent 4px 8px)}
 .pitch .tag{position:absolute;left:8px;top:6px;font-weight:800;font-size:12px;color:#fff;text-shadow:0 1px 2px #0006}
 .pitch .tag.r{left:auto;right:30px}
-.pitch .ball{position:absolute;left:10px;bottom:8px;width:26px;height:26px;will-change:transform}
+.pitch .runner{position:absolute;left:-2px;bottom:5px;width:44px;height:50px;transform:translateX(-80px);will-change:transform}
+.pitch .ball{position:absolute;left:34px;bottom:8px;width:26px;height:26px;will-change:transform}
 .pitch .land{position:absolute;bottom:3px;transform:translateX(-50%);background:var(--ink);color:#fff;font:800 12px var(--ui);padding:2px 7px;border-radius:999px;opacity:0;transition:opacity .2s}
 .pitch .land.on{opacity:1}
 </style>
@@ -193,7 +194,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,8vw,38px);lin
       <div class="qhead"><div class="qdots" id="qdots" aria-hidden="true"></div><span class="qcount" id="qcount"></span></div>
       <div class="dc-tot"><span>Score so far</span><b id="tot">0</b></div>
       <div class="dc-card"><h2 id="catH"></h2><p id="catS"></p></div>
-      <div class="pitch" id="pitch" aria-hidden="true"><span class="mk" style="left:25%"></span><span class="mk" style="left:50%"></span><span class="mk" style="left:75%"></span><span class="tag">Famous</span><span class="tag r">Deepest cut</span><span class="goal"></span><span class="land" id="land"></span><svg class="ball" id="ball" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#fff" stroke="#121212" stroke-width="2.5"/><path d="M13 7l5 3.6-1.9 5.8H9.9L8 10.6z" fill="#121212"/></svg></div>
+      <div class="pitch" id="pitch" aria-hidden="true"><span class="mk" style="left:25%"></span><span class="mk" style="left:50%"></span><span class="mk" style="left:75%"></span><span class="tag">Famous</span><span class="tag r">Deepest cut</span><span class="goal"></span><span class="land" id="land"></span><svg class="runner" id="runner" viewBox="0 0 44 50" aria-hidden="true"><g id="rArmB" transform="rotate(0 22 18)"><path d="M22 18v12" stroke="#121212" stroke-width="4" stroke-linecap="round"/></g><g id="rLegB" transform="rotate(0 22 33)"><path d="M22 33v12" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M22 45h6" stroke="#121212" stroke-width="5" stroke-linecap="round"/></g><rect x="16" y="14" width="12" height="15" rx="4" fill="#f6c667" stroke="#121212" stroke-width="2"/><rect x="16" y="28" width="12" height="7" rx="2" fill="#121212"/><circle cx="22" cy="8" r="6.2" fill="#f3c9a0" stroke="#121212" stroke-width="2"/><path d="M16 7c1-5 10-6 12 0-3-2-8-2-12 0z" fill="#121212"/><g id="rLegA" transform="rotate(0 22 33)"><path d="M22 33v12" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M22 45h6" stroke="#121212" stroke-width="5" stroke-linecap="round"/></g><g id="rArmA" transform="rotate(0 22 18)"><path d="M22 18v12" stroke="#f3c9a0" stroke-width="4" stroke-linecap="round"/></g></svg><svg class="ball" id="ball" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#fff" stroke="#121212" stroke-width="2.5"/><path d="M13 7l5 3.6-1.9 5.8H9.9L8 10.6z" fill="#121212"/></svg></div>
       <div class="guessrow" id="guessrow">
         <div class="guessbox"><input id="guess" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Name a player" aria-label="Player name" role="combobox" aria-expanded="false" aria-controls="sugg"><ul class="sugg hidden" id="sugg" role="listbox"></ul></div>
         <button class="pill solid" id="lockBtn" type="button">Lock in</button>
@@ -262,10 +263,25 @@ function render(){
 
 // ---- the shot: the less famous the pick, the further the ball flies ----
 const reduceMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-function resetBall(){const b=$('ball');b.style.transform='';b.dataset.pts='';$('land').classList.remove('on')}
-function kick(pts,done){
+function resetBall(){const r=$('runner');if(r)r.style.transform='translateX(-80px)';const b=$('ball');b.style.transform='';b.dataset.pts='';$('land').classList.remove('on')}
+const rot=(id,deg)=>{const e=$(id);if(e)e.setAttribute('transform',`rotate(${deg} 22 ${/Arm/.test(id)?18:33})`)};
+function pose(la,lb,aa,ab){rot('rLegA',la);rot('rLegB',lb);rot('rArmA',aa);rot('rArmB',ab)}
+// build-up: the striker jogs in slowly, slows, plants, winds up, then swings
+function runUp(go){
+  const r=$('runner');if(!r||reduceMotion()){go();return}
+  const RUN=1900,HOLD=600,WIND=380,SWING=140,x0=-80,x1=0,t0=performance.now();
+  (function f(now){const t=now-t0;
+    if(t<RUN){const u=t/RUN,e=1-Math.pow(1-u,2.4),x=x0+(x1-x0)*e,ph=e*Math.PI*9,amp=34*(1-.5*u),bob=Math.abs(Math.sin(ph))*2.2;
+      r.style.transform=`translate(${x}px,${-bob}px)`;pose(Math.sin(ph)*amp,-Math.sin(ph)*amp,-Math.sin(ph)*amp*.8,Math.sin(ph)*amp*.8);requestAnimationFrame(f);return}
+    if(t<RUN+HOLD){const u=(t-RUN)/HOLD;r.style.transform=`translate(${x1}px,0)`;pose(-4*u,6*u,-6*u,6*u);requestAnimationFrame(f);return}
+    if(t<RUN+HOLD+WIND){const u=(t-RUN-HOLD)/WIND,e=u*u*(3-2*u);r.style.transform=`translate(${x1}px,0)`;pose(-62*e,10*e,-35*e,35*e);requestAnimationFrame(f);return}
+    if(t<RUN+HOLD+WIND+SWING){const u=(t-RUN-HOLD-WIND)/SWING;r.style.transform=`translate(${x1+4*u}px,0)`;pose(-62+(62+80)*u,10,-35+70*u,35-70*u);if(u>.55&&!f.sent){f.sent=1;go()}requestAnimationFrame(f);return}
+    if(!f.sent){f.sent=1;go()}pose(80,10,35,-35)})(t0);
+}
+function kick(pts,done){runUp(()=>flight(pts,done))}
+function flight(pts,done){
   const pitch=$('pitch'),b=$('ball'),land=$('land');
-  const W=pitch.clientWidth,x0=10,run=Math.max(0,W-26-10-12),frac=pts>0?Math.max(.04,pts/100):.05,dx=run*frac;
+  const W=pitch.clientWidth,x0=34,run=Math.max(0,W-26-34-12),frac=pts>0?Math.max(.04,pts/100):.05,dx=run*frac;
   const peak=pts>0?14+36*(pts/100):6,T=pts>0?700+pts*8:500;
   b.dataset.pts=String(pts);
   const end=()=>{b.style.transform=`translateX(${dx}px)`;land.textContent=pts>0?pts:'0';land.style.left=(x0+dx+13)+'px';land.classList.add('on');done()};
