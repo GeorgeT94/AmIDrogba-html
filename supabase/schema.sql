@@ -364,6 +364,28 @@ from public.activity where event = 'share' group by 1, 2 order by 1 desc, 2;
 revoke all on public.shares_log, public.shares_daily from anon, authenticated;
 
 -- ============================================================
+-- activity_log: every activity row with a readable "player" name.
+-- Signed-in players show their username. Anonymous visitors show "Anon 1", "Anon 2" ... numbered by when their browser id was
+-- first seen, so the same anonymous browser keeps the same number (and different browsers get different numbers).
+-- Read it in the Supabase SQL editor:  select * from activity_log order by created_at desc limit 200;
+-- ============================================================
+create or replace view public.activity_log as
+with anon_visitors as (
+  select visitor, row_number() over (order by min(id)) as n
+  from public.activity where user_id is null group by visitor
+)
+select a.created_at,
+       (a.created_at at time zone 'Europe/London')::date as day,
+       coalesce(p.username, 'Anon ' || av.n) as player,
+       (a.user_id is not null)               as signed_in,
+       a.game, a.event, a.method, a.puzzle_day, a.won, a.visitor
+from public.activity a
+left join public.profiles p on p.user_id = a.user_id
+left join anon_visitors av on a.user_id is null and av.visitor = a.visitor
+order by a.created_at desc;
+revoke all on public.activity_log from anon, authenticated;
+
+-- ============================================================
 -- Leaderboards show how many scored days used hints (or crossword checks). Re-runnable.
 -- ============================================================
 drop function if exists public.leaderboard(text, text);
