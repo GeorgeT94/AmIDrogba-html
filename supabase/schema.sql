@@ -368,7 +368,7 @@ revoke all on public.shares_log, public.shares_daily from anon, authenticated;
 -- ============================================================
 drop function if exists public.leaderboard(text, text);
 create or replace function public.leaderboard(p_game text default null, p_period text default 'week')
-returns table (rank bigint, username text, points bigint, played bigint, wins bigint, hinted bigint)
+returns table (rank bigint, username text, points bigint, played bigint, wins bigint, hinted bigint, avg_guesses numeric)
 language sql stable security definer set search_path = public
 as $$
   select row_number() over (order by sum(r.points) desc, count(*) filter (where r.won) desc, p.username),
@@ -376,7 +376,8 @@ as $$
          sum(r.points)::bigint,
          count(*)::bigint,
          (count(*) filter (where r.won))::bigint,
-         (count(*) filter (where coalesce((r.detail->>'hints')::int, 0) + coalesce((r.detail->>'checks')::int, 0) > 0))::bigint
+         (count(*) filter (where coalesce((r.detail->>'hints')::int, 0) + coalesce((r.detail->>'checks')::int, 0) > 0))::bigint,
+         round(avg(coalesce((r.detail->>'guesses')::numeric, case when r.game = 'trail' then (r.detail->>'wrong')::numeric + (case when r.won then 1 else 0 end) end)),1)
   from public.results r
   join public.profiles p on p.user_id = r.user_id
   where (p_game is null or r.game = p_game)
@@ -394,7 +395,7 @@ grant execute on function public.leaderboard(text, text) to anon, authenticated;
 
 drop function if exists public.group_leaderboard(text, text, text);
 create or replace function public.group_leaderboard(p_code text, p_game text default null, p_period text default 'week')
-returns table (rank bigint, username text, points bigint, played bigint, wins bigint, hinted bigint)
+returns table (rank bigint, username text, points bigint, played bigint, wins bigint, hinted bigint, avg_guesses numeric)
 language plpgsql stable security definer set search_path = public
 as $$
 declare gid uuid;
@@ -408,7 +409,8 @@ begin
            coalesce(sum(r.points),0)::bigint,
            count(r.*)::bigint,
            (count(r.*) filter (where r.won))::bigint,
-           (count(r.*) filter (where coalesce((r.detail->>'hints')::int, 0) + coalesce((r.detail->>'checks')::int, 0) > 0))::bigint
+           (count(r.*) filter (where coalesce((r.detail->>'hints')::int, 0) + coalesce((r.detail->>'checks')::int, 0) > 0))::bigint,
+           round(avg(coalesce((r.detail->>'guesses')::numeric, case when r.game = 'trail' then (r.detail->>'wrong')::numeric + (case when r.won then 1 else 0 end) end)),1)
     from public.group_members gm
     join public.profiles p on p.user_id = gm.user_id
     left join public.results r on r.user_id = gm.user_id
