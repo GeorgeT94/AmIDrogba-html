@@ -56,7 +56,7 @@ ol.lb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:
 .stk-strip .ic{display:flex;gap:4px;font-size:22px;min-width:0}.stk-strip .ic span{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:#fff;display:grid;place-items:center;flex:none}.stk-strip .ic .e{background:transparent;border:2px dashed #9a9a92;color:var(--muted);font:800 15px var(--ui)}
 .stk-strip .tx{flex:1;min-width:0;font-weight:700;font-size:14px;line-height:1.25}.stk-strip .tx b{display:block;font-size:15px;font-weight:800}.stk-strip .go{font-weight:800;font-size:14px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .stk-card .big{margin-bottom:0}
-.playlink{margin:0 0 12px;text-align:center}.playlink a{display:inline-flex;align-items:center;text-decoration:none}
+.playlink{margin:18px 0 8px;text-align:center}.playlink a{display:inline-flex;align-items:center;text-decoration:none}
 </style>
 <script>window.va=window.va||function(){(window.va.q=window.va.q||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -69,7 +69,7 @@ ol.lb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:
 
 <section id="lbView">
   <div class="filters"><select id="game" aria-label="Game"><option value="">All games</option></select><select id="period" aria-label="Period"><option value="today" selected>Today</option><option value="week">Last 7 days</option><option value="month">Last 30 days</option><option value="all">All time</option></select></div>
-  <p class="playlink" id="playLb" hidden></p><ol class="lb" id="lb" style="min-height:60vh"></ol><p class="empty" id="lbEmpty" hidden></p>
+  <ol class="lb" id="lb" style="min-height:30vh"></ol><p class="empty" id="lbEmpty" hidden></p><p class="playlink" id="playLb" hidden></p>
   <p class="note">Points: up to 100 per game each day, with fewer hints, checks and wrong guesses scoring higher.</p>
 </section>
 
@@ -102,7 +102,7 @@ ol.lb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let F=null;
 const PAGES={drogba:'/drogba.html',corner:'/corner.html',trail:'/trail.html',anorak:'/anorak.html',higher:'/higher.html',deep:'/longshots.html'};
-function playLink(sel,el){const g=$(sel).value,u=PAGES[g];if(!g||!u){el.hidden=true;return}el.hidden=false;el.innerHTML=`<a class="pill solid" href="${u}">Play ${esc(F.GAME_NAMES[g]||'this game')}</a>`}
+function playLink(sel,el){const g=$(sel).value,u=PAGES[g];if(!g||!u){el.hidden=true;return}el.hidden=false;el.innerHTML=`<a class="btn" href="${u}">Play ${esc(F.GAME_NAMES[g]||'this game')}</a>`}
 const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Europe/London'});
 const addDays=(d,n)=>{const t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
 function streaks(days){const set=new Set(days);let best=0,run=0;[...set].sort().forEach((d,i,a)=>{run=i&&addDays(a[i-1],1)===d?run+1:1;best=Math.max(best,run)});let cur=0,d=set.has(today())?today():addDays(today(),-1);while(set.has(d)){cur++;d=addDays(d,-1)}return{cur,best}}
