@@ -109,7 +109,7 @@ function streaks(days){const set=new Set(days);let best=0,run=0;[...set].sort().
 const curTab=()=>!$('frView').hidden?'fr':!$('meView').hidden?'me':'lb';
 function show(tab){const lb=tab==='lb',fr=tab==='fr',me=tab==='me';$('lbView').hidden=!lb;$('frView').hidden=!fr;$('meView').hidden=!me;$('tLb').setAttribute('aria-selected',lb);$('tFr').setAttribute('aria-selected',fr);$('tMe').setAttribute('aria-selected',me);try{history.replaceState(null,'',location.pathname+location.search+(lb?'':'#'+tab==='#fr'?'#friends':'#me'))}catch(e){}if(lb)loadLb();else if(fr)loadFr();else loadMe()}
 $('tLb').onclick=()=>show('lb');$('tFr').onclick=()=>show('fr');$('tMe').onclick=()=>show('me');$('meIn').onclick=$('frIn').onclick=()=>F&&F.openSignIn&&F.openSignIn();
-const rowsHtml=(data,me)=>data.map(r=>`<li class="${r.username===me?'me':''}"><span class="rk">${r.rank}</span><span class="nm">${esc(r.username)}${r.username===me?' (you)':''}<small>${r.wins} won · ${r.played} played${r.hinted>0?` · ${r.hinted} with hints`:''}${r.avg_guesses!=null?` · ${r.avg_guesses} guesses avg`:''}</small></span><span class="pt">${r.points}</span></li>`).join('');
+const rowsHtml=(data,me)=>data.map(r=>`<li class="${r.username===me?'me':''}"><span class="rk">${r.rank}</span><span class="nm">${esc(r.username)}${r.username===me?' (you)':''}<small>${r.wins} won · ${r.played} played${r.hinted>0?` · ${r.hinted} with hints`:''}${r.avg_guesses!=null?(+r.played===1?` · ${r.avg_guesses} guess${+r.avg_guesses===1?'':'es'}`:` · ${r.avg_guesses} guesses avg`):''}</small></span><span class="pt">${r.points}</span></li>`).join('');
 let lbSeq=0,lbHtml='';
 async function loadLb(){
   playLink('game',$('playLb'));
@@ -122,7 +122,7 @@ async function loadLb(){
   if(!data.length){msg('No scores yet for this period. Finish a game to get on the board.');return}
   const me=F.profile&&F.profile.username;
   const html=rowsHtml(data,me);
-  const _unused=data.map(r=>`<li class="${r.username===me?'me':''}"><span class="rk">${r.rank}</span><span class="nm">${esc(r.username)}${r.username===me?' (you)':''}<small>${r.wins} won · ${r.played} played${r.hinted>0?` · ${r.hinted} with hints`:''}${r.avg_guesses!=null?` · ${r.avg_guesses} guesses avg`:''}</small></span><span class="pt">${r.points}</span></li>`).join('');
+  const _unused=data.map(r=>`<li class="${r.username===me?'me':''}"><span class="rk">${r.rank}</span><span class="nm">${esc(r.username)}${r.username===me?' (you)':''}<small>${r.wins} won · ${r.played} played${r.hinted>0?` · ${r.hinted} with hints`:''}${r.avg_guesses!=null?(+r.played===1?` · ${r.avg_guesses} guess${+r.avg_guesses===1?'':'es'}`:` · ${r.avg_guesses} guesses avg`):''}</small></span><span class="pt">${r.points}</span></li>`).join('');
   empty.hidden=true;
   if(html!==lbHtml){list.innerHTML=html;lbHtml=html}   // leave the list alone if nothing changed
 }
