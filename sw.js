@@ -3,7 +3,7 @@
 // - Today's puzzles (public GET /api/... without a day): cached so they can be opened offline.
 //   Answers are still checked on the server, so checking/hints need a connection.
 // - Never cached: anything with ?day= (archive, may be paywalled), POSTs, /api/runway, /api/config for other origins.
-const VERSION = 'fiq-v7';
+const VERSION = 'fiq-v8';
 const SHELL = ['/', '/drogba.html', '/longshots.html', '/corner.html', '/trail.html', '/anorak.html', '/higher.html', '/result-ui.js', '/stickers.js', '/album.html', '/stats.html',
   '/nav.js', '/auth.js', '/fiq-early.js', '/track.js', '/favicon.svg', '/manifest.webmanifest', '/icon-192.png'];
 const TODAY = ['/api/puzzle', '/api/deep', '/api/cryptic', '/api/trail', '/api/anorak', '/api/higher', '/api/trail?names=1', '/api/deep?names=1'];

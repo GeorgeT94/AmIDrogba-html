@@ -25,6 +25,9 @@
     root.addEventListener('click', e => { if (e.target === root || e.target.closest('.rs-x')) close(); });
     document.addEventListener('keydown', e => { if (!root.hidden && e.key === 'Escape') close(); });
   }
+  // Browsers (iOS especially) only let audio start after a tap, so unlock it on the first touch, click or key press of any game.
+  const unlock = () => { try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; const c = FIQ._ac || (FIQ._ac = new AC()); if (c.state === 'suspended') c.resume(); } catch (e) {} };
+  ['pointerdown', 'touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, unlock, { capture: true, passive: true }));
   // A short stadium fanfare for a win, synthesised in the browser (no audio files). Stays silent if audio is blocked or the player set localStorage fiqMute=1.
   FIQ.winSound = () => {
     try {
