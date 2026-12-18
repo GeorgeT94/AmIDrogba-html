@@ -85,7 +85,35 @@ const DAYS = [
   { date: '2027-01-01', no: 18, title: "New Year, New Names", cats: [
     { label: "A La Liga player aged 21 or under", league: "LALIGA EA SPORTS", maxAge: 21 },
     { label: "A player who has played for Celtic", played: "Celtic" },
-    { label: "An American player", nat: "United States" }] }
+    { label: "An American player", nat: "United States" }] },
+  { date: '2027-01-02', no: 19, title: "Cup Specialists", cats: [
+    { label: "A player who has won the Copa del Rey", trophy: "Copa del Rey" },
+    { label: "A Portuguese player", nat: "Portugal" },
+    { label: "A Bundesliga goalkeeper", league: "Bundesliga", pos: "Goalkeeper" }] },
+  { date: '2027-01-03', no: 20, title: "Passport Stamps", cats: [
+    { label: "A player who has played for Sporting CP", played: "Sporting CP" },
+    { label: "An Asian player", cont: "Asia" },
+    { label: "A Ligue 1 midfielder", league: "Ligue 1 McDonald's", pos: "Midfielder" }] },
+  { date: '2027-01-04', no: 21, title: "Trusty Right Foot", cats: [
+    { label: "A right-footed defender aged 21 or under", pos: "Defender", foot: "Right", maxAge: 21 },
+    { label: "A player who has won the Europa League", trophy: "UEFA Europa League" },
+    { label: "A Premier League left-back", league: "Premier League", posCode: "LB" }] },
+  { date: '2027-01-05', no: 22, title: "Seasoned Pros", cats: [
+    { label: "A midfielder aged 32 or older", pos: "Midfielder", minAge: 32 },
+    { label: "A North or Central American player", cont: "North America" },
+    { label: "A Serie A player who has played for Juventus", league: "Serie A Enilive", played: "Juventus" }] },
+  { date: '2027-01-06', no: 23, title: "Twinkle Toes", cats: [
+    { label: "A striker with 4-star skill moves", posCode: "ST", minSkill: 4 },
+    { label: "A Belgian player", nat: "Belgium" },
+    { label: "A La Liga player who has won the Champions League", league: "LALIGA EA SPORTS", trophy: "UEFA Champions League" }] },
+  { date: '2027-01-07', no: 24, title: "Well Travelled", cats: [
+    { label: "A player who has played for eight or more clubs", minClubs: 8 },
+    { label: "A French defender", nat: "France", pos: "Defender" },
+    { label: "A Bundesliga player aged 21 or under", league: "Bundesliga", maxAge: 21 }] },
+  { date: '2027-01-08', no: 25, title: "Silky Playmakers", cats: [
+    { label: "A player known for a delicate chip shot", style: "Chip Shot" },
+    { label: "A German player", nat: "Germany" },
+    { label: "A Premier League goalkeeper", league: "Premier League", pos: "Goalkeeper" }] }
 ];
 
 const fame = p => (VIEWS && Number.isFinite(VIEWS[p.name])) ? VIEWS[p.name] : (+p.rating || 0);
@@ -110,6 +138,8 @@ function pool(c) {
   }
   return poolCache.get(k);
 }
+// The roster only holds players from the top five leagues, so any category not tied to a club or league says so.
+DAYS.forEach(d => d.cats.forEach(c => { if (!c.club && !c.league && !c.sub) c.sub = 'in the top five leagues'; }));
 DAYS.forEach(d => d.cats.forEach(c => { if (pool(c).length < MIN_POOL) throw new Error('category too small: ' + c.label + ' (' + pool(c).length + ')'); }));
 
 const START = Date.parse(DAYS[0].date + 'T00:00:00Z');
