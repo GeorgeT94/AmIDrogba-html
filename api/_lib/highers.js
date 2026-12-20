@@ -124,6 +124,109 @@ const DAYS = [
     {"n":"Jimmy Floyd Hasselbaink","s":"Premier League goals","v":127},
     {"n":"Wayne Rooney","s":"Premier League assists","v":103},
     {"n":"Nicolas Anelka","s":"Premier League goals","v":125}
+  ] },  { date: "2026-12-29", no: 16, title: "Trophy Cabinet", items: [
+    {"n":"Paco Gento","s":"European Cup winner’s medals","v":6},
+    {"n":"Cristiano Ronaldo","s":"Ballon d’Or wins","v":5},
+    {"n":"Ajax","s":"European Cups won","v":4},
+    {"n":"Brazil","s":"World Cup wins","v":5},
+    {"n":"Lionel Messi","s":"Champions League winner’s medals","v":4},
+    {"n":"Barcelona","s":"European Cups won","v":5}
+  ] },
+  { date: "2026-12-30", no: 17, title: "Old Timers", items: [
+    {"n":"Stanley Matthews","s":"age at his last top-flight match","v":50},
+    {"n":"Essam El-Hadary (2018)","s":"age at a World Cup match","v":45},
+    {"n":"Roger Milla (1994)","s":"age when scoring at a World Cup","v":42},
+    {"n":"Dino Zoff (1982)","s":"age when winning the World Cup","v":40},
+    {"n":"Faryd Mondragón (2014)","s":"age when playing at a World Cup","v":43},
+    {"n":"Pat Jennings (1986)","s":"age at his last World Cup match","v":41}
+  ] },
+  { date: "2026-12-31", no: 18, title: "New Year’s Eve", items: [
+    {"n":"Jack Grealish (2021)","s":"reported transfer fee (£ million)","v":100},
+    {"n":"Chelsea (2004–05)","s":"Premier League points in a season","v":95},
+    {"n":"Gareth Bale (2013)","s":"reported transfer fee (£ million)","v":85},
+    {"n":"Manchester United (1993–94)","s":"Premier League points in a season","v":92},
+    {"n":"Cristiano Ronaldo (2009)","s":"reported transfer fee (£ million)","v":80},
+    {"n":"Arsenal (2003–04)","s":"Premier League points in a season","v":90}
+  ] },
+  { date: "2027-01-01", no: 19, title: "New Year’s Day", items: [
+    {"n":"Silvio Piola","s":"Serie A goals","v":274},
+    {"n":"Telmo Zarra","s":"La Liga goals","v":251},
+    {"n":"Alan Shearer","s":"Premier League goals","v":260},
+    {"n":"Francesco Totti","s":"Serie A goals","v":250},
+    {"n":"Hugo Sánchez","s":"La Liga goals","v":234},
+    {"n":"Giuseppe Meazza","s":"Serie A goals","v":216}
+  ] },
+  { date: "2027-01-02", no: 20, title: "Capped Off", items: [
+    {"n":"Ahmed Hassan","s":"Egypt caps","v":184},
+    {"n":"Gianluigi Buffon","s":"Italy caps","v":176},
+    {"n":"Iker Casillas","s":"Spain caps","v":167},
+    {"n":"Lothar Matthäus","s":"Germany caps","v":150},
+    {"n":"Xavi","s":"caps for Spain","v":133},
+    {"n":"Paolo Maldini","s":"caps for Italy","v":126}
+  ] },
+  { date: "2027-01-03", no: 21, title: "Goal Rush", items: [
+    {"n":"Aston Villa (1930–31)","s":"First Division goals in a season","v":128},
+    {"n":"Real Madrid (2011–12)","s":"La Liga goals in a season","v":121},
+    {"n":"Manchester City (2017–18)","s":"Premier League goals in a season","v":106},
+    {"n":"Tottenham Hotspur (1960–61)","s":"First Division goals in a season","v":115},
+    {"n":"Chelsea (2009–10)","s":"Premier League goals in a season","v":103},
+    {"n":"Barcelona (2011–12)","s":"La Liga goals in a season","v":114}
+  ] },
+  { date: "2027-01-04", no: 22, title: "Medal Count", items: [
+    {"n":"Gerd Müller (1970)","s":"goals at a World Cup","v":10},
+    {"n":"Paul Scholes","s":"Premier League winner’s medals","v":11},
+    {"n":"Michel Platini (1984)","s":"goals at the European Championship","v":9},
+    {"n":"Gary Neville","s":"Premier League winner’s medals","v":8},
+    {"n":"Eusébio (1966)","s":"goals at a World Cup finals","v":9},
+    {"n":"Ronaldo Nazário (2002)","s":"goals in a single World Cup","v":8}
+  ] },
+  { date: "2027-01-05", no: 23, title: "Long Servers", items: [
+    {"n":"Peter Shilton","s":"career league appearances","v":1005},
+    {"n":"Ryan Giggs (Manchester United)","s":"appearances for one club","v":963},
+    {"n":"Tony Ford","s":"career league appearances","v":931},
+    {"n":"Paolo Maldini (AC Milan)","s":"appearances for one club","v":902},
+    {"n":"Terry Paine","s":"career league appearances","v":824},
+    {"n":"Francesco Totti (Roma)","s":"appearances for one club","v":786}
+  ] },
+  { date: "2027-01-06", no: 24, title: "Third Round Draw", items: [
+    {"n":"AC Milan (1991–93)","s":"Serie A unbeaten run","v":58},
+    {"n":"Wayne Rooney","s":"England goals","v":53},
+    {"n":"Thierry Henry","s":"France goals","v":51},
+    {"n":"Gary Lineker","s":"goals for England","v":48},
+    {"n":"Nottingham Forest (1977–78)","s":"league unbeaten run","v":42},
+    {"n":"Jimmy Greaves","s":"goals for England","v":44}
+  ] },
+  { date: "2027-01-07", no: 25, title: "Terrace Talk", items: [
+    {"n":"San Siro","s":"stadium capacity","v":75817},
+    {"n":"Maine Road","s":"record attendance","v":84569},
+    {"n":"Stade de France","s":"stadium capacity","v":80698},
+    {"n":"Villa Park","s":"record attendance","v":76588},
+    {"n":"Stadio Olimpico","s":"stadium capacity","v":70634},
+    {"n":"Hillsborough","s":"record attendance","v":72841}
+  ] },
+  { date: "2027-01-08", no: 26, title: "League Legends", items: [
+    {"n":"Arthur Rowley","s":"Football League goals","v":434},
+    {"n":"Gerd Müller","s":"Bundesliga goals","v":365},
+    {"n":"Dixie Dean","s":"goals in the Football League","v":379},
+    {"n":"Robert Lewandowski","s":"goals in the Bundesliga","v":312},
+    {"n":"Delio Onnis","s":"Ligue 1 goals","v":299},
+    {"n":"Jimmy Greaves","s":"First Division goals","v":357}
+  ] },
+  { date: "2027-01-09", no: 27, title: "Big Nights", items: [
+    {"n":"Andy Cole","s":"Premier League goals (career)","v":187},
+    {"n":"Iker Casillas","s":"Champions League appearances","v":177},
+    {"n":"Jermain Defoe","s":"Premier League goals","v":162},
+    {"n":"Xavi","s":"appearances in the Champions League","v":151},
+    {"n":"Thierry Henry","s":"goals in the Premier League","v":175},
+    {"n":"Raúl","s":"Champions League games","v":142}
+  ] },
+  { date: "2027-01-10", no: 28, title: "Golden Boot Race", items: [
+    {"n":"Josip Skoblar (1970–71)","s":"Ligue 1 goals in a season","v":44},
+    {"n":"Robert Lewandowski (2020–21)","s":"Bundesliga goals in a season","v":41},
+    {"n":"Gonzalo Higuaín (2015–16)","s":"Serie A goals in a season","v":36},
+    {"n":"Mohamed Salah (2017–18)","s":"Premier League goals in a season","v":32},
+    {"n":"Ciro Immobile (2019–20)","s":"goals in a Serie A season","v":36},
+    {"n":"Gerd Müller (1971–72)","s":"goals in a Bundesliga season","v":40}
   ] },
 ];
 
