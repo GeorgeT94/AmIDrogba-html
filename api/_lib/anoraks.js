@@ -124,125 +124,125 @@ const DAYS = [
       fact: "Crystal Palace play at Selhurst Park and won their first FA Cup in 2025." }
   ] },
   { date: '2026-12-23', no: 16, title: "Deep Cuts", qs: [
-    { q: "Who scored the fastest goal in Premier League history, after 7.69 seconds in 2019?", o: ["Ledley King", "Alan Shearer", "Shane Long", "Christian Eriksen"], a: 2,
-      fact: "Long scored for Southampton at Watford in April 2019." },
-    { q: "Who shared the 1994 World Cup Golden Boot with Hristo Stoichkov?", o: ["Romário", "Oleg Salenko", "Kennet Andersson", "Roberto Baggio"], a: 1,
-      fact: "Salenko of Russia and Stoichkov of Bulgaria each scored six." },
-    { q: "Which defensive player won the 1996 Ballon d’Or after Germany’s Euro 96 triumph?", o: ["Andreas Möller", "Matthias Sammer", "Jürgen Klinsmann", "Jürgen Kohler"], a: 1,
-      fact: "Sammer’s award came between George Weah’s in 1995 and Ronaldo’s first in 1997." }
+    { q: "Who scored the fastest goal in World Cup history, 11 seconds into the 2002 third-place play-off?", o: ["Václav Mašek","Hakan Şükür","Clint Dempsey","Bryan Robson"], a: 1,
+      fact: "He scored against South Korea in Daegu and Turkey won 3–2; Václav Mašek’s 15-second goal in 1962 had held the record for 40 years." },
+    { q: "Which club won the first European Cup Winners’ Cup, beating Rangers over two legs in 1961?", o: ["Fiorentina","Atlético Madrid","Tottenham Hotspur","Dinamo Zagreb"], a: 0,
+      fact: "Fiorentina won 2–0 at Ibrox and 2–0 at home, and Rangers became the first Scottish club to reach a European final." },
+    { q: "Which present-day Football League club was founded as Small Heath Alliance in 1875?", o: ["Aston Villa","West Bromwich Albion","Wolverhampton Wanderers","Birmingham City"], a: 3,
+      fact: "The club became Small Heath in 1888, Birmingham in 1905 and Birmingham City in 1943." }
   ] },
   { date: '2026-12-24', no: 17, title: "Anorak Zipped", qs: [
-    { q: "Who set a Premier League record by scoring in 11 consecutive matches in 2015?", o: ["Jamie Vardy", "Ruud van Nistelrooy", "Daniel Sturridge", "Harry Kane"], a: 0,
-      fact: "Vardy’s run of 11 matches came in 2015." },
-    { q: "Which French side did Real Madrid beat in the first European Cup final, in 1956?", o: ["Nice", "Marseille", "Saint-Étienne", "Reims"], a: 3,
-      fact: "Real Madrid beat Reims 4–3." },
-    { q: "Who scored 10 goals to top the charts at the 1970 World Cup?", o: ["Pelé", "Teófilo Cubillas", "Gerd Müller", "Jairzinho"], a: 2,
-      fact: "Müller scored 10 goals for West Germany in Mexico." }
+    { q: "Who became the oldest goalscorer in World Cup history, aged 42, against Russia in 1994?", o: ["Gunnar Gren","Obdulio Varela","Roger Milla","Pepe"], a: 2,
+      fact: "Milla was 42 years and 39 days old, and had already broken Gunnar Gren’s record at the 1990 tournament." },
+    { q: "Trevor Francis scored the only goal of the 1979 European Cup final for Nottingham Forest against which club?", o: ["Hamburg","Malmö","Köln","Dynamo Kyiv"], a: 1,
+      fact: "John Robertson’s cross set up Francis, who had become English football’s first £1 million player earlier that year." },
+    { q: "Which club plays its home matches at Spotland?", o: ["Rochdale","Oldham Athletic","Bury","Accrington Stanley"], a: 0,
+      fact: "The ground in Rochdale is also home to the rugby league club Rochdale Hornets." }
   ] },
   { date: '2026-12-25', no: 18, title: "Flask and Sandwiches", qs: [
-    { q: "Who won the 2026 men’s Ballon d’Or?", o: ["Harry Kane", "Lamine Yamal", "Kylian Mbappé", "Lionel Messi"], a: 0,
-      fact: "Kane became the first Englishman to win it since Michael Owen in 2001." },
-    { q: "Which club did Atlético Madrid beat in the 2010 Europa League final?", o: ["Fulham", "Werder Bremen", "Hamburg", "Liverpool"], a: 0,
-      fact: "Atlético won 2–1 after extra time in Hamburg." },
-    { q: "Who won the 1975 Ballon d’Or?", o: ["Johan Cruyff", "Oleg Blokhin", "Franz Beckenbauer", "Berti Vogts"], a: 1,
-      fact: "Blokhin won it, breaking a run of Cruyff and Beckenbauer awards." }
+    { q: "Which player scored five goals in a single World Cup match, against Cameroon in 1994?", o: ["Hristo Stoichkov","Kennet Andersson","Roberto Baggio","Oleg Salenko"], a: 3,
+      fact: "Salenko’s five came in Russia’s 6–1 win, and those six goals in the tournament were his only ones for Russia." },
+    { q: "Whose penalty did Dave Beasant save in Wimbledon’s 1–0 win over Liverpool in the 1988 FA Cup final?", o: ["Peter Beardsley","John Barnes","John Aldridge","Ray Houghton"], a: 2,
+      fact: "Beasant was the first goalkeeper to save a penalty in an FA Cup final at Wembley; Lawrie Sanchez scored the only goal." },
+    { q: "Who scored the fastest hat-trick in Premier League history, in 2 minutes 56 seconds in 2015?", o: ["Robbie Fowler","Sadio Mané","Jermain Defoe","Gabriel Agbonlahor"], a: 1,
+      fact: "Mané scored for Southampton in a 6–1 win over Aston Villa, breaking Robbie Fowler’s record of 4 minutes 33 seconds." }
   ] },
   { date: '2026-12-26', no: 19, title: "Old Scoreboard", qs: [
-    { q: "Which side did the Netherlands beat 2–0 in the Euro 88 final?", o: ["West Germany", "Denmark", "Soviet Union", "Italy"], a: 2,
-      fact: "The final was played in West Germany." },
-    { q: "Which club did Celtic beat to win the 1967 European Cup?", o: ["Inter", "Benfica", "Real Madrid", "AC Milan"], a: 0,
-      fact: "Celtic won 2–1 to lift the trophy." },
-    { q: "Who is the only goalkeeper to have won the men’s Ballon d’Or?", o: ["Gordon Banks", "Lev Yashin", "Gianluigi Buffon", "Dino Zoff"], a: 1,
-      fact: "The Soviet keeper Yashin won it in 1963." }
+    { q: "The highest-scoring match in World Cup history, a 7–5 win in 1954, saw Switzerland lose to which country?", o: ["Austria","Hungary","West Germany","Turkey"], a: 0,
+      fact: "Twelve goals were scored; Josef Hügi of Switzerland scored a hat-trick in a losing side." },
+    { q: "Who scored the only goal when Nottingham Forest beat Hamburg in the 1980 European Cup final?", o: ["Trevor Francis","Garry Birtles","Tony Woodcock","John Robertson"], a: 3,
+      fact: "Robertson had also provided the cross for Francis’s winner in the 1979 final." },
+    { q: "Which club is nicknamed “The Railwaymen”?", o: ["Swindon Town","Derby County","Crewe Alexandra","Doncaster Rovers"], a: 2,
+      fact: "Crewe’s Gresty Road ground sits beside Crewe station." }
   ] },
   { date: '2026-12-27', no: 20, title: "Record Books", qs: [
-    { q: "Who won the Golden Boot at the 1998 World Cup?", o: ["Ronaldo", "Davor Šuker", "Gabriel Batistuta", "Christian Vieri"], a: 1,
-      fact: "Šuker’s six goals helped Croatia finish third at their first World Cup." },
-    { q: "How many goals did Chelsea concede in their record-setting 2004–05 Premier League season?", o: ["17", "12", "22", "15"], a: 3,
-      fact: "Chelsea conceded only 15 times that season, the Premier League record." },
-    { q: "Which club did Red Star Belgrade beat to win the 1991 European Cup?", o: ["Sampdoria", "AC Milan", "Marseille", "Bayern Munich"], a: 2,
-      fact: "It was 0–0 after extra time, with Red Star winning the shootout 5–3." }
+    { q: "Who was the top scorer at the first World Cup, in 1930, with eight goals?", o: ["Pedro Cea","Guillermo Stábile","Héctor Castro","Bert Patenaude"], a: 1,
+      fact: "Stábile scored eight goals in four matches for Argentina, including a hat-trick against Mexico." },
+    { q: "Who is the only player to score a hat-trick in an FA Cup final at Wembley?", o: ["Stan Mortensen","Nat Lofthouse","Ted Drake","Jackie Milburn"], a: 0,
+      fact: "Mortensen scored three in Blackpool’s 4–3 win over Bolton in 1953, the “Matthews Final”, including an 89th-minute free kick." },
+    { q: "Which club did Manchester United beat 9–0, with Andy Cole scoring five goals, in 1995?", o: ["Wimbledon","Oldham Athletic","Swindon Town","Ipswich Town"], a: 3,
+      fact: "Cole is one of five players, with Shearer, Defoe, Berbatov and Agüero, to score five in a Premier League match." }
   ] },
   { date: '2026-12-28', no: 21, title: "Back Pages", qs: [
-    { q: "Who was the top scorer at the 1954 World Cup with 11 goals?", o: ["Sándor Kocsis", "Helmut Rahn", "Max Morlock", "Ferenc Puskás"], a: 0,
-      fact: "Kocsis of Hungary scored 11 at the tournament in Switzerland, but still finished on the losing side in the final." },
-    { q: "Which Scotland forward won the 1964 Ballon d’Or?", o: ["Jimmy Johnstone", "Jim Baxter", "Denis Law", "Kenny Dalglish"], a: 2,
-      fact: "Law took the award in 1964, between Lev Yashin and Eusébio." },
-    { q: "Which nation beat West Germany on penalties to win Euro 1976?", o: ["Yugoslavia", "Belgium", "Netherlands", "Czechoslovakia"], a: 3,
-      fact: "The final finished 2–2 and Czechoslovakia won the shootout 5–3." }
+    { q: "Who was the first player sent off in a World Cup final, in 1990?", o: ["Gustavo Dezotti","Oscar Ruggeri","Pedro Monzón","Sergio Batista"], a: 2,
+      fact: "Monzón was dismissed in the 65th minute for a foul on Jürgen Klinsmann; Dezotti was also sent off later in the match." },
+    { q: "Who scored Aberdeen’s winning goal against Real Madrid in the 1983 European Cup Winners’ Cup final?", o: ["Eric Black","John Hewitt","Mark McGhee","Alex McLeish"], a: 1,
+      fact: "Hewitt scored in extra time in Gothenburg, in a 2–1 win under Alex Ferguson." },
+    { q: "Which Football League club played as Headington United until 1960?", o: ["Oxford United","Reading","Swindon Town","Cambridge United"], a: 0,
+      fact: "The name was changed to give the club wider recognition as it pressed for Football League status." }
   ] },
   { date: '2026-12-29', no: 22, title: "Terrace Talk", qs: [
-    { q: "Who won the Golden Boot at the 2014 World Cup?", o: ["James Rodríguez", "Neymar", "Thomas Müller", "Lionel Messi"], a: 0,
-      fact: "James scored six goals for Colombia, who went out in the quarter-finals." },
-    { q: "Which player won the Ballon d’Or in 2004?", o: ["Thierry Henry", "Ronaldinho", "Andriy Shevchenko", "Deco"], a: 2,
-      fact: "Shevchenko’s award came between Pavel Nedvěd’s and Ronaldinho’s." },
-    { q: "Which English club won the 1981 UEFA Cup by beating AZ over two legs?", o: ["Aston Villa", "Ipswich Town", "Southampton", "Nottingham Forest"], a: 1,
-      fact: "Ipswich won the first leg 3–0 and lost the second 4–2." }
+    { q: "Who became the youngest player to appear at a World Cup, aged 17 years and 41 days, in 1982?", o: ["Pelé","Bryan Robson","Ian Rush","Norman Whiteside"], a: 3,
+      fact: "Whiteside played for Northern Ireland against Yugoslavia, taking the record from Pelé." },
+    { q: "In 2017, which National League side became the first non-league club to reach the FA Cup quarter-finals since 1914?", o: ["Sutton United","Macclesfield Town","Lincoln City","Forest Green Rovers"], a: 2,
+      fact: "Lincoln beat Premier League Burnley in the fifth round." },
+    { q: "Who scored the first hat-trick in Premier League history, for Leeds United against Tottenham on 25 August 1992?", o: ["Mark Robins","Eric Cantona","John Hendrie","Andy Sinton"], a: 1,
+      fact: "Leeds won 5–0; Robins, Hendrie and Sinton also scored hat-tricks in 1992." }
   ] },
   { date: '2026-12-30', no: 23, title: "Half-Time Oranges", qs: [
-    { q: "Which Argentine won the Golden Boot at the 1978 World Cup?", o: ["Daniel Passarella", "Daniel Bertoni", "Mario Kempes", "Leopoldo Luque"], a: 2,
-      fact: "Kempes scored six goals as hosts Argentina won the tournament." },
-    { q: "Who won the 1986 Ballon d’Or, the year of Maradona’s World Cup?", o: ["Gary Lineker", "Igor Belanov", "Emilio Butragueño", "Michel Platini"], a: 1,
-      fact: "Belanov’s award came between Michel Platini’s third in 1985 and Ruud Gullit’s in 1987." },
-    { q: "Which Spanish side did Liverpool beat 5–4 in the 2001 UEFA Cup final?", o: ["Valencia", "Celta Vigo", "Alavés", "Espanyol"], a: 2,
-      fact: "The final in Dortmund was settled by a golden goal." }
+    { q: "From which country was the referee Ali Bin Nasser, who allowed Maradona’s “Hand of God” goal in 1986?", o: ["Tunisia","Egypt","Brazil","Bulgaria"], a: 0,
+      fact: "He awarded the goal despite England’s protests, and Maradona scored a second, famous solo goal in the same match." },
+    { q: "Who scored Celtic’s winner against Inter Milan in the 1967 European Cup final?", o: ["Tommy Gemmell","Bobby Lennox","Willie Wallace","Stevie Chalmers"], a: 3,
+      fact: "Chalmers scored six minutes from time after Gemmell had equalised Sandro Mazzola’s penalty." },
+    { q: "Which Essex club is nicknamed “The Shrimpers”?", o: ["Colchester United","Chelmsford City","Southend United","Leyton Orient"], a: 2,
+      fact: "Southend play at Roots Hall." }
   ] },
   { date: '2026-12-31', no: 24, title: "Match Day Programme", qs: [
-    { q: "Who scored the only goal of the 1973 FA Cup final for Sunderland?", o: ["Billy Hughes", "Ian Porterfield", "Vic Halom", "Dennis Tueart"], a: 1,
-      fact: "Second Division Sunderland shocked holders Leeds 1–0." },
-    { q: "Which Italian was the top scorer at the 1990 World Cup?", o: ["Gianluca Vialli", "Aldo Serena", "Roberto Baggio", "Salvatore Schillaci"], a: 3,
-      fact: "Schillaci scored six goals on home soil." },
-    { q: "Who won the 2003 Ballon d’Or?", o: ["Paolo Maldini", "Pavel Nedvěd", "Ruud van Nistelrooy", "Thierry Henry"], a: 1,
-      fact: "Nedvěd’s award came between Ronaldo’s second in 2002 and Andriy Shevchenko’s in 2004." }
+    { q: "Who was the first player shown a red card at a World Cup, in 1974?", o: ["Elías Figueroa","Carlos Caszely","Johan Neeskens","Berti Vogts"], a: 1,
+      fact: "The Chilean was dismissed against West Germany by Turkish referee Doğan Babacan, although red cards had been introduced in 1970." },
+    { q: "Which Aston Villa captain was the first player to score in every round of the FA Cup, in 1887?", o: ["Archie Hunter","Howard Spencer","Charlie Athersmith","Dennis Hodgetts"], a: 0,
+      fact: "Hunter also lifted the cup that year as Villa’s captain." },
+    { q: "Which club conceded four goals in 12 minutes to substitute Ole Gunnar Solskjær in 1999?", o: ["Everton","Southampton","Derby County","Nottingham Forest"], a: 3,
+      fact: "Solskjær scored all four as a substitute, in just 12 minutes." }
   ] },
   { date: '2027-01-01', no: 25, title: "Obscure Corner", qs: [
-    { q: "Which team finished a Premier League season with just 11 points?", o: ["Sheffield United", "Derby County", "Huddersfield Town", "Sunderland"], a: 1,
-      fact: "Derby’s 2007–08 total remains the lowest in Premier League history, as of 2026." },
-    { q: "Which club did Marseille beat in the 1993 Champions League final?", o: ["Ajax", "Barcelona", "AC Milan", "Juventus"], a: 2,
-      fact: "Marseille won 1–0." },
-    { q: "Who was the top scorer at the first World Cup, in 1930?", o: ["Bert Patenaude", "Héctor Scarone", "Guillermo Stábile", "Pedro Cea"], a: 2,
-      fact: "Argentina’s Stábile scored eight goals." }
+    { q: "Who was sent off after just 56 seconds against Scotland at the 1986 World Cup, the fastest dismissal in the tournament’s history?", o: ["Enzo Francescoli","Venancio Ramos","José Batista","Antonio Alzamendi"], a: 2,
+      fact: "The Uruguay defender was dismissed in a group-stage match." },
+    { q: "Who scored four goals in Real Madrid’s 7–3 win over Eintracht Frankfurt in the 1960 European Cup final?", o: ["Alfredo Di Stéfano","Ferenc Puskás","Francisco Gento","Raymond Kopa"], a: 1,
+      fact: "Di Stéfano scored the other three at Hampden Park, and Puskás remains the only player to score four in the final." },
+    { q: "Which club holds the record for most points by a relegated team in a 42-game Premier League season, 49 in 1992–93?", o: ["Crystal Palace","Oldham Athletic","Middlesbrough","Nottingham Forest"], a: 0,
+      fact: "West Ham’s 42 points in 2002–03 is the most for a relegated club in a 38-game season." }
   ] },
   { date: '2027-01-02', no: 26, title: "Replay Night", qs: [
-    { q: "How was the Euro 2000 final between France and Italy decided?", o: ["A replay", "A penalty shootout", "A golden goal", "A goal in the 90th minute"], a: 2,
-      fact: "France won 2–1 in sudden-death extra time." },
-    { q: "Which club has won the UEFA Cup and Europa League a record seven times?", o: ["Sevilla", "Inter", "Atlético Madrid", "Liverpool"], a: 0,
-      fact: "Sevilla won it in 2006, 2007, 2014, 2015, 2016, 2020 and 2023." },
-    { q: "Who won the 1991 Ballon d’Or?", o: ["Darko Pančev", "Dejan Savićević", "Lothar Matthäus", "Jean-Pierre Papin"], a: 3,
-      fact: "Papin’s award came between Lothar Matthäus’s in 1990 and Marco van Basten’s third in 1992." }
+    { q: "Who scored the only silver goal ever seen in international football, for Greece in the Euro 2004 semi-final?", o: ["Angelos Charisteas","Theodoros Zagorakis","Giorgos Karagounis","Traianos Dellas"], a: 3,
+      fact: "Dellas scored against the Czech Republic from a corner at the end of the first period of extra time." },
+    { q: "Which is the only Scottish club to have won the European Super Cup?", o: ["Celtic","Rangers","Aberdeen","Dundee United"], a: 2,
+      fact: "Aberdeen won it in 1983, the same year as their Cup Winners’ Cup triumph." },
+    { q: "Which club kept just one clean sheet in the 2023–24 Premier League season, the fewest in the competition’s history?", o: ["Burnley","Sheffield United","Luton Town","Everton"], a: 1,
+      fact: "Sheffield United were relegated that season." }
   ] },
   { date: '2027-01-03', no: 27, title: "Injury Time", qs: [
-    { q: "Which nation won the first European Championship, in 1960?", o: ["Yugoslavia", "Czechoslovakia", "Spain", "Soviet Union"], a: 3,
-      fact: "The Soviets beat Yugoslavia 2–1 after extra time in the final in France." },
-    { q: "Which side beat Barcelona on penalties in the 1986 European Cup final?", o: ["Dynamo Kyiv", "Steaua București", "Red Star Belgrade", "PSV Eindhoven"], a: 1,
-      fact: "The final finished 0–0 and Steaua won the shootout 2–0." },
-    { q: "Which Dane won the 1977 Ballon d’Or?", o: ["Michael Laudrup", "Morten Olsen", "Preben Elkjær", "Allan Simonsen"], a: 3,
-      fact: "Simonsen’s award came between Franz Beckenbauer’s in 1976 and Kevin Keegan’s first in 1978." }
+    { q: "Who scored the first golden goal to decide a major tournament final, at Euro 96?", o: ["Oliver Bierhoff","Karel Poborský","Patrik Berger","Christian Ziege"], a: 0,
+      fact: "Bierhoff came on as a substitute and scored twice at Wembley, in the 73rd and 95th minutes." },
+    { q: "Which French club was Jean-Marc Bosman trying to join when his dispute with RFC Liège began in 1990?", o: ["Lens","Nantes","Metz","Dunkerque"], a: 3,
+      fact: "The European Court of Justice ruled in his favour in December 1995, letting out-of-contract players move clubs without a transfer fee." },
+    { q: "Which club won the Premier League with the fewest points ever, 75, in 1996–97?", o: ["Newcastle United","Arsenal","Manchester United","Liverpool"], a: 2,
+      fact: "Manchester United’s 75 points remain the fewest ever to win the Premier League." }
   ] },
   { date: '2027-01-04', no: 28, title: "Away End", qs: [
-    { q: "Who was the leading scorer at the 1974 World Cup?", o: ["Grzegorz Lato", "Johan Neeskens", "Andrzej Szarmach", "Gerd Müller"], a: 0,
-      fact: "Lato scored seven as Poland finished third." },
-    { q: "Which defender has scored the most own goals in Premier League history, with 10?", o: ["Jamie Carragher", "Wes Brown", "Martin Škrtel", "Richard Dunne"], a: 3,
-      fact: "Dunne holds the record with 10, as of 2026." },
-    { q: "Which Russian club beat Rangers in the 2008 UEFA Cup final?", o: ["Zenit Saint Petersburg", "Rubin Kazan", "CSKA Moscow", "Spartak Moscow"], a: 0,
-      fact: "Zenit won 2–0 in Manchester." }
+    { q: "Who scored the extra-time winner for the Soviet Union in the first European Championship final, in 1960?", o: ["Valentin Ivanov","Viktor Ponedelnik","Igor Netto","Slava Metreveli"], a: 1,
+      fact: "The USSR beat Yugoslavia 2–1 in Paris, with Lev Yashin in goal." },
+    { q: "From which club did Nottingham Forest sign Trevor Francis to become English football’s first £1 million player in 1979?", o: ["Birmingham City","Manchester City","Leicester City","Aston Villa"], a: 0,
+      fact: "Brian Clough reportedly made the fee £999,999 so that the player would not carry the label." },
+    { q: "Who has scored the most Premier League hat-tricks, with 12?", o: ["Alan Shearer","Harry Kane","Thierry Henry","Sergio Agüero"], a: 3,
+      fact: "Agüero scored all 12 for Manchester City between 2011–12 and 2020–21." }
   ] },
   { date: '2027-01-05', no: 29, title: "Floodlights On", qs: [
-    { q: "Which Brazilian was the top scorer at the 1950 World Cup?", o: ["Zizinho", "Chico", "Jair", "Ademir"], a: 3,
-      fact: "Ademir scored nine goals at the tournament Brazil hosted." },
-    { q: "Which Englishman won the Ballon d’Or in both 1978 and 1979?", o: ["Kevin Keegan", "Peter Shilton", "Tony Woodcock", "Trevor Francis"], a: 0,
-      fact: "Karl-Heinz Rummenigge followed him by winning the next two." },
-    { q: "By what score did Leicester City win at Southampton in October 2019?", o: ["9–0", "8–0", "8–1", "7–0"], a: 0,
-      fact: "It set a Premier League record for the biggest away win." }
+    { q: "Which Italian forward became the first £1 million transfer in world football when Napoli signed him from Bologna in 1975?", o: ["Roberto Bettega","Paolo Rossi","Giuseppe Savoldi","Roberto Boninsegna"], a: 2,
+      fact: "The fee was about £1.2 million; Trevor Francis became England’s first £1 million player in 1979." },
+    { q: "Which club won the FA Cup in 1901 while still a Southern League side?", o: ["Southampton","Tottenham Hotspur","Millwall","Queens Park Rangers"], a: 1,
+      fact: "It was Spurs’ first FA Cup triumph." },
+    { q: "Which club has its home ground at Plainmoor?", o: ["Torquay United","Plymouth Argyle","Exeter City","Yeovil Town"], a: 0,
+      fact: "Plymouth Argyle also played home matches there at one point, as a ground-share." }
   ] },
   { date: '2027-01-06', no: 30, title: "Final Ledger", qs: [
-    { q: "Who was the top scorer at the 1966 World Cup?", o: ["Eusébio", "Bobby Charlton", "Geoff Hurst", "Helmut Haller"], a: 0,
-      fact: "Eusébio scored nine for Portugal at the 1966 finals." },
-    { q: "Which Hungarian won the 1967 Ballon d’Or?", o: ["Ferenc Puskás", "Flórián Albert", "Lajos Tichy", "Ferenc Bene"], a: 1,
-      fact: "Albert’s award came between Bobby Charlton’s in 1966 and George Best’s in 1968." },
-    { q: "Which club did Porto beat in the 2003 UEFA Cup final?", o: ["Lazio", "Rangers", "Celtic", "Boavista"], a: 2,
-      fact: "Porto won 3–2 after extra time in Seville." }
-  ] }
+    { q: "Who missed a penalty for Aston Villa in the 1913 FA Cup final, long before John Aldridge’s miss in 1988?", o: ["Harry Hampton","Clem Stephenson","Joe Bache","Charlie Wallace"], a: 3,
+      fact: "Wallace shot wide, whereas Aldridge’s was the first penalty saved in a Wembley FA Cup final." },
+    { q: "Which English club began life in 1883 as Singers FC?", o: ["Stoke City","Leicester City","Coventry City","Derby County"], a: 2,
+      fact: "The club changed its name to Coventry City before the end of the 19th century." },
+    { q: "Which club plays its home matches at Edgeley Park?", o: ["Macclesfield","Stockport County","Altrincham","Stalybridge Celtic"], a: 1,
+      fact: "Stockport County were formed in 1883." }
+  ] },
 ];
 
 const START = Date.UTC(2026, 11, 8);
