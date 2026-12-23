@@ -5,7 +5,7 @@
 // All given fields must match. Each category needs at least MIN_POOL eligible players. After the last date the days repeat in order.
 // To add a day: append { date, no (previous + 1), title, cats: [3 categories] }.
 //
-// Fame: how well known a player is. If api/_lib/views.json exists ({ "Player Name": yearlyWikipediaViews }) it is used; otherwise the roster rating is the stand-in.
+// Fame: how well known a player is. If api/_lib/views.json exists ({ "Player Name": yearlyWikipediaViews }) it is used; otherwise proxyFame (rating, club prestige, league, honours, career length, position) is the stand-in.
 // Points per answer, 1 to 100: the share of the category that is better known than the pick (most famous = 1, most obscure = 100). Not in the category = 0.
 const { players, norm } = require('./engine');
 let VIEWS = null;
@@ -116,7 +116,30 @@ const DAYS = [
     { label: "A Premier League goalkeeper", league: "Premier League", pos: "Goalkeeper" }] }
 ];
 
-const fame = p => (VIEWS && Number.isFinite(VIEWS[p.name])) ? VIEWS[p.name] : (+p.rating || 0);
+// Fame proxy used when views.json is absent: a blend of what makes a player easy to name, not just how good he is.
+// rating (quality) + club prestige (average of the club's best 14 ratings: big clubs get more coverage) + league (Premier League is watched most)
+// + honours (major trophies) + career length (older and well-travelled players are seen more) + position (attackers are named more than keepers or defenders).
+const clubTop = (() => {
+  const by = new Map();
+  for (const p of players) { const k = p.club; if (!by.has(k)) by.set(k, []); by.get(k).push(+p.rating || 0); }
+  const m = new Map();
+  for (const [k, v] of by) { v.sort((a, b) => b - a); const t = v.slice(0, 14); m.set(k, t.reduce((a, b) => a + b, 0) / t.length); }
+  return m;
+})();
+const LEAGUE_BONUS = { 'Premier League': 8, 'LALIGA EA SPORTS': 4, 'Serie A Enilive': 2, Bundesliga: 2, "Ligue 1 McDonald's": 0 };
+const POS_BONUS = { Forward: 6, Midfielder: 3, Defender: 0, Goalkeeper: -3 };
+const proxyFame = p => {
+  const trophies = (p.majorTrophiesRecorded || '').split(' | ').filter(Boolean).length;
+  const clubs = (p.clubsPlayedFor || '').split(' | ').filter(Boolean).length;
+  return (+p.rating || 0) * 1.0
+    + ((clubTop.get(p.club) || 65) - 65) * 1.2
+    + (LEAGUE_BONUS[p.league] || 0)
+    + Math.min(trophies, 8) * 1.5
+    + Math.min(clubs, 6) * 0.8
+    + Math.min(Math.max((+p.age || 20) - 18, 0), 14) * 0.4
+    + (POS_BONUS[p.position] || 0);
+};
+const fame = p => (VIEWS && Number.isFinite(VIEWS[p.name])) ? VIEWS[p.name] : proxyFame(p);
 const arr = x => Array.isArray(x) ? x : [x];
 const clubsOf = p => [p.club, ...(p.clubsPlayedFor || '').split(' | ').map(x => x.replace(/\s*\([^)]*\)\s*$/, '').trim())].filter(Boolean);
 const trophiesOf = p => (p.majorTrophiesRecorded || '').split(' | ').map(x => x.replace(/^\d{4}\s+/, '').replace(/\s*\([^)]*\)\s*$/, '').trim()).filter(Boolean);
