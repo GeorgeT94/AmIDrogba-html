@@ -127,7 +127,7 @@ const DAYS = [
     { q: "Who scored the fastest goal in World Cup history, 11 seconds into the 2002 third-place play-off?", o: ["Václav Mašek","Hakan Şükür","Clint Dempsey","Bryan Robson"], a: 1,
       fact: "He scored against South Korea in Daegu and Turkey won 3–2; Václav Mašek’s 15-second goal in 1962 had held the record for 40 years." },
     { q: "Which club won the first European Cup Winners’ Cup, beating Rangers over two legs in 1961?", o: ["Fiorentina","Atlético Madrid","Tottenham Hotspur","Dinamo Zagreb"], a: 0,
-      fact: "Fiorentina won 2–0 at Ibrox and 2–0 at home, and Rangers became the first Scottish club to reach a European final." },
+      fact: "Fiorentina won 2–0 at Ibrox and 2–1 at home, 4–1 on aggregate, and Rangers became the first Scottish club to reach a European final." },
     { q: "Which present-day Football League club was founded as Small Heath Alliance in 1875?", o: ["Aston Villa","West Bromwich Albion","Wolverhampton Wanderers","Birmingham City"], a: 3,
       fact: "The club became Small Heath in 1888, Birmingham in 1905 and Birmingham City in 1943." }
   ] },
